@@ -1,0 +1,5 @@
+Return exactly one JSON object and no other text.
+Use exactly this JSON object shape, preserving key order:
+{"reference_status":"...","relation_if_reference_is_determinate":"...","relevant_under_some_plausible_resolution":"...","label":"..."}
+The "..." strings are placeholders and must be replaced with your values.
+The value of "reference_status" must be exactly one of "determinate", "indeterminate". The value of "relation_if_reference_is_determinate" must be exactly one of "supports", "contradicts", "neither", "not_applicable". The value of "relevant_under_some_plausible_resolution" must be exactly one of "yes", "no", "not_applicable". The value of "label" must be exactly one of "ambiguous", "neutral", "contradiction", "entailment".

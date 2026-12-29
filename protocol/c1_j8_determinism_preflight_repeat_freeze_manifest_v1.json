@@ -1,0 +1,302 @@
+{
+  "manifest_type": "c1_j8_determinism_preflight_artifact_freeze",
+  "manifest_version": 1,
+  "status": "FROZEN",
+  "source_head_commit": "f49f3cee21ec7b57927b9cc4a6fad43018a33e2a",
+  "protocol_checkpoint": "b2ca7e3",
+  "protocol_manifest_sha256": "cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8",
+  "runner_path": "c1_j13_runner_v4.py",
+  "runner_sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d",
+  "j16_artifact_freeze_sha256": "b0cd27bb154e1a60be94e6f3b5d50bd82471dcbf95ef1a363614b38d085b35f9",
+  "schema_version": 2,
+  "final_M": 4,
+  "artifact_count": 34,
+  "verification_scope": "Artifact inventory, byte hashes, sizes and line counts only; no model-answer parsing.",
+  "artifacts": [
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/dry_run_report_v4.json",
+      "sha256": "470152b50e01df45b215b0b604efb5b0ecdabc5850339a0c6b363093001a200f",
+      "bytes": 50540,
+      "lines": 1793
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/gemma2_9b_it__D-matched__row_9.txt",
+      "sha256": "11da33e43e3b798cb55d77294b4d6a03e80625236b822378bf61b86d721eb942",
+      "bytes": 4379,
+      "lines": 68
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/gemma2_9b_it__H-base__row_9.txt",
+      "sha256": "1a93088fe789422ccd45d5b8878eec1b5fa025dce6fc38a91744ffae3c38d466",
+      "bytes": 822,
+      "lines": 20
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/gemma2_9b_it__H-direct__row_9.txt",
+      "sha256": "b887cdb709ea77fd45d2f466293a5c9c367d46d64fbf475134251a331839288d",
+      "bytes": 3134,
+      "lines": 53
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/gemma2_9b_it__H-matched__row_9.txt",
+      "sha256": "f5eabd5a57408a2a97da7ef5d8f015013137ffa22c748bfca0defbedd1d876f4",
+      "bytes": 3359,
+      "lines": 53
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/llama3.1_8b_instruct__D-matched__row_9.txt",
+      "sha256": "8a7479a946961ffab7cfa8b330b659604219830493e25d9fc191b1ddd7e7087a",
+      "bytes": 4552,
+      "lines": 74
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/llama3.1_8b_instruct__H-base__row_9.txt",
+      "sha256": "5ebd7a3b954d8cf3d0229af00b8f198fc65d007314a8c6ba5dd3b2984eb9c88d",
+      "bytes": 995,
+      "lines": 26
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/llama3.1_8b_instruct__H-direct__row_9.txt",
+      "sha256": "e7d18bb0ea26b948da4330e3a40f9fd855f14b35b721538342beff8f65295ff8",
+      "bytes": 3307,
+      "lines": 59
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/llama3.1_8b_instruct__H-matched__row_9.txt",
+      "sha256": "9a5a318468e015996bd11ada461fe4b3ca8b984ba6400e65e4eb358c78e49633",
+      "bytes": 3532,
+      "lines": 59
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/mistral_7b_instruct_v0.3__D-matched__row_9.txt",
+      "sha256": "1c7e50411c78f4dbb340830512f2ce3b4678371e3b91849b2c2dcf5574f0c283",
+      "bytes": 4337,
+      "lines": 67
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/mistral_7b_instruct_v0.3__H-base__row_9.txt",
+      "sha256": "489184bcf2f6b42b026efe44dbe32e8fea5ffa5602f95d783abfe72fd7b1cdba",
+      "bytes": 780,
+      "lines": 19
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/mistral_7b_instruct_v0.3__H-direct__row_9.txt",
+      "sha256": "29e5f22da4ed6c78b7d4477144156fc236e44a60811cc5f38e91169c56155b5d",
+      "bytes": 3092,
+      "lines": 52
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/mistral_7b_instruct_v0.3__H-matched__row_9.txt",
+      "sha256": "19d33b51af4cf5c3d7e97787d1ab8cc3c2791eeb0ef60771f48aec7418668483",
+      "bytes": 3317,
+      "lines": 52
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/qwen2.5_7b_instruct__D-matched__row_9.txt",
+      "sha256": "b6f0e0e6631c9367dd3febf60bb5833863b0a5ce2cdd0a4d935440612b51ad25",
+      "bytes": 4468,
+      "lines": 71
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/qwen2.5_7b_instruct__H-base__row_9.txt",
+      "sha256": "4126bb7cb1b78dae26581499917eb25e43d0f58fd5a15fb886325b2069121828",
+      "bytes": 911,
+      "lines": 23
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/qwen2.5_7b_instruct__H-direct__row_9.txt",
+      "sha256": "7439e77fe2edf17e299d16fb2ffbbe035e330829f03814444df2e40e0d69ec01",
+      "bytes": 3223,
+      "lines": 56
+    },
+    {
+      "path": "audit/c1_j13_dry_run_v4_repeat_v1/visual_prompts/qwen2.5_7b_instruct__H-matched__row_9.txt",
+      "sha256": "dbc6be1c800239671978655b2ce669dc91e8a30a42036994a883dfafdb4e0c4f",
+      "bytes": 3448,
+      "lines": 56
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_report.json",
+      "sha256": "bd0b66a5a9428711d847787b32468e48306ef9facd7d237c8de7ecf0930c1a5c",
+      "bytes": 2622,
+      "lines": 86
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_run_1.jsonl",
+      "sha256": "a3dbab3f8b3860fb026302897ed4260f59efc452e16d5797674c246e325fb804",
+      "bytes": 87143,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_run_2.jsonl",
+      "sha256": "733e77b5c9c4b9f51cec699a280fe2c6a8670170749295d84524d7f944d3bdf6",
+      "bytes": 87143,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_run_metadata.json",
+      "sha256": "5bd476485227b6c252ea596a282e019ca7e5c185050ab864ac2ba2e4f4b1a940",
+      "bytes": 10048,
+      "lines": 334
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/j8_determinism_preflight_report.json",
+      "sha256": "8833789fed08c1a2b8c77cfc5f67a8eb56993eda048a1170ffac9cd6846b9aab",
+      "bytes": 3214,
+      "lines": 95
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_report.json",
+      "sha256": "204bc485f5fa61921b32a7009181a7e7ea41661716dc2473d8b73c43cb0a44cd",
+      "bytes": 2630,
+      "lines": 86
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_run_1.jsonl",
+      "sha256": "bf35d68a64b48d9f452f9871e72a4a95e2cee1461974e7e2e8350b5c018237e3",
+      "bytes": 89808,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_run_2.jsonl",
+      "sha256": "27c4c027d256a91c98121424d19a6f261158ff4335ea377105563f6351addf7e",
+      "bytes": 89808,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_run_metadata.json",
+      "sha256": "49a24342b2be65ed878d00a902806516f1262ed62e780ceb420bde916d7152f0",
+      "bytes": 10183,
+      "lines": 340
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_report.json",
+      "sha256": "74072276fd09a7d78726a5a0c19438aaed9cfd1ead8023f5f44fc901371b7584",
+      "bytes": 2634,
+      "lines": 86
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_run_1.jsonl",
+      "sha256": "36de847104d9189582e802c995cf9ddadbcb571c05ec3c9888345239708770c4",
+      "bytes": 89653,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_run_2.jsonl",
+      "sha256": "530db902f90e7b532bd84ab1017a8fb68f7f6b35043f2900f24422d5c8b0d79f",
+      "bytes": 89653,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_run_metadata.json",
+      "sha256": "83cf12484a503be5f5432b3504a7dfe304f02dcec17750aff13cb3e11e185f5e",
+      "bytes": 10010,
+      "lines": 328
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_report.json",
+      "sha256": "00433b69b5100f4e99eda5aae8f6cf63d32cfaa26e001cb9dd24849f528da5c9",
+      "bytes": 2629,
+      "lines": 86
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_run_1.jsonl",
+      "sha256": "985b261d5edbbc24dd70c6d6290e0a97e2a7349d350f14b27eeb9b2aae22ff26",
+      "bytes": 86961,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_run_2.jsonl",
+      "sha256": "dd797db161f4a73276b724cc3c44f38a702413f3f1ff0f81bbee082b10b51942",
+      "bytes": 86961,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_run_metadata.json",
+      "sha256": "fda559eea21161c8a548f8d38e441ec6a3c2f0fd794b631900500c6f7e1199e9",
+      "bytes": 10126,
+      "lines": 337
+    }
+  ],
+  "j8_policy_reference": {
+    "path": "protocol/j8_common_backend_policy_v1.json",
+    "sha256": "e639f76e60c3cb67b846c4c93db37664b95955d7a1237d1de7a8fb62c5e0b146"
+  },
+  "j8_spec_reference": {
+    "path": "protocol/j8_execution_backend_spec_v1.txt",
+    "sha256": "2f7b12f6dec89bff7e87f534e9b8ccb13598c6f2ea28a7691a71d22d8ef2dc27"
+  },
+  "results_summary": {
+    "comparison": "raw_output_exact_character_match",
+    "per_model": {
+      "qwen2.5_7b_instruct": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true,
+        "cross_session_vs_frozen_dev": {
+          "identical_pairs": 80,
+          "total_pairs": 80,
+          "identical_percentage": 100.0,
+          "exact_100_percent": true
+        }
+      },
+      "llama3.1_8b_instruct": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true,
+        "cross_session_vs_frozen_dev": {
+          "identical_pairs": 80,
+          "total_pairs": 80,
+          "identical_percentage": 100.0,
+          "exact_100_percent": true
+        }
+      },
+      "gemma2_9b_it": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true,
+        "cross_session_vs_frozen_dev": {
+          "identical_pairs": 80,
+          "total_pairs": 80,
+          "identical_percentage": 100.0,
+          "exact_100_percent": true
+        }
+      },
+      "mistral_7b_instruct_v0.3": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true,
+        "cross_session_vs_frozen_dev": {
+          "identical_pairs": 80,
+          "total_pairs": 80,
+          "identical_percentage": 100.0,
+          "exact_100_percent": true
+        }
+      }
+    },
+    "all_models_100_percent_identical": true,
+    "supplemental_cross_session_diagnostic": {
+      "prespecified_before_preflight_execution": true,
+      "reference": "frozen_schema_v2_development_generation_from_j16",
+      "comparison": "run1_raw_output_exact_character_match_vs_frozen_dev_raw_output",
+      "descriptive_only": true,
+      "blocks_test": false,
+      "automatic_backend_change_if_below_100_percent": false,
+      "all_models_100_percent_identical": true
+    }
+  },
+  "reported_safety_flags": {
+    "development_gold_available": false,
+    "development_accuracy_computed": false,
+    "development_label_distribution_computed": false,
+    "development_transition_analysis_computed": false,
+    "test_generation_performed": false,
+    "automatic_backend_change_if_below_100_percent": false,
+    "below_100_percent_blocks_test": false,
+    "one_shot_test_policy_retained_regardless_of_preflight_rate": true
+  }
+}

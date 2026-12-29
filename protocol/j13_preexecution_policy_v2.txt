@@ -1,0 +1,208 @@
+J13 pre-execution policy v2
+
+Status: PRE-OUTPUT AMENDMENT - EFFECTIVE ONLY AFTER EXPLICIT REVIEW PASS AND FREEZE REGISTRATION
+
+1. Lineage and scope
+
+This policy version supersedes J13 pre-execution policy v1 for C1 execution once the required review and freeze registration are complete.
+
+All J13 v1 rules remain in force except where explicitly amended below.
+
+Frozen base policy:
+- protocol/j13_preexecution_policy_v1.txt
+  SHA-256: 20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a
+- protocol/j13_preexecution_policy_v1.json
+  SHA-256: 9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f
+
+The amendment is triggered by the first model-free dry-run of the committed J13 runner:
+- runner commit: 06f4028
+- runner source SHA-256: 2c644d92243352b6177dd07a5bdc69705e6d1f284fa5f408cbea8af68fd1f395
+- failed dry-run report SHA-256: d406d8bef5ca96155b601c55db2a5ca63b1246e8eb519f9c915b6f3475ddbd57
+
+That dry-run loaded tokenizer/config metadata only. It loaded no model weights, performed no model generation, and produced no C1 model output.
+
+The sole failing guardrail was Gemma 2 9B IT:
+- pinned repository: google/gemma-2-9b-it
+- pinned revision: 11c9b309abf73637e4b6f9a3fa1e92e615547819
+- frozen native EOS: [1]
+- chat-template turn-ending token: <end_of_turn>
+- turn-ending token ID: 107
+
+The other three frozen primary models passed the tokenizer/config/render guardrails.
+
+2. Explicit J8 exception for Gemma
+
+J8 section 8, "Native termination tokens", freezes the rule to copy the native generation-config EOS exactly and not silently invent another termination token.
+
+That rule remains unchanged for:
+- qwen2.5_7b_instruct
+- llama3.1_8b_instruct
+- mistral_7b_instruct_v0.3
+
+For gemma2_9b_it only, this amendment explicitly supersedes the exact-copy clause before any C1 model output.
+
+The frozen native EOS remains provenance data and is not rewritten:
+- native EOS: [1]
+
+The frozen effective EOS for generation, finish-reason classification, terminal-EOS stripping, and synthetic decoding tests is:
+- effective EOS: [1, 107]
+
+The effective Gemma pad token remains:
+- effective pad token ID: 0
+
+Token 107 is the only permitted addition to Gemma's native EOS set.
+
+No other model-specific backend field changes.
+
+3. Native-versus-effective EOS guardrail
+
+For every primary model, the runner must record both:
+- native_eos_token_ids
+- effective_eos_token_ids
+
+The chat-template turn-ending token must resolve to an ID contained in effective_eos_token_ids.
+
+For qwen2.5_7b_instruct, llama3.1_8b_instruct, and mistral_7b_instruct_v0.3:
+- effective_eos_token_ids must equal native_eos_token_ids exactly;
+- any difference is a fail-closed STOP.
+
+For gemma2_9b_it:
+- native_eos_token_ids must equal [1];
+- effective_eos_token_ids must equal [1, 107];
+- <end_of_turn> must resolve to 107;
+- any other native/effective EOS relationship is a fail-closed STOP.
+
+4. Frozen effective EOS sets
+
+The runner must verify these exact sets in model order:
+
+qwen2.5_7b_instruct
+- native: [151645, 151643]
+- effective: [151645, 151643]
+
+llama3.1_8b_instruct
+- native: [128001, 128008, 128009]
+- effective: [128001, 128008, 128009]
+
+gemma2_9b_it
+- native: [1]
+- effective: [1, 107]
+
+mistral_7b_instruct_v0.3
+- native: [2]
+- effective: [2]
+
+List order is frozen and must be preserved.
+
+5. GenerationConfig enforcement
+
+J13 v1 section 8 already required that repository sampling defaults not be inherited. Replacing model.generation_config with a deep copy of the effective configuration implements that requirement; the need for it was identified during runner review, before any model output. This amendment freezes the implementation explicitly.
+
+Before replacement, the runner must save the complete native model generation_config for provenance.
+
+The effective GenerationConfig must still be constructed fresh under J8 rather than inheriting repository sampling defaults.
+
+After construction, the runner must replace the model-level generation defaults with a deep copy of the effective configuration:
+
+model.generation_config = copy.deepcopy(effective_gc)
+
+The runner must verify that the resulting model.generation_config matches the effective GenerationConfig and, at minimum:
+- do_sample is False;
+- repetition_penalty is 1.0.
+
+For Gemma, the effective GenerationConfig must contain eos_token_id = [1, 107].
+
+The generation call must continue to receive the same effective GenerationConfig explicitly.
+
+6. Decoding and finish-reason semantics
+
+J13 v1 terminal-token decoding semantics remain unchanged except that all EOS-dependent logic now uses effective_eos_token_ids rather than native_eos_token_ids.
+
+generated_token_ids_raw remains the exact newly generated suffix, including a terminal EOS when present.
+
+Before decoding:
+- if the final generated token is in effective_eos_token_ids, remove exactly one final token;
+- otherwise remove no token;
+- never remove a non-terminal special token.
+
+finish_reason remains:
+1. "eos" if the final generated token is in effective_eos_token_ids;
+2. otherwise "max_new_tokens" if exactly 256 new tokens were generated;
+3. otherwise "other".
+
+EOS retains precedence at token position 256.
+
+7. Synthetic tests
+
+All J13 v1 parser and decoding tests remain mandatory.
+
+For Gemma, synthetic decoding tests must explicitly verify both effective EOS IDs:
+- terminal 1 is removed exactly once and finish_reason is "eos";
+- terminal 107 is removed exactly once and finish_reason is "eos";
+- non-terminal 1 remains;
+- non-terminal 107 remains.
+
+The existing no-terminal-EOS, EOS-at-position-256, 256-without-EOS, and empty-sequence tests remain mandatory.
+
+8. Development output logging
+
+Every generated row must log:
+- terminal_eos_token_id: the final generated token ID when that token belongs to effective_eos_token_ids, otherwise null.
+
+The development format report for gemma2_9b_it must report the descriptive distribution of terminal_eos_token_id, including counts for:
+- 1
+- 107
+- null / no terminal EOS
+
+This distribution is descriptive only and is not a pass/fail criterion.
+
+9. Audit preservation
+
+The failed first dry-run report must be preserved byte-for-byte as an audit artifact:
+- audit/c1_j13_dry_run_v1_failed_report.json
+- SHA-256: d406d8bef5ca96155b601c55db2a5ca63b1246e8eb519f9c915b6f3475ddbd57
+
+The failed report must not be overwritten by later dry-runs.
+
+The committed runner v1 at commit 06f4028 remains historical and must not be rewritten.
+
+A new runner version must implement this amendment.
+
+10. No other protocol change
+
+This amendment does not change:
+- the research question;
+- the RefNLI data or split;
+- any prompt template;
+- J7 parsing rules;
+- D-rule semantics;
+- model membership or model order;
+- model revisions;
+- attention implementations;
+- quantization;
+- dtype;
+- device placement;
+- max_new_tokens;
+- row order;
+- test isolation;
+- J9 endpoints;
+- J10 multiplicity;
+- the one-shot test policy.
+
+11. Reporting
+
+The Methods section must disclose:
+
+"The pinned Gemma-2 generation config lacked the chat-template turn terminator (<end_of_turn>, id 107); it was added to the effective EOS set before any model output."
+
+This is a pre-output execution amendment, not a post-result model or prompt change.
+
+12. Change control
+
+No C1 model generation may occur until:
+1. this J13 v2 amendment receives explicit review PASS and is frozen;
+2. a new J12 cryptographic manifest version incorporates it;
+3. runner v2 is implemented, reviewed, and committed;
+4. the model-free dry-run passes under runner v2.
+
+If any of these conditions fails, STOP before generation.

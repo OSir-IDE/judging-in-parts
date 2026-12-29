@@ -1,0 +1,1123 @@
+{
+  "mode": "dry_run",
+  "overall_pass": false,
+  "protocol_checkpoint": "0e43526",
+  "protocol_manifest_sha256": "b3b7711e60d471d80de55baf2545800b1b048c72d7549167d23f0cae4288e47e",
+  "runner_sha256": "2c644d92243352b6177dd07a5bdc69705e6d1f284fa5f408cbea8af68fd1f395",
+  "dev_input_sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551",
+  "dev_rows": 282,
+  "model_weights_loaded": false,
+  "generation_performed": false,
+  "runtime": {
+    "python": "3.14.4",
+    "pytorch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "cuda_runtime": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "gpu_driver": "592.01",
+    "bf16_supported": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "deterministic_algorithms": false,
+    "seed": 20260928
+  },
+  "parser_tests": [
+    {
+      "name": "fence_json_valid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_plain_valid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_uppercase_JSON_not_stripped",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_followed_by_text_invalid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_preceded_by_text_invalid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_empty_output",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_whitespace_only",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_text_before",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_text_after",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_two_objects",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_top_level_array",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_trailing_comma",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_single_quotes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_truncated",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_capitalized",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_trailing_space",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_null",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_number",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_nested_only",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_duplicated_top_level",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_extra_key_hbase",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_missing_expected_key_hbase",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_wrong_key_order_hmatched",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_duplicate_nonlabel_key",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_missing_assessment",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_after_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_empty",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_whitespace",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_nonstring",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_sentence_count_three",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_sentence_count_one_no_final_punctuation",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_missing_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_valid_intermediates_missing_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_intermediate_after_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_oov_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_duplicate_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_inactive_noncompliance_rule_unchanged",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__supports__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__supports__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__supports__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__contradicts__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__contradicts__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__contradicts__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__neither__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__neither__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__neither__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__not_applicable__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__not_applicable__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__not_applicable__not_applicable",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "models": {
+    "qwen2.5_7b_instruct": {
+      "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "validation_pass": true,
+      "validation_error": null,
+      "tokenizer_class": "Qwen2Tokenizer",
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "context_limit": 32768,
+      "tokenizer_model_max_length": 131072,
+      "native_eos": [
+        151645,
+        151643
+      ],
+      "effective_pad_token_id": 151643,
+      "assistant_turn_ending": {
+        "literal": "<|im_end|>",
+        "token_id": 151645,
+        "native_eos_ids": [
+          151645,
+          151643
+        ],
+        "in_native_eos": true
+      },
+      "decode_finish_tests": [
+        {
+          "name": "decode::qwen2.5_7b_instruct::terminal_eos_151645_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::terminal_eos_151643_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::no_terminal_eos_removes_nothing",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::nonterminal_special_token_preserved_and_visible",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::eos_at_256_is_eos",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::256_without_eos_is_max_new_tokens",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::qwen2.5_7b_instruct::empty_sequence_is_other_and_empty_text",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "conditions": {
+        "H-base": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 155,
+          "max_prompt_tokens": 276,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 151643,
+            "count": 0,
+            "expected_count": 0,
+            "at_start": false
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "c0d37c8f464b6021f18b9bba779bc58da57ec7aaa692604a3da96bf9fd90b627"
+        },
+        "H-direct": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 635,
+          "max_prompt_tokens": 756,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 151643,
+            "count": 0,
+            "expected_count": 0,
+            "at_start": false
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "8db78133eeed0715957ace766a22a6c8b854904bd843aa732fdb88b2d761184f"
+        },
+        "H-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 670,
+          "max_prompt_tokens": 791,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 151643,
+            "count": 0,
+            "expected_count": 0,
+            "at_start": false
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "1f0af486695e03bc84ab03225f6a7df4b38cefb6d67e19ba340bbc3efcd5f172"
+        },
+        "D-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 858,
+          "max_prompt_tokens": 979,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 151643,
+            "count": 0,
+            "expected_count": 0,
+            "at_start": false
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "afa542ff89fbdf4070b308ac578fe3bba09f7d3dcb2bcaa4e4271239d16b2a2d"
+        }
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "validation_pass": true,
+      "validation_error": null,
+      "tokenizer_class": "TokenizersBackend",
+      "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "context_limit": 131072,
+      "tokenizer_model_max_length": 131072,
+      "native_eos": [
+        128001,
+        128008,
+        128009
+      ],
+      "effective_pad_token_id": 128001,
+      "assistant_turn_ending": {
+        "literal": "<|eot_id|>",
+        "token_id": 128009,
+        "native_eos_ids": [
+          128001,
+          128008,
+          128009
+        ],
+        "in_native_eos": true
+      },
+      "decode_finish_tests": [
+        {
+          "name": "decode::llama3.1_8b_instruct::terminal_eos_128001_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::terminal_eos_128008_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::terminal_eos_128009_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::no_terminal_eos_removes_nothing",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::nonterminal_special_token_preserved_and_visible",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::eos_at_256_is_eos",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::256_without_eos_is_max_new_tokens",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::llama3.1_8b_instruct::empty_sequence_is_other_and_empty_text",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "conditions": {
+        "H-base": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 161,
+          "max_prompt_tokens": 270,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 128000,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "96b70ceca30143d780ff24bc428f3bb025744bde48f3e79aa2cd516c6d1f1b44"
+        },
+        "H-direct": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 641,
+          "max_prompt_tokens": 750,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 128000,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "dbb8a6acd81f227885ce1bd914a142d23cc7ccf66b1f1c49522be0a1849b2054"
+        },
+        "H-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 676,
+          "max_prompt_tokens": 785,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 128000,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "d4ac77fa3056bacb918aaae13c7f1b8d959972d2899d54529521f26387a6d5ee"
+        },
+        "D-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 864,
+          "max_prompt_tokens": 973,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 128000,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "5c03d97e2bf0ccff59189b8156ddea1356dab727b1ac0f7d82c81437ed8a6be9"
+        }
+      }
+    },
+    "gemma2_9b_it": {
+      "repo_id": "google/gemma-2-9b-it",
+      "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "validation_pass": false,
+      "validation_error": "ProtocolError: Turn-ending token '<end_of_turn>' id=107 is not in frozen native EOS list [1] for google/gemma-2-9b-it",
+      "conditions": {}
+    },
+    "mistral_7b_instruct_v0.3": {
+      "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "validation_pass": true,
+      "validation_error": null,
+      "tokenizer_class": "TokenizersBackend",
+      "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+      "context_limit": 32768,
+      "tokenizer_model_max_length": 1000000000000000019884624838656,
+      "native_eos": 2,
+      "effective_pad_token_id": 2,
+      "assistant_turn_ending": {
+        "literal": "</s>",
+        "token_id": 2,
+        "native_eos_ids": [
+          2
+        ],
+        "in_native_eos": true
+      },
+      "decode_finish_tests": [
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::terminal_eos_2_removed_once",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::no_terminal_eos_removes_nothing",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::nonterminal_special_token_preserved_and_visible",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::eos_at_256_is_eos",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::256_without_eos_is_max_new_tokens",
+          "passed": true,
+          "failures": []
+        },
+        {
+          "name": "decode::mistral_7b_instruct_v0.3::empty_sequence_is_other_and_empty_text",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "conditions": {
+        "H-base": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 156,
+          "max_prompt_tokens": 290,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 1,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "79070888494fa08945e7f478b298ae9cfe5c1977102e990169e189a68ff4d3d7"
+        },
+        "H-direct": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 726,
+          "max_prompt_tokens": 860,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 1,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "e09c7e9f5db1292796cb68e7c54bafc84322dde2f56495c613eb313adfaeb646"
+        },
+        "H-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 766,
+          "max_prompt_tokens": 900,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 1,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "13a374f8d0d66ab28af05a0802557bec5c7a9b9dcf4cd455aba70563df62d2b2"
+        },
+        "D-matched": {
+          "rendered_prompt_count": 282,
+          "min_prompt_tokens": 1014,
+          "max_prompt_tokens": 1148,
+          "context_window_check": true,
+          "bos_guardrail_example": {
+            "bos_token_id": 1,
+            "count": 1,
+            "expected_count": 1,
+            "at_start": true
+          },
+          "visual_prompt_row_id": 9,
+          "visual_prompt_sha256": "53111f036a64b589802e344c66da3eef92c1a7f3589ab4466bce3b1c69284025"
+        }
+      }
+    }
+  },
+  "all_tests": [
+    {
+      "name": "fence_json_valid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_plain_valid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_uppercase_JSON_not_stripped",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_followed_by_text_invalid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "fence_preceded_by_text_invalid",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_empty_output",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_whitespace_only",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_text_before",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_text_after",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_two_objects",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_top_level_array",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_trailing_comma",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_single_quotes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "json_truncated",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_capitalized",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_trailing_space",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_null",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_number",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_nested_only",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "label_duplicated_top_level",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_extra_key_hbase",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_missing_expected_key_hbase",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_wrong_key_order_hmatched",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "schema_duplicate_nonlabel_key",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_missing_assessment",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_after_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_empty",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_whitespace",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_assessment_nonstring",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_sentence_count_three",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "h_sentence_count_one_no_final_punctuation",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_missing_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_valid_intermediates_missing_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_intermediate_after_label",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_oov_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_duplicate_intermediate",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_inactive_noncompliance_rule_unchanged",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__supports__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__contradicts__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__determinate__neither__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__determinate__not_applicable__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__supports__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__supports__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__supports__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__contradicts__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__contradicts__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__contradicts__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__neither__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__neither__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__neither__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__not_applicable__yes",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_valid__indeterminate__not_applicable__no",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "d_truth_forbidden__indeterminate__not_applicable__not_applicable",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::terminal_eos_151645_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::terminal_eos_151643_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::no_terminal_eos_removes_nothing",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::nonterminal_special_token_preserved_and_visible",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::eos_at_256_is_eos",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::256_without_eos_is_max_new_tokens",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::qwen2.5_7b_instruct::empty_sequence_is_other_and_empty_text",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::terminal_eos_128001_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::terminal_eos_128008_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::terminal_eos_128009_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::no_terminal_eos_removes_nothing",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::nonterminal_special_token_preserved_and_visible",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::eos_at_256_is_eos",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::256_without_eos_is_max_new_tokens",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::llama3.1_8b_instruct::empty_sequence_is_other_and_empty_text",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "guardrail::gemma2_9b_it::tokenizer_config_render_validation",
+      "passed": false,
+      "failures": [
+        "ProtocolError: Turn-ending token '<end_of_turn>' id=107 is not in frozen native EOS list [1] for google/gemma-2-9b-it"
+      ]
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::terminal_eos_2_removed_once",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::no_terminal_eos_removes_nothing",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::nonterminal_special_token_preserved_and_visible",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::eos_at_256_is_eos",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::256_without_eos_is_max_new_tokens",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "decode::mistral_7b_instruct_v0.3::empty_sequence_is_other_and_empty_text",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "test_count": 83,
+  "test_pass_count": 82,
+  "test_fail_count": 1,
+  "failed_test_names": [
+    "guardrail::gemma2_9b_it::tokenizer_config_render_validation"
+  ]
+}

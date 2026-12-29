@@ -1,0 +1,235 @@
+{
+  "development": {
+    "identical_label_percent": 100.0,
+    "identical_labels": 282,
+    "max_abs_logit_difference": 0.0,
+    "max_tokens": 128,
+    "min_tokens": 28,
+    "passes": 2,
+    "rows": 282,
+    "rows_over_512": 0,
+    "rows_with_identical_logits": 282,
+    "ties_pass_1": 0,
+    "ties_pass_2": 0
+  },
+  "effective_configuration": {
+    "add_special_tokens": true,
+    "autocast_enabled": false,
+    "batch_size": 1,
+    "effective_attention_implementation": "eager",
+    "inference_mode": true,
+    "label2id": {
+      "contradiction": 2,
+      "entailment": 0,
+      "neutral": 1
+    },
+    "labels_by_index": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "max_input_tokens": 512,
+    "max_position_embeddings": 512,
+    "model_class": "DebertaV2ForSequenceClassification",
+    "model_type": "deberta-v2",
+    "padding": false,
+    "pair_order": [
+      "premise",
+      "hypothesis"
+    ],
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "parameter_numel_by_dtype": {
+      "torch.float32": 435064835
+    },
+    "repo_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "requested_dtype": "torch.float32",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "runtime": {
+      "accelerate": "1.15.0",
+      "bf16_supported": true,
+      "bitsandbytes": "0.50.2",
+      "cuda_matmul_allow_tf32": false,
+      "cuda_runtime": "13.0",
+      "cudnn_allow_tf32": false,
+      "deterministic_algorithms": false,
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_driver": "616.56",
+      "python": "3.14.4",
+      "pytorch": "2.14.0+cu130",
+      "seed": 20260928,
+      "tokenizers": "0.23.2",
+      "transformers": "5.17.0"
+    },
+    "snapshot_files": {
+      "added_tokens.json": "cd0141b19e809eb963a8f8244fad72530233f729e1f6960d281e1fbb3537b2fb",
+      "config.json": "7f9d420b616691c5b575bab8839719aefbddc656d8e1316519414b097ce43e3d",
+      "model.safetensors": "c03cd208bf920b4fbbb182a0535859a566e8acc3477d2b536bf87b769978524b",
+      "special_tokens_map.json": "fcfbeb4e25cd37fb5b8030406394253b245230fd3b552750092bab7d24d827da",
+      "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+      "tokenizer.json": "7aa118770f066a74530d161c7d0b994d0629cc0ff3a0df213f184192773f960a",
+      "tokenizer_config.json": "556a192d83e3edb45a09a6207095dd9295c3b2279062e5cc430feac4cb7a0817"
+    },
+    "tokenizer_class": "DebertaV2Tokenizer",
+    "tokenizer_is_fast": true,
+    "tokenizer_model_max_length": 512,
+    "training_mode": false,
+    "truncation": false,
+    "unexpected_weight_keys": []
+  },
+  "effective_configuration_sha256": "c3c1aa9f6326ebd70188c27bf4083e65b3019baf5609494dfc0d1d7038b352be",
+  "encoding_reference_sha256": "dfb5effd9bb7949cba4ebdb20e0d38207bac5449743ad393af86c21d45beb410",
+  "environment": {
+    "numpy_version": "2.5.2",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "pointer_bits": 64,
+    "python_implementation": "CPython",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "windows_full_build": "26300.10251"
+  },
+  "finished_utc": "2026-12-27T08:25:56Z",
+  "gold_accessed": false,
+  "limitations": [],
+  "producer_sha256": "3001e134129b2fb27488ef09bd8f8a84729d35712affa2a32fac38662171f429",
+  "project_head": "a402153ebe595b714408d90050006da0d970e197",
+  "report_type": "c1_nli_baseline_technical_report",
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234"
+    },
+    {
+      "path": "protocol/c1_test_runner_r1_binding_table_v2.json",
+      "sha256": "d441ffe7ce02b8c043355027a4a51f8fe1372d76bb559b126def0476fdef9c16"
+    },
+    {
+      "path": "c1_j13_runner_v4.py",
+      "sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d"
+    },
+    {
+      "path": "data/refnli_c1/refnli_dev_inputs.jsonl",
+      "sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551"
+    },
+    {
+      "path": "audit/c1_nli_baseline_dev_length_check_v1.json",
+      "sha256": "354347931538031e37bd3eb7b27cfc094b5487e47103846dfb15b54b2c33739a"
+    },
+    {
+      "path": "protocol/j17_nli_baseline_synthetic_pairs_v1.jsonl",
+      "sha256": "261cc52ee37c04058dc5d17e32b4144a28504fb915279dc825bda570604dafd9"
+    }
+  ],
+  "started_utc": "2026-12-27T08:25:12Z",
+  "status": "passed",
+  "synthetic_pairs": [
+    {
+      "as_expected": true,
+      "case_id": "SYN-E-01",
+      "expected_label": "entailment",
+      "logits": [
+        4.553342819213867,
+        -1.3988986015319824,
+        -3.291457414627075
+      ],
+      "predicted_label": "entailment",
+      "probabilities": [
+        0.9970171451568604,
+        0.00259225070476532,
+        0.000390615314245224
+      ],
+      "tie": false
+    },
+    {
+      "as_expected": true,
+      "case_id": "SYN-E-02",
+      "expected_label": "entailment",
+      "logits": [
+        4.888092041015625,
+        -1.8954906463623047,
+        -2.9616217613220215
+      ],
+      "predicted_label": "entailment",
+      "probabilities": [
+        0.9984802603721619,
+        0.0011304905638098717,
+        0.00038927100831642747
+      ],
+      "tie": false
+    },
+    {
+      "as_expected": true,
+      "case_id": "SYN-N-01",
+      "expected_label": "neutral",
+      "logits": [
+        -2.6957521438598633,
+        5.137813568115234,
+        -3.780017852783203
+      ],
+      "predicted_label": "neutral",
+      "probabilities": [
+        0.0003960002213716507,
+        0.999470055103302,
+        0.00013390746607910842
+      ],
+      "tie": false
+    },
+    {
+      "as_expected": true,
+      "case_id": "SYN-N-02",
+      "expected_label": "neutral",
+      "logits": [
+        -3.476839780807495,
+        5.013036727905273,
+        -2.525210380554199
+      ],
+      "predicted_label": "neutral",
+      "probabilities": [
+        0.00020538702665362507,
+        0.9992626309394836,
+        0.000531937403138727
+      ],
+      "tie": false
+    },
+    {
+      "as_expected": true,
+      "case_id": "SYN-C-01",
+      "expected_label": "contradiction",
+      "logits": [
+        -2.0556769371032715,
+        -2.061889886856079,
+        4.108186721801758
+      ],
+      "predicted_label": "contradiction",
+      "probabilities": [
+        0.0020953177008777857,
+        0.00208234041929245,
+        0.9958223104476929
+      ],
+      "tie": false
+    },
+    {
+      "as_expected": true,
+      "case_id": "SYN-C-02",
+      "expected_label": "contradiction",
+      "logits": [
+        -2.41186785697937,
+        -1.8303436040878296,
+        4.174078464508057
+      ],
+      "predicted_label": "contradiction",
+      "probabilities": [
+        0.0013743337476626039,
+        0.0024583563208580017,
+        0.9961672425270081
+      ],
+      "tie": false
+    }
+  ],
+  "test_accessed": false
+}

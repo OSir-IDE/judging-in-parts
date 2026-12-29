@@ -1,0 +1,505 @@
+C1 analysis-code implementation specification
+Version: v4 CANDIDATE (not frozen; requires review PASS before freeze)
+
+Purpose: specify the code that, in campaign phase P8 (J17), computes every
+C1 result from the frozen test outputs and the gold labels, and its
+verification on synthetic data only (J17 pre-campaign gate PC3). This
+document implements J7, J9, J10 v2, the D-rule and J17. It does not change
+any of them; where they are silent, the choice is tagged [NEW] or [OPEN].
+
+Revision basis: v3 SHA-256
+ae5bed60ea323e781138e2636b60a8b1347b8d8718fab0cc7896c569b2f2da12.
+J17 is frozen at commit 5e24f53; its approved v12 bytes have SHA-256
+9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234.
+This v4 is a document-only candidate: no code, analysis, model inference or
+locked-source inspection has been performed to prepare it.
+
+Condition-role evidence: DECISIONS.md entries on the five-condition
+framework and the 2026-09-28 prompt/decomposition protocol, supplied as
+repository grep excerpts. The role and caveats are inherited; the specific
+secondary statistics below are new reporting choices, not new J9 endpoints.
+
+Tag legend:
+[FROZEN]  fixed by a frozen document; source cited (J7 s.N, J9 s.N, J10 s.N,
+          DR = d_rule_spec_v1, J17 X)
+[INTERP]  interpretation of a frozen requirement
+[NEW]     implementation choice introduced here
+[OPEN]    to be resolved before freeze
+
+============================================================================
+1. Scope and boundaries
+============================================================================
+
+[FROZEN] Point estimates come from the original test sample; bootstrap
+replicates are used only for intervals (J10 s.7).
+[FROZEN] No inferential pooling across models (J9 s.19; J10 s.1).
+[FROZEN] Gold is accessed only in P8 (J17 A4, H1).
+[FROZEN] Only aggregate results are exported to the repository; row-level
+intermediates stay in the external analysis/ directory (J17 I5, H1.2).
+[NEW] The analysis code runs once per campaign as a single deterministic
+program. It contains no random number generation; the frozen bootstrap
+matrix is the only source of resampling (J10 s.19).
+
+============================================================================
+2. Inputs and verification order
+============================================================================
+
+[FROZEN] Verification order (J17 I3):
+2.1 closure/output_manifest.json in the external area is byte-identical to
+    the committed copy (STOP otherwise).
+2.2 closure/final_selection_index.json and every inventoried file verify
+    against the manifest by SHA-256, size and line count (STOP otherwise).
+2.3 Final records are selected only through the verified index.
+
+[NEW; implements J17 G5-G8 and I1-I3] Before calculating any result:
+- verify the index references against terminal events and final records,
+  including key, source segment, record line, record SHA-256 and terminal
+  type (COMPLETE or recovered_without_recomputation);
+- verify event consistency and registered interruption/anomaly resolutions
+  under J17 G5-G8 and G1.7; an operator decision alone is not a final record;
+- require exactly one selected final record for each expected key, with no
+  extra keys, duplicate final selections or unresolved row attempts;
+- preserve unselected fragments and attempts as audit artifacts; never
+  promote them to final records, repair them or regenerate predictions.
+A failed integrity check causes STOP. This is verification, not execution
+recovery: the analysis program cannot authorize or perform recomputation.
+
+[FROZEN] Bootstrap matrix checks before use (J10 s.20): SHA-256
+ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918, shape
+(50000, 114), dtype uint16, all entries in [0, 113].
+
+[NEW] Further inputs, verified by SHA-256 before use:
+- the label-free test-input file (inputs/refnli_test_inputs.jsonl): defines
+  the 861 assigned test row_ids;
+- the locked split CSV (R28): provides group_id for each test row
+  (established as the frozen component identifier by J17 D2, R33);
+- the gold source and dataset provenance cross-check defined in section 3.
+
+[NEW] Let T be the row_id set of split == "test" in the hash-verified CSV.
+Require |T| = 861, unique CSV row_ids, the frozen split schema, test group
+count 114, and the frozen split-integrity conditions. The label-free input
+must contain each member of T exactly once and no other row_id. For every
+LLM model x condition, the selected record set must equal T exactly. The
+baseline selected set must also equal T, including evaluable records and
+not_evaluable_overlength records. Equal counts alone are insufficient.
+Require record phase/model/condition/status to agree with its expected key.
+Baseline overlength records have no predicted label; evaluable records must
+have a valid three-class label and finite stored logits and probabilities,
+consistent with the frozen label-index and tie rules (J17 B2, B4, B5).
+STOP on any mismatch; do not silently intersect populations or drop rows.
+
+The analysis code receives locked paths only as operator-supplied
+arguments (J17 C) and never prints locked content (J17 H3, H4).
+
+[FROZEN] Model family: the four models of J16, M = 4 (J10 v2 s.14).
+
+============================================================================
+3. Gold labels
+============================================================================
+
+[FROZEN] Gold vocabulary: ambiguous, neutral, contradiction, entailment
+(J9 s.7, s.13).
+
+[NEW] Analysis gold is taken from column label of the frozen locked split
+CSV (J17 R28), SHA-256
+06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2,
+subject to exact agreement with the frozen dataset (J17 R27), SHA-256
+7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4.
+The dataset is read by the operator-run analysis program only in P8, after
+the output manifest has been committed and the section 2 checks have passed.
+No agent opens either source, and no new preparatory inspection is required.
+
+The prespecified dataset field name is "label". This is an input contract,
+not a claim that a new structural inspection has confirmed it. Before any
+metric calculation:
+- verify both source hashes before parsing either source;
+- require 1143 dataset lines and unique CSV row_ids covering exactly the
+  zero-based dataset line indices 0 through 1142;
+- for each i in T, parse dataset line i as a JSON object and require exactly
+  one top-level "label" field; missing or duplicated fields cause STOP;
+- require both the CSV label and the dataset label to be strings in the
+  exact four-class vocabulary; no lowercasing, alias mapping or repair;
+- require the two label strings to be identical for every one of the 861
+  assigned test row_ids. A single mismatch causes STOP before metrics.
+Only T is used to select test rows; gold never selects or excludes rows
+except for the already frozen analysis populations. Dataset gold outside T
+is not extracted for analysis. The split manifest (R29) is not opened.
+
+There is no fallback to the other source, reconciliation, relabelling,
+row omission or automatic field-name discovery after a failure. Any source
+contract failure must be resolved explicitly and recorded under the frozen
+protocol before analysis can proceed; source bytes remain unchanged.
+Successful provenance verification is recorded with the two source hashes,
+861 comparisons and an aggregate equality flag. Error reporting follows J17
+H: no gold values, input text or per-row comparison table is exported to the
+repository or console. Gold use remains restricted to operator-run P8.
+
+============================================================================
+4. Per-row reconstruction
+============================================================================
+
+4.1 Row keys. For each model and each of the four conditions, exactly one
+final record per test row_id (J17 I1). H-matched and D-matched records are
+paired by row_id (J9 s.4).
+
+4.2 Parsing. [NEW] The analysis recomputes every J7 field from the raw
+generated text of the final record using the frozen parser imported from
+runner v4 (R23, hash-verified; J17 C), and compares it with the parse stored
+in the record. Any difference: STOP, treated as an implementation defect
+under J13 v1 s.13 (no regeneration; correction only from preserved tokens).
+Fields used: prediction_valid and label (J7 s.4), schema_compliant (J7 s.5),
+fence_stripped (J7 s.2), h_manipulation_applied (J7 s.6),
+assessment_sentence_count and assessment_within_two_sentences (J7 s.7),
+d_rule_evaluable and d_manipulation_applied (J7 s.8-9), D-rule result and
+inactive-field compliance by branch (J7 s.10; DR).
+
+4.3 D-rule. [FROZEN] Applied only when d_rule_evaluable is true; enum-valid
+forbidden combinations give D_rule = invalid; inactive fields are ignored
+and their compliance is recorded separately (DR; J7 s.8, s.10).
+
+============================================================================
+5. Primary and sensitivity estimands (per model)
+============================================================================
+
+Notation: for test row i, H_i and D_i are the H-matched and D-matched labels
+when prediction_valid is true; g_i is gold.
+
+5.1 Paired-valid population (J9 s.3): rows with prediction_valid true in
+both H-matched and D-matched. N_valid_pair = its size. Report the H and D
+prediction-valid rates over 861 rows and paired-valid coverage =
+N_valid_pair / 861 (J9 s.3; policy mandatory_validity_reporting).
+
+5.2 Delta_valid (J9 s.4-5): d_i = I(D_i = g_i) - I(H_i = g_i);
+Delta_valid = sum(d_i) / N_valid_pair; undefined if N_valid_pair = 0
+(J10 s.10).
+
+5.3 Delta_all (J9 s.9): over all 861 rows, H_correct_all = 1 iff H valid and
+H = gold, else 0; likewise for D; Delta_all = mean(D_correct_all -
+H_correct_all). If paired-valid coverage < 0.95, a flag
+"delta_all_same_prominence" is set to true (J9 s.9).
+
+5.4 Robustness descriptor (J9 s.10): "robust_to_invalid_handling" is true
+only if Delta_valid and Delta_all have the same strict sign; false if
+either is exactly zero or signs differ. If Delta_valid is undefined, the
+descriptor is null with reason "undefined_delta_valid", not false.
+
+5.5 Delta_PP (J9 s.11): rows with both prediction_valid, h_manipulation_
+applied and d_manipulation_applied true; same contrast; report size and
+coverage (size / 861); undefined if the population is empty.
+
+5.6 Delta_MacroRecall (J9 s.7): on the paired-valid population, recall of
+each of the four gold classes for H and for D; MacroRecall = unweighted mean
+of the four; Delta = MacroRecall_D - MacroRecall_H; undefined if any class
+has zero gold support. Class recalls are reported whenever defined.
+
+5.7 Cross-model descriptor (J9 s.20): "directionally_consistent" is true
+only if all four models have the same strict sign of Delta_valid; false if
+all are defined but any is zero or signs differ. If any Delta_valid is
+undefined, the descriptor is null with reason "undefined_model_delta".
+
+============================================================================
+6. Transition mechanism (per model, paired-valid population)
+============================================================================
+
+[FROZEN] J9 s.12-18 and the policy transition_mechanism block:
+- full 4 x 4 H -> D matrix in the order ambiguous, neutral, contradiction,
+  entailment, all cells retained;
+- groups into_neutral, out_of_neutral, non_neutral_switch with their
+  corrective, harmful and accuracy-neutral counts and rates over
+  N_valid_pair, and net contribution per group;
+- over_neutralization = into_neutral AND gold != neutral, reported with its
+  identity to harmful_into_neutral + accuracy_neutral_into_neutral;
+- the exact decomposition identity is verified with integer counts; any
+  mismatch: STOP as an analysis bug (J9 s.17).
+[FROZEN] Descriptive only; no intervals (J10 s.18).
+
+============================================================================
+7. Bootstrap inference (J10 v2)
+============================================================================
+
+7.1 Canonical component order (J10 s.3): scan test rows in ascending row_id,
+append each group_id at first occurrence; exactly 114 components, else STOP.
+Matrix position k refers to the k-th component of this list.
+
+7.2 Replicate composition (J10 s.5): row b of the matrix gives 114 component
+positions; every row of a selected component enters with that component's
+multiplicity; H and D data of a row always enter together.
+
+7.3 Computation [NEW; equivalent to J10 s.5-6]. All four estimands are
+functions of sums of row-level integer quantities: three contrasts are
+single ratios; Delta_MacroRecall is the mean of four class-specific recall
+differences. For each component the code
+precomputes integer sufficient statistics (for example: number of
+paired-valid rows; sum of d_i over them; number of rows; sum of
+D_correct_all - H_correct_all; per-protocol count and sum; per gold class
+and condition, paired-valid support and correct counts). With W the
+50000 x 114 matrix of component multiplicities per replicate (counts of
+each position in each matrix row), every replicate statistic is W times the
+component statistics, computed in signed int64 arithmetic. Convert the
+uint16 index positions to multiplicity counts; never accumulate numerators,
+counts or matrix products in uint16. Supports and population denominators
+are recomputed from the weighted sums in every replicate; original-sample
+supports must not be reused for replicate ratios. This is
+mathematically identical to expanding rows by multiplicity and recomputing
+each estimand from scratch (J10 s.6); PC3 verifies the equivalence (s.10).
+
+7.4 Undefined replicates (J10 s.10): Delta_valid undefined with zero
+paired-valid rows; Delta_PP with zero per-protocol rows;
+Delta_MacroRecall when any gold class has zero support in the replicate's
+paired-valid population. No imputation. finite_bootstrap_fraction =
+finite replicates / 50000.
+
+7.5 Intervals (J10 s.9, s.11, s.15, s.17): percentile intervals over finite
+replicates with numpy.quantile(method="linear"):
+- Delta_valid: unadjusted [0.025, 0.975] and Bonferroni
+  [0.00625, 0.99375] for M = 4;
+- Delta_all, Delta_PP, Delta_MacroRecall: unadjusted [0.025, 0.975] only;
+- no interval when finite_bootstrap_fraction < 0.95; the reason is
+  reported (J10 s.11-12, s.24).
+
+7.6 Indicators (J10 s.13, s.16): nominal_evidence true only if the
+unadjusted Delta_valid interval lies strictly on one side of zero;
+familywise_confirmed true only if the Bonferroni interval does; a bound
+equal to zero fails both; direction = side of zero of the complete interval.
+"Inferentially established" is used only for familywise-confirmed effects.
+
+[NEW] An indicator whose required interval is undefined is null with the
+interval's reason code, not false. A defined interval containing or touching
+zero gives false. Its direction is null with reason "interval_not_one_sided".
+Nominal and adjusted indicators use their own intervals; direction is
+reported separately for each. These nulls distinguish unavailable inference
+from a defined interval that fails the evidence criterion.
+
+============================================================================
+8. Descriptive analyses outside J9
+============================================================================
+
+8.1 [FROZEN] NLI baseline: J17 section B9 (metrics, populations P_B, 3 x 3,
+4 x 3 and 3 x 5 matrices, undefined-denominator rules), implemented as
+written there.
+
+8.2 Roles and scope.
+[FROZEN; DECISIONS.md five-condition framework, amended prompt protocol]
+- H-base: diagnostic, intentionally underspecified task definition.
+- H-direct: secondary control, full definitions, direct final decision.
+- H-matched: explicit brief holistic assessment before the final decision.
+- D-matched: structured reference-aware decomposition before the decision.
+- D-rule: deterministic aggregation of D-matched intermediates; no separate
+  model prompt or inference call.
+The structured treatment is not claimed to isolate "structure only";
+its ordering, fields and named categories are part of the manipulation.
+
+[NEW] Sections 8.3-8.6 are descriptive reporting choices fixed here before
+analysis. No confidence intervals, significance tests or inferential claims
+are added. They do not enter J9 estimands, M or the Bonferroni family.
+
+8.3 All four LLM conditions, separately for each model x condition.
+[NEW] On T (861 rows), report counts and rates for prediction_valid,
+schema_compliant and fence_stripped, each with denominator 861. Do not
+condition these rates on prediction validity.
+Report:
+- accuracy_valid = valid correct / valid predictions;
+- accuracy_all = valid correct / 861, with invalid predictions incorrect;
+- valid coverage, numerator and denominator for both accuracies;
+- predicted-label counts and shares over all 861 rows, with four labels and
+  a separate invalid category; additionally label shares among valid rows;
+- a 4 x 4 gold-by-prediction matrix restricted to valid predictions;
+- a 4 x 5 gold-by-prediction matrix on T with an invalid prediction column.
+Class order is ambiguous, neutral, contradiction, entailment; invalid is
+last. Retain zero cells. These matrices are not transition matrices.
+An empty valid population makes accuracy_valid and valid-only label shares
+undefined; the all-row matrix and accuracy_all remain defined.
+
+8.4 Manipulation and compliance diagnostics.
+[NEW] H-matched: h_manipulation_applied count/rate over 861; distribution of
+assessment_sentence_count among records where the frozen parser supplies a
+count, including zero; report the missing-count count separately. Report
+assessment_within_two_sentences over that same count-available population,
+and its coverage over 861. Report the flag as implemented by J7, including
+the empty-assessment convention; do not reinterpret it as a nonempty or
+successful assessment. Manipulation success remains a separate flag.
+
+[NEW] D-matched: d_rule_evaluable and d_manipulation_applied counts/rates
+over 861. Partition all rows into exactly three mutually exclusive states:
+- not evaluable: intermediate parsing, duplication, type or enum failure;
+- evaluable but D-rule invalid: enum-valid forbidden combination;
+- valid D-rule: a result in the four frozen label classes.
+Report their counts/shares over 861. Report D-rule label distribution over
+valid D-rule rows, with its count and coverage; no imputation for the other
+states.
+
+[FROZEN] Inactive-field compliance is separate by branch/field and cannot
+repair, alter, invalidate or discard a D-rule result (J7 s.10; frozen prompt
+protocol). [NEW] For each branch, use records where the frozen parser
+provides that branch and a boolean compliance result. Report compliant and
+noncompliant counts, their denominator, and unavailable diagnostics over
+861. Do not require a valid final label for this diagnostic. Never change
+the frozen parser's handling of a missing or duplicated field.
+
+8.5 D-rule agreement and accuracy.
+[FROZEN] The self-inconsistency denominator is valid-only (DECISIONS.md
+frozen J5/output-protocol record).
+[NEW; implements that denominator] Let Q be rows with both a valid
+D-matched final label and a valid D-rule result. Agreement and disagreement
+rates use Q; report |Q| and |Q|/861. If Q is empty both rates are undefined.
+Disagreement is a descriptive final-label/D-rule inconsistency diagnostic.
+
+[FROZEN] Guideline 5 caveat: the D-rule implements the general label
+definitions and Guideline 6, but does not separately encode the personal-
+surname rule of Guideline 5. Disagreement in surname cases may partly
+reflect the documented Guideline 5/6 tension; it does not by itself prove
+model self-inconsistency. No new surname-case selection or post hoc subset
+analysis is introduced here.
+
+[NEW] D-rule accuracy and a 4 x 4 confusion matrix use all valid D-rule
+rows, independently of final-label validity. Report this population's size
+and coverage. Accuracy is undefined if the population is empty. This
+population can differ from Q; never use its accuracy as the paired contrast
+in section 8.6 without recomputing both sides on Q.
+
+8.6 Three prespecified secondary descriptive contrasts.
+[NEW; motivated by the frozen condition roles] Report:
+- H-direct minus H-base: explicit task/class-definition contrast;
+- H-matched minus H-direct: elicited pre-decision assessment contrast;
+- D-matched final label minus D-rule: model-versus-rule aggregation contrast.
+The second does not measure unobserved internal computation. The third
+retains the Guideline 5 caveat. These contrasts do not replace the J9
+H-matched versus D-matched primary.
+
+For each contrast and model, use rows where both compared predictions are
+valid. The third uses Q exactly. Report each side's accuracy on that same
+population, the integer signed difference in correct counts, the contrast
+(difference / population size), size and coverage over 861. If empty, the
+accuracies and contrast are undefined. As a separately labelled supplement,
+report the all-861 contrast with each invalid or unavailable prediction
+counted as incorrect, together with each side's validity coverage. A
+non-evaluable or forbidden-invalid D-rule is unavailable for this supplement.
+No secondary paired population is substituted for a J9 population.
+
+============================================================================
+9. Numerical representation and outputs
+============================================================================
+
+[NEW] Point estimates are computed exactly as integer numerators and
+denominators and reported as both the reduced integer pair and a float64
+value. Macro metrics and macro differences first combine their component
+ratios using exact rational arithmetic, then convert once to float64;
+undefined components are handled by the relevant J9 or J17 support rule.
+Do not subtract already rounded decimal recalls. Count-based fractions also
+retain their original numerator and denominator as population evidence.
+The transition identity is checked on integer counts.
+[NEW] Bootstrap replicate values are float64 ratios of integer sums;
+quantiles are computed on these values.
+[NEW] Undefined values are written as null with a fixed reason code
+(e.g. "zero_paired_valid", "zero_class_support", "finite_fraction_below_0.95").
+[NEW] Output JSON uses UTF-8 without BOM, sorted keys, indent=2, LF and a
+final LF, with allow_nan=false. NaN and Infinity are never JSON outputs;
+unexpected non-finite results cause STOP rather than becoming missing data.
+Expected undefined estimates are null with their fixed reason codes. Class
+and condition array order is explicit, never derived from hash iteration.
+The deterministic aggregate result payload contains no timestamps, elapsed
+times, process IDs or output-location-dependent paths. Operational metadata
+is separate and external. Two authorized synthetic verification runs on
+identical inputs produce byte-identical result payloads; this requirement
+does not authorize a repeat of real-data analysis or inference.
+[FROZEN] Repository export: aggregates only (J17 I5). Row-level tables
+(per-row correctness, predictions) stay in analysis/.
+
+============================================================================
+10. Verification on synthetic data (PC3)
+============================================================================
+
+[FROZEN] PC3 uses synthetic data only (J17 A2). [NEW] The synthetic suite:
+
+10.1 Hand-computed cases with known results, including: identical H and D
+(all deltas zero); one corrective and one harmful switch; all invalid in one
+condition (Delta_valid undefined, Delta_all defined); an absent gold class
+(Delta_MacroRecall undefined); empty per-protocol population.
+
+10.2 Transition identity: on exactly 1000 generated synthetic datasets,
+using the integer seeds 0 through 999 inclusive, one dataset per seed, the
+integer transition decomposition equals the signed correct-count difference
+exactly. For nonempty paired-valid populations its ratio equals Delta_valid;
+for an empty population verify zero counts and an undefined Delta_valid.
+The fixture-generation algorithm and parameters are frozen under PC1 before
+PC3; no seed, failed case or generated dataset is discarded or replaced.
+
+10.3 Bootstrap equivalence: on synthetic data with a synthetic 114-component
+structure, the matrix-product computation (7.3) equals naive row expansion
+by multiplicity for all four estimands, including population supports and
+undefined masks. Use these zero-based frozen-matrix replicate IDs:
+0, 1, 2, 3, 4, 10, 100, 1000, 10000, 49999.
+Also use explicitly labelled synthetic index rows: all 114 selections of
+component 0; all 114 of component 113; every position once; 57 selections
+each of components 0 and 113. Construct fixtures that produce empty paired
+or per-protocol populations and zero class supports for those rows. The
+synthetic rows never replace or augment the real-analysis frozen matrix.
+Compare all integer sufficient statistics exactly. Compute both reference
+and optimized float64 replicate values by the same final ratio/mean rule;
+compare finite values exactly and undefined values by mask.
+
+10.4 Canonical order: a synthetic split whose first-occurrence order differs
+from sorted group_id order yields the J10 order, not the sorted one.
+
+10.5 Undefined replicates and intervals: synthetic cases with known finite
+fractions below, exactly at and above 0.95; quantile results compared with
+a direct numpy.quantile call; bounds exactly zero fail both indicators.
+
+10.6 Parser consistency: synthetic records whose stored parse differs from
+the recomputed parse cause STOP.
+
+10.7 Integrity failures: wrong matrix hash, shape, dtype or range; wrong
+component count; manifest or index mismatch: each causes STOP. Include
+861-record sets with one missing and one extra row_id, duplicate terminal
+selections, event/record hash disagreement, wrong baseline status, and
+unresolved attempts. Include null-versus-false checks for undefined estimates
+and intervals, and rejection of non-finite JSON results. Add synthetic gold
+provenance cases: matching sources, a single swapped/mismatched label,
+missing or duplicated dataset label field, non-string or out-of-vocabulary
+label, incorrect dataset line count and invalid row-index coverage. Each
+failure causes STOP before metric output, without fallback or correction.
+
+10.8 Determinism: two runs on the same synthetic inputs give byte-identical
+outputs.
+
+10.9 B9 metrics: hand-computed cases for F1 with zero predictions, macro
+undefined on zero support, and the 3 x 5 treatment of ambiguous and invalid.
+
+10.10 Secondary reporting: hand-computed cases for all three contrast
+orientations, different valid populations, D-rule unavailable versus
+forbidden-invalid, an empty Q, inactive-field noncompliance that leaves the
+D-rule unchanged, and 4 x 4 versus 4 x 5 confusion-matrix populations.
+
+[NEW] Random generation exists only in the synthetic fixture/test harness,
+with seeds fixed and recorded before PC3; it is absent from the real-data
+analysis path. Freeze the fixture definitions and test code with the analysis
+implementation under PC1 before the PC3 execution. Do not choose different
+replica IDs, fixtures or success criteria after inspecting real results.
+
+[NEW] PC3 report: test list with pass/fail, synthetic seeds, code hash;
+frozen and listed in the PC5 pre-campaign manifest (J17 A2).
+
+============================================================================
+11. Open items before freeze
+============================================================================
+
+1. Review of this complete v4 candidate, including the gold provenance
+   cross-check (s.3) and secondary reporting choices (s.8.3-8.6).
+2. Freeze this specification before PC1 implementation, together with its
+   decision entry and cryptographic artifact identity.
+
+Closed in v2: dataset gold-field discovery is unnecessary; the frozen CSV
+label column is the selected source. Condition-role checks and the D-rule
+caveat are incorporated. Metric denominators, exact row-set/terminal-event
+checks, undefined indicators, numerical representation and prespecified
+synthetic bootstrap equivalence cases are explicit.
+Closed in v3: the v2 sole-source choice is superseded. Gold provenance is
+checked against dataset field "label" in P8, with a fixed input contract and
+STOP on any discrepancy; no preparatory
+locked-source read is added. Section 10.2 fixes both the number of datasets
+and their seeds before PC3.
+Closed in v4: restore the historical v2 closure text and explicitly record
+its supersession in v3. This is an editorial correction only; sections
+1-10 are unchanged from v3.
+No implementation or execution is authorized by this candidate alone; the
+J17 PC1-PC5 sequence and operator-only campaign boundary remain in force.

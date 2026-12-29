@@ -1,0 +1,155 @@
+{
+  "version": 2,
+  "status": "pre_output_amendment_effective_only_after_review_pass_and_freeze_registration",
+  "authority": {
+    "txt_is_authoritative": true,
+    "json_is_machine_readable_subset": true,
+    "divergence_action": "stop_until_reconciled"
+  },
+  "supersedes": {
+    "txt": {
+      "path": "protocol/j13_preexecution_policy_v1.txt",
+      "sha256": "20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a"
+    },
+    "json": {
+      "path": "protocol/j13_preexecution_policy_v1.json",
+      "sha256": "9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f"
+    },
+    "rule": "All J13 v1 rules remain in force except where explicitly amended by v2."
+  },
+  "triggering_audit": {
+    "runner_commit": "06f4028",
+    "runner_sha256": "2c644d92243352b6177dd07a5bdc69705e6d1f284fa5f408cbea8af68fd1f395",
+    "failed_dry_run_report_path": "audit/c1_j13_dry_run_v1_failed_report.json",
+    "failed_dry_run_report_sha256": "d406d8bef5ca96155b601c55db2a5ca63b1246e8eb519f9c915b6f3475ddbd57",
+    "weights_loaded": false,
+    "generation_performed": false,
+    "C1_model_output_generated": false,
+    "sole_failure": {
+      "model_id": "gemma2_9b_it",
+      "repo_id": "google/gemma-2-9b-it",
+      "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "native_eos_token_ids": [
+        1
+      ],
+      "turn_ending_token": "<end_of_turn>",
+      "turn_ending_token_id": 107
+    }
+  },
+  "j8_exception": {
+    "superseded_clause": "J8 section 8 exact copy of native generation-config EOS",
+    "scope": "gemma2_9b_it_only",
+    "native_eos_provenance_preserved": true,
+    "native_eos_token_ids": [
+      1
+    ],
+    "effective_eos_token_ids": [
+      1,
+      107
+    ],
+    "effective_pad_token_id": 0,
+    "only_permitted_added_eos_token_id": 107
+  },
+  "effective_eos_by_model": {
+    "qwen2.5_7b_instruct": {
+      "native": [
+        151645,
+        151643
+      ],
+      "effective": [
+        151645,
+        151643
+      ],
+      "must_be_identical": true
+    },
+    "llama3.1_8b_instruct": {
+      "native": [
+        128001,
+        128008,
+        128009
+      ],
+      "effective": [
+        128001,
+        128008,
+        128009
+      ],
+      "must_be_identical": true
+    },
+    "gemma2_9b_it": {
+      "native": [
+        1
+      ],
+      "effective": [
+        1,
+        107
+      ],
+      "must_be_identical": false,
+      "required_turn_ending_token": "<end_of_turn>",
+      "required_turn_ending_token_id": 107
+    },
+    "mistral_7b_instruct_v0.3": {
+      "native": [
+        2
+      ],
+      "effective": [
+        2
+      ],
+      "must_be_identical": true
+    }
+  },
+  "guardrails": {
+    "record_native_and_effective_eos_for_every_model": true,
+    "turn_ending_token_must_be_in_effective_eos": true,
+    "unexpected_native_effective_difference_is_stop": true,
+    "preserve_eos_list_order": true
+  },
+  "generation_config_enforcement": {
+    "save_native_model_generation_config_before_override": true,
+    "construct_effective_generation_config_fresh": true,
+    "replace_model_generation_config_with_deepcopy_of_effective": true,
+    "verify_model_generation_config_equals_effective": true,
+    "verify_do_sample_false": true,
+    "verify_repetition_penalty_one": true,
+    "pass_effective_generation_config_explicitly_to_generate": true,
+    "gemma_effective_eos_token_id": [
+      1,
+      107
+    ]
+  },
+  "decoding_finish_reason": {
+    "eos_basis": "effective_eos_token_ids",
+    "remove_exactly_one_terminal_eos_before_decode": true,
+    "preserve_nonterminal_special_tokens": true,
+    "finish_reason_priority": [
+      "eos",
+      "max_new_tokens",
+      "other"
+    ],
+    "eos_precedence_at_token_256": true
+  },
+  "synthetic_tests": {
+    "gemma_terminal_eos_ids": [
+      1,
+      107
+    ],
+    "each_terminal_eos_removed_exactly_once": true,
+    "nonterminal_eos_preserved": true,
+    "existing_j13_v1_tests_remain_mandatory": true
+  },
+  "output_logging": {
+    "terminal_eos_token_id_per_row": true,
+    "gemma_dev_format_distribution_values": [
+      1,
+      107,
+      null
+    ],
+    "distribution_is_descriptive_not_gate": true
+  },
+  "no_other_protocol_change": true,
+  "pre_generation_gates": [
+    "review_pass_and_freeze_j13_v2",
+    "freeze_new_j12_manifest_version",
+    "implement_review_commit_runner_v2",
+    "runner_v2_model_free_dry_run_pass"
+  ]
+}

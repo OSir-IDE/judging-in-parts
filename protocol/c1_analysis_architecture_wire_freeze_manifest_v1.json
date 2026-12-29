@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "bytes": 45032,
+      "lines": 727,
+      "path": "protocol/c1_analysis_external_artifact_contract_v6.md",
+      "sha256": "d8e0fe3d9442af5216c94c32013c0ee55dce7923b5716b1ef0adb1ca2f218ef6"
+    },
+    {
+      "bytes": 22257,
+      "lines": 358,
+      "path": "protocol/c1_analysis_architecture_v7.md",
+      "sha256": "350f478c12158ec3ba876fb3b3e3d5fcf1d9b584c03522023e49b0354765fdca"
+    }
+  ],
+  "boundary": "Document freeze only. No implementation freeze, PC1 completion, production P0, test inference or P8 authorization.",
+  "header_note": "Approved CANDIDATE headers remain unchanged. Frozen status is established by this manifest, DECISIONS.md and their freeze commit.",
+  "pending_dependencies": [
+    "Reviewed environment-reference schema and operator capture; actual Python/NumPy pin required before code freeze.",
+    "Numerical-result contract and enumerated synthetic fixtures.",
+    "Runner contract including gate schemas and total ordering O1.",
+    "P6 builder contract including input-hash replay and inspector."
+  ],
+  "previously_frozen_references": [
+    {
+      "bytes": 56468,
+      "freeze_commit": "5e24f53",
+      "lines": 1057,
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234"
+    },
+    {
+      "bytes": 28817,
+      "freeze_commit": "af151d6",
+      "lines": 505,
+      "path": "protocol/c1_analysis_implementation_spec_v4.txt",
+      "sha256": "4f20b797d8452e31f10f6adfb7c174616ccb5013458d8a6a549e86db38ce5077"
+    },
+    {
+      "bytes": 28721,
+      "freeze_commit": "3ba6564",
+      "lines": 482,
+      "path": "protocol/c1_p0_materialization_spec_v4.txt",
+      "sha256": "ba55f1c5413a10c1dbb6acb75c779c6acc4cf019dca3581bf3e1e47913b31e38"
+    },
+    {
+      "bytes": 133826,
+      "freeze_commit": "7e591d5",
+      "lines": 2653,
+      "path": "c1_j13_runner_v4.py",
+      "sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d"
+    }
+  ],
+  "review": "Claude PASS for wire v6 and architecture v7.",
+  "status": "FROZEN_UPON_COMMIT",
+  "version": 1
+}

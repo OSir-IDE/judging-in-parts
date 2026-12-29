@@ -1,0 +1,103 @@
+{
+  "freeze_type": "c1_j16_schema_v2_dev_artifact_freeze",
+  "schema_version": 2,
+  "final_M": 4,
+  "development_gold_inspected": false,
+  "development_accuracy_computed": false,
+  "generation_jsonl_semantically_inspected_during_freeze": false,
+  "artifacts": [
+    {
+      "path": "results/c1_schema_v2_dev/qwen2.5_7b_instruct/dev_generation_schema_v2.jsonl",
+      "sha256": "b2a291da943b2b8abeb9e315f43859846941e304071f37ba331ec9bcadb0111a",
+      "bytes": 1904085,
+      "lines": 1128
+    },
+    {
+      "path": "results/c1_schema_v2_dev/qwen2.5_7b_instruct/dev_run_metadata_schema_v2.json",
+      "sha256": "250e083e5491454dad0df4190c61b37ebf61bf936580f59f354fb07a7bcbceb9",
+      "bytes": 9706
+    },
+    {
+      "path": "results/c1_schema_v2_dev/qwen2.5_7b_instruct/rendered_prompt_audit_20_schema_v2.jsonl",
+      "sha256": "360bbb0d0712df16ea59272952e34011047ef2e11585d95ce941b061648b828f",
+      "bytes": 266416,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_schema_v2_dev/qwen2.5_7b_instruct/dev_format_report_schema_v2.json",
+      "sha256": "f3da618ff6d8301c91636e443233626da831e209244769bcf9fcec0e679d5f0e",
+      "bytes": 4669
+    },
+    {
+      "path": "results/c1_schema_v2_dev/llama3.1_8b_instruct/dev_generation_schema_v2.jsonl",
+      "sha256": "a934245bd55eebaa52a9c372d68add6d46d13a342e59bbcda504d394183d959d",
+      "bytes": 1967409,
+      "lines": 1128
+    },
+    {
+      "path": "results/c1_schema_v2_dev/llama3.1_8b_instruct/dev_run_metadata_schema_v2.json",
+      "sha256": "154e4607c520281a51d846053991858e81525641ed530b31c6e4ecab7b861a25",
+      "bytes": 9792
+    },
+    {
+      "path": "results/c1_schema_v2_dev/llama3.1_8b_instruct/rendered_prompt_audit_20_schema_v2.jsonl",
+      "sha256": "a4851f71e6866eea361d7cb6d309a045d08ebef7cdec5467bb289f2024274aa4",
+      "bytes": 273376,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_schema_v2_dev/llama3.1_8b_instruct/dev_format_report_schema_v2.json",
+      "sha256": "3eee89bf75413f67fc05156e9020b42a57818f153849c618e6bc96944c6285b1",
+      "bytes": 4768
+    },
+    {
+      "path": "results/c1_schema_v2_dev/gemma2_9b_it/dev_generation_schema_v2.jsonl",
+      "sha256": "d4a3580bfafb64297ae54ba12dda2007031b5d752702485a2a96868edaae3ff3",
+      "bytes": 1883325,
+      "lines": 1128
+    },
+    {
+      "path": "results/c1_schema_v2_dev/gemma2_9b_it/dev_run_metadata_schema_v2.json",
+      "sha256": "36e0116c267581ede25d2b3e978aaa49cc5f57ce77b09d69f28e96124467dc12",
+      "bytes": 9601
+    },
+    {
+      "path": "results/c1_schema_v2_dev/gemma2_9b_it/rendered_prompt_audit_20_schema_v2.jsonl",
+      "sha256": "3c4dd7d8d81c13a4718e79fb74bad4cc84c028c1def4006bec4e3a491a762b9d",
+      "bytes": 259056,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_schema_v2_dev/gemma2_9b_it/dev_format_report_schema_v2.json",
+      "sha256": "31226e6322ee6ccb00c771e56d4f0a75d765a1ce6c3e78396c296a232e0892b9",
+      "bytes": 4628
+    },
+    {
+      "path": "results/c1_schema_v2_dev/mistral_7b_instruct_v0.3/dev_generation_schema_v2.jsonl",
+      "sha256": "e658fc7d16fcc9b6323c366af631d943c075711059daa92e615bb7a17717c4a1",
+      "bytes": 1949414,
+      "lines": 1128
+    },
+    {
+      "path": "results/c1_schema_v2_dev/mistral_7b_instruct_v0.3/dev_run_metadata_schema_v2.json",
+      "sha256": "abbc8540497691ac88c56e11b468ea38cc39bf14caa2759f4cede7e61107d4c4",
+      "bytes": 9541
+    },
+    {
+      "path": "results/c1_schema_v2_dev/mistral_7b_instruct_v0.3/rendered_prompt_audit_20_schema_v2.jsonl",
+      "sha256": "221579400b4ed71425533e5a6f1c501747c3a17f358f9e6ddbf0cd41fd2f5919",
+      "bytes": 255536,
+      "lines": 80
+    },
+    {
+      "path": "results/c1_schema_v2_dev/mistral_7b_instruct_v0.3/dev_format_report_schema_v2.json",
+      "sha256": "2cc07b53f69fd4266f77de2125277e660ac865747c4122ace56caa5b2375e864",
+      "bytes": 4582
+    },
+    {
+      "path": "results/c1_schema_v2_dev/j16_schema_v2_format_gate_report.json",
+      "sha256": "fca444e3563b010798edbf3f2375dff5d07929fe28654b17fe4afadbcfb9138d",
+      "bytes": 4889
+    }
+  ]
+}

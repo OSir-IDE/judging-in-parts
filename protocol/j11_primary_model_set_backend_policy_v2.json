@@ -1,0 +1,358 @@
+{
+  "version": 2,
+  "primary_model_family": {
+    "M": 4,
+    "order": [
+      "qwen2.5_7b_instruct",
+      "llama3.1_8b_instruct",
+      "gemma2_9b_it",
+      "mistral_7b_instruct_v0.3"
+    ],
+    "models": [
+      {
+        "id": "qwen2.5_7b_instruct",
+        "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "model_type": "qwen2",
+        "architecture": "Qwen2ForCausalLM",
+        "tokenizer_class": "Qwen2Tokenizer",
+        "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "chat_template_chars": 2507,
+        "access": "verified",
+        "access_type": "public",
+        "attn_implementation": "sdpa",
+        "dynamic_template_policy": {
+          "dynamic_hints_detected": [],
+          "runtime_overrides": {}
+        },
+        "backend_preflight": {
+          "pass": true,
+          "effective_attn_implementation": "sdpa",
+          "model_class": "Qwen2ForCausalLM",
+          "training": false,
+          "is_loaded_in_4bit": true,
+          "parameter_devices": [
+            "cuda:0"
+          ],
+          "input_embeddings_dtype": "torch.bfloat16",
+          "lm_head_dtype": "torch.bfloat16",
+          "linear4bit_modules": 196,
+          "parameter_numel_by_dtype": {
+            "torch.bfloat16": 1090328064,
+            "torch.uint8": 3262644224
+          }
+        },
+        "special_tokens_and_generation": {
+          "config": {
+            "bos_token_id": 151643,
+            "eos_token_id": 151645,
+            "pad_token_id": null
+          },
+          "tokenizer": {
+            "bos_token": null,
+            "bos_token_id": null,
+            "eos_token": "<|im_end|>",
+            "eos_token_id": 151645,
+            "pad_token": "<|endoftext|>",
+            "pad_token_id": 151643
+          },
+          "native_generation_config": {
+            "bos_token_id": 151643,
+            "eos_token_id": [
+              151645,
+              151643
+            ],
+            "pad_token_id": 151643,
+            "do_sample": true,
+            "max_length": null,
+            "max_new_tokens": null,
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "top_k": 20
+          },
+          "j8_resolution": {
+            "native_eos_exact": [
+              151645,
+              151643
+            ],
+            "effective_pad_token_id": 151643,
+            "effective_pad_source": "native_generation_config"
+          }
+        }
+      },
+      {
+        "id": "llama3.1_8b_instruct",
+        "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "model_type": "llama",
+        "architecture": "LlamaForCausalLM",
+        "tokenizer_class": "TokenizersBackend",
+        "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+        "chat_template_chars": 4614,
+        "access": "verified",
+        "access_type": "gated_access_approved",
+        "attn_implementation": "sdpa",
+        "dynamic_template_policy": {
+          "dynamic_hints_detected": [
+            "date_string",
+            "today",
+            "Today Date"
+          ],
+          "date_string_argument": "do_not_pass",
+          "native_default_date_string": "26 Jul 2024",
+          "native_knowledge_date_text": "December 2023",
+          "reason": "Pinned native chat template deterministically supplies 26 Jul 2024 when date_string is undefined."
+        },
+        "backend_preflight": {
+          "pass": true,
+          "effective_attn_implementation": "sdpa",
+          "model_class": "LlamaForCausalLM",
+          "training": false,
+          "is_loaded_in_4bit": true,
+          "parameter_devices": [
+            "cuda:0"
+          ],
+          "input_embeddings_dtype": "torch.bfloat16",
+          "lm_head_dtype": "torch.bfloat16",
+          "linear4bit_modules": 224,
+          "parameter_numel_by_dtype": {
+            "torch.bfloat16": 1050939392,
+            "torch.uint8": 3489660928
+          }
+        },
+        "special_tokens_and_generation": {
+          "config": {
+            "bos_token_id": 128000,
+            "eos_token_id": [
+              128001,
+              128008,
+              128009
+            ],
+            "pad_token_id": null
+          },
+          "tokenizer": {
+            "bos_token": "<|begin_of_text|>",
+            "bos_token_id": 128000,
+            "eos_token": "<|eot_id|>",
+            "eos_token_id": 128009,
+            "pad_token": null,
+            "pad_token_id": null
+          },
+          "native_generation_config": {
+            "bos_token_id": 128000,
+            "eos_token_id": [
+              128001,
+              128008,
+              128009
+            ],
+            "pad_token_id": null,
+            "do_sample": true,
+            "max_length": null,
+            "max_new_tokens": null,
+            "temperature": 0.6,
+            "top_p": 0.9,
+            "top_k": null
+          },
+          "j8_resolution": {
+            "native_eos_exact": [
+              128001,
+              128008,
+              128009
+            ],
+            "effective_pad_token_id": 128001,
+            "effective_pad_source": "first_native_eos"
+          }
+        }
+      },
+      {
+        "id": "gemma2_9b_it",
+        "repo_id": "google/gemma-2-9b-it",
+        "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+        "model_type": "gemma2",
+        "architecture": "Gemma2ForCausalLM",
+        "tokenizer_class": "GemmaTokenizer",
+        "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+        "chat_template_chars": 591,
+        "access": "verified",
+        "access_type": "gated_access_approved",
+        "attn_implementation": "eager",
+        "dynamic_template_policy": {
+          "dynamic_hints_detected": [],
+          "runtime_overrides": {}
+        },
+        "attention_rationale": {
+          "sdpa_class_support_flag": true,
+          "sdpa_rejected_for_protocol": true,
+          "reason": "In transformers 5.17.0 the resolved generic SDPA interface accepts Gemma2 softcap/sliding_window through **kwargs but does not apply those kwargs. The eager path explicitly applies attn_logit_softcapping, while Gemma2Model constructs create_sliding_window_causal_mask for sliding-attention layers."
+        },
+        "backend_preflight": {
+          "pass": true,
+          "effective_attn_implementation": "eager",
+          "model_class": "Gemma2ForCausalLM",
+          "training": false,
+          "is_loaded_in_4bit": true,
+          "parameter_devices": [
+            "cuda:0"
+          ],
+          "input_embeddings_dtype": "torch.bfloat16",
+          "lm_head_dtype": "torch.bfloat16",
+          "linear4bit_modules": 294,
+          "parameter_numel_by_dtype": {
+            "torch.bfloat16": 918109696,
+            "torch.uint8": 4161798144
+          }
+        },
+        "special_tokens_and_generation": {
+          "config": {
+            "bos_token_id": 2,
+            "eos_token_id": 1,
+            "pad_token_id": 0
+          },
+          "tokenizer": {
+            "bos_token": "<bos>",
+            "bos_token_id": 2,
+            "eos_token": "<eos>",
+            "eos_token_id": 1,
+            "pad_token": "<pad>",
+            "pad_token_id": 0
+          },
+          "native_generation_config": {
+            "bos_token_id": 2,
+            "eos_token_id": 1,
+            "pad_token_id": 0,
+            "do_sample": null,
+            "max_length": null,
+            "max_new_tokens": null,
+            "temperature": null,
+            "top_p": null,
+            "top_k": null
+          },
+          "j8_resolution": {
+            "native_eos_exact": 1,
+            "effective_pad_token_id": 0,
+            "effective_pad_source": "native_generation_config"
+          }
+        }
+      },
+      {
+        "id": "mistral_7b_instruct_v0.3",
+        "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+        "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+        "model_type": "mistral",
+        "architecture": "MistralForCausalLM",
+        "tokenizer_class": "TokenizersBackend",
+        "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+        "chat_template_chars": 3959,
+        "access": "verified",
+        "access_type": "public",
+        "attn_implementation": "sdpa",
+        "dynamic_template_policy": {
+          "dynamic_hints_detected": [],
+          "runtime_overrides": {}
+        },
+        "backend_preflight": {
+          "pass": true,
+          "effective_attn_implementation": "sdpa",
+          "model_class": "MistralForCausalLM",
+          "training": false,
+          "is_loaded_in_4bit": true,
+          "parameter_devices": [
+            "cuda:0"
+          ],
+          "input_embeddings_dtype": "torch.bfloat16",
+          "lm_head_dtype": "torch.bfloat16",
+          "linear4bit_modules": 224,
+          "parameter_numel_by_dtype": {
+            "torch.bfloat16": 268701696,
+            "torch.uint8": 3489660928
+          }
+        },
+        "special_tokens_and_generation": {
+          "config": {
+            "bos_token_id": 1,
+            "eos_token_id": 2,
+            "pad_token_id": null
+          },
+          "tokenizer": {
+            "bos_token": "<s>",
+            "bos_token_id": 1,
+            "eos_token": "</s>",
+            "eos_token_id": 2,
+            "pad_token": null,
+            "pad_token_id": null
+          },
+          "native_generation_config": {
+            "bos_token_id": 1,
+            "eos_token_id": 2,
+            "pad_token_id": null,
+            "do_sample": null,
+            "max_length": null,
+            "max_new_tokens": null,
+            "temperature": null,
+            "top_p": null,
+            "top_k": null
+          },
+          "j8_resolution": {
+            "native_eos_exact": 2,
+            "effective_pad_token_id": 2,
+            "effective_pad_source": "first_native_eos"
+          }
+        }
+      }
+    ],
+    "all_models_primary": true,
+    "inferential_pooling": false,
+    "qwen_first_development_model_is_execution_order_only": true
+  },
+  "frozen_runtime": {
+    "python": "3.14.4",
+    "pytorch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "cuda_runtime": "13.0",
+    "gpu_preflight_device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "bf16_supported": true,
+    "tokenizers": "0.23.2"
+  },
+  "common_backend_reference": "J8",
+  "common_backend": {
+    "trust_remote_code": false,
+    "quantization": "bitsandbytes_4bit_nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "torch.bfloat16",
+    "bnb_4bit_quant_storage": "torch.uint8",
+    "model_load_dtype": "torch.bfloat16",
+    "device_map": {
+      "": 0
+    },
+    "cpu_offload": false,
+    "model_eval": true,
+    "one_gpu_model_job_at_a_time": true
+  },
+  "j10_multiplicity_consequence": {
+    "M": 4,
+    "familywise_alpha": 0.05,
+    "bonferroni_individual_confidence_level": 0.9875,
+    "bonferroni_lower_quantile": 0.00625,
+    "bonferroni_upper_quantile": 0.99375,
+    "M_not_reduced_post_hoc": true
+  },
+  "change_control": {
+    "before_any_C1_model_output": "Any model replacement/removal requires an explicit documented protocol amendment and new hashes.",
+    "after_any_C1_model_output": "The primary family size remains M=4; do not reduce M because of technical failure, undefined interval, or observed result."
+  },
+  "generation_config_relationship_to_J8": {
+    "effective_generation_config": "constructed fresh according to frozen J8 policy",
+    "native_generation_sampling_defaults_inherited": false,
+    "native_temperature_top_p_top_k_inherited": false,
+    "native_generation_config_role": "source of native EOS and first-level native pad resolution, and logged for provenance",
+    "eos_policy": "copy native generation-config EOS exactly, including list-valued EOS",
+    "pad_resolution_order": [
+      "native_generation_config.pad_token_id",
+      "tokenizer.pad_token_id",
+      "first_native_eos"
+    ],
+    "finish_reason_rule_reference": "J8 EOS-first finish-reason rule remains unchanged"
+  }
+}

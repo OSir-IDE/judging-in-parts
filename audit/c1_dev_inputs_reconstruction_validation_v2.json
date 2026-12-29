@@ -1,0 +1,36 @@
+{
+  "report_type": "c1_dev_input_reconstruction_validation",
+  "report_version": 1,
+  "status": "PASS_PENDING_FREEZE",
+  "recorded_at_utc": "2026-10-05T10:51:07.640569+00:00",
+  "source_head_at_report_creation": "81d48086904cf270293b9f0f44ec14ec9a960033",
+  "procedure_provenance": "reconstructed_not_conclusively_original",
+  "script_path": "c1_dev_inputs_reconstruction_candidate_v2.py",
+  "script_sha256": "b278b6d99beb8c954c5a49e0205aa0881e4a06e091c275be437b5d780a4e88f3",
+  "frozen_dev_path": "data/refnli_c1/refnli_dev_inputs.jsonl",
+  "frozen_dev_sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551",
+  "execution_evidence": {
+    "source": "operator_supplied_console_output",
+    "dataset_lines": 1143,
+    "split_rows": 1143,
+    "dev_rows_written": 282,
+    "reconstructed_bytes": 82801,
+    "frozen_bytes": 82801,
+    "reconstructed_sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551",
+    "byte_identical": true,
+    "sha256_match": true,
+    "result": "PASS",
+    "exit_code": 0
+  },
+  "interpretation": "The reconstructed procedure reproduces the frozen dev artifact byte-for-byte. This does not identify the original executed script.",
+  "safety": {
+    "operator_executed": true,
+    "locked_sources_read_for_dev_selection": true,
+    "reconstructed_output_stored_externally": true,
+    "frozen_dev_modified": false,
+    "test_rows_materialized": false,
+    "model_inference_performed": false,
+    "gold_analysis_performed": false,
+    "reconstruction_rerun_during_report_creation": false
+  }
+}

@@ -1,0 +1,248 @@
+J12 prompt/protocol cryptographic manifest specification v4
+
+Status: CANDIDATE - REQUIRES EXPLICIT REVIEW PASS BEFORE FREEZE
+
+1. Purpose
+
+J12 manifest v4 is the post-Qwen-v1-development / pre-J16-remediation-generation cryptographic boundary.
+
+It incorporates:
+- the declared J16 format-only remediation;
+- output-schema v2;
+- assembled user-message template v2;
+- active J10 v2 eligibility-based multiplicity;
+- preserved Qwen schema-v1 development format-failure artifacts;
+- unchanged J7/J8/J11/J13 execution semantics.
+
+No test content or gold labels were accessed in constructing J12 v4.
+
+No schema-v2 model generation was performed in constructing J12 v4.
+
+2. Parent checkpoint
+
+Git parent:
+- short: ee4a043
+- full: ee4a0432feaa289d2021fe5fbb60134e7fe722c6
+
+3. J12 lineage
+
+J12 v3 remains immutable historical lineage.
+
+J12 v3 JSON:
+- SHA-256: a507c095262d64f823d6a316ec23b69b465f884351a1c962920fcca0c7e76775
+- bytes: 20854
+
+J12 v3 specification:
+- SHA-256: 25ce06e5805301d69e190eaf0094e923ab36b645718dd0eb65e9d74345386edf
+- bytes: 6700
+
+J12 v4 supersedes v3 as the active complete protocol boundary for the J16 remediation.
+
+4. Active output-schema v2 artifacts
+
+Direct:
+- path: protocol/output_schema_direct_v2.txt
+- SHA-256: 2fd06bd82c7834a761cb562365e3fa56e80ba5c8de13192ce3c81904c779b131
+
+H-matched:
+- path: protocol/output_schema_h_matched_v2.txt
+- SHA-256: 43acccb13bc5566799561e331e3b87f00a695d53ffb9b4f062a4af4e67be0d8d
+
+D-matched:
+- path: protocol/output_schema_d_matched_v2.txt
+- SHA-256: d591113757543d3e50112c7ac3c29b6eea17ec754f84396cad04166945255804
+
+The schema change is format-only under J16.
+
+5. Active assembled user-message templates
+
+H-base:
+- SHA-256: 45e23d4d9ff1a37d4fdf40f958394c3d90c323cfd54258026bf21351eaff3799
+- bytes: 580
+
+H-direct:
+- SHA-256: 1dc1dfb246cde40dfb10ed0fa3254ecde38ffabb3dd3cdb139c2d6ef40fc4e4d
+- bytes: 2892
+
+H-matched:
+- SHA-256: aaa961c66023b516cba9873881aaba402fae33b73fc8a77ff29a01028b39e01b
+- bytes: 3117
+
+D-matched:
+- SHA-256: 57840e2a3ca70d757f15c7fbcc1538dd092ab2f6a0a861d116f0af55f5a133d7
+- bytes: 4137
+
+For every condition, the v2 template differs from v1 only by replacement of the corresponding output-schema block.
+
+All native model chat-template/system framing remains separately governed by J8/J11 and is unchanged.
+
+6. Mandatory reconstruction check
+
+Every active template v2 was rebuilt from its canonical component files using the frozen J12 assembly rule:
+
+- remove exactly one terminal LF from each component;
+- join components using exactly one blank line;
+- append exactly one terminal LF.
+
+For all four conditions:
+
+rebuilt_from_components == frozen_template_v2
+
+PASS.
+
+Each rebuilt template contains exactly:
+- one {premise} placeholder;
+- one {hypothesis} placeholder.
+
+PASS.
+
+7. Active inference policy
+
+J10 v2 is active.
+
+Spec:
+- path: protocol/j10_cluster_bootstrap_spec_v2.txt
+- SHA-256: b0183ad6b0f6801fa6dca979424a9bcefa9aebd7044170089d13a9edf42b8f53
+
+Policy:
+- path: protocol/j10_inference_policy_v2.json
+- SHA-256: ba4e8ce12000f9e08f0fddf8749f85e57649265e884b87ebe555f9b43343626d
+
+J10 v1 remains historical lineage.
+
+The frozen bootstrap matrix remains unchanged:
+
+protocol/j10_bootstrap_component_indices_v1.npy
+
+SHA-256:
+ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918
+
+The only J10 v1-to-v2 conceptual change is final primary-family membership and M under the prospectively frozen J16 format gate.
+
+8. J16 format-remediation rule
+
+All four candidate models must complete development format validation on schema v2.
+
+A model x condition cell passes only when:
+
+prediction_valid_rate >= 0.95
+
+equivalent on 282 rows to:
+- at least 268 valid outputs;
+- at most 14 invalid outputs.
+
+If every v2 cell passes, v2 is final.
+
+If any v2 cell fails, exactly one final global schema v3 may be designed using only redacted syntactic diagnostics, after which all four candidate models must be rerun on v3.
+
+No later format-remediation version is permitted.
+
+Final model eligibility requires passing all four conditions on the final common schema version.
+
+The one-shot test requires at least two eligible models.
+
+Final M equals the number of eligible models and is frozen before any test access or execution.
+
+9. Preserved Qwen schema-v1 development failure
+
+The first Qwen development run produced:
+- 1128 total outputs;
+- 391 prediction-valid outputs;
+- 737 prediction-invalid outputs.
+
+All 737 invalid outputs began with "- ".
+
+The preserved audit describes this surface form as consistent with, not proven to be caused by, the bullet-list schema presentation.
+
+No development gold labels were available and no development accuracy was computed.
+
+The original generation, metadata, and prompt-audit artifacts are preserved byte-for-byte.
+
+Human exposure before the J16 freeze is disclosed as follows:
+- Claude reviewed approximately four raw Qwen schema-v1 development outputs per condition, including model-produced labels, for format-only diagnosis.
+- ChatGPT accessed the preserved Qwen schema-v1 generation output and representative malformed outputs, including model-produced labels, for the same format-only diagnosis.
+- no development gold labels were available;
+- no development accuracy was computed.
+
+The Qwen v1 format report is also frozen:
+
+- path: audit/c1_qwen_dev_v1/qwen_dev_format_report_v2.json
+- SHA-256: 569acc471334878687aafaad0cce22e1183b0dee1d0b251e40c30b6113db2b9c
+- bytes: 8498
+
+The report had not been preserved in the project working tree or reachable Git history, but a matching local copy was subsequently recovered from the user's Downloads directory.
+
+Before freezing that copy:
+- its SHA-256 matched 569acc471334878687aafaad0cce22e1183b0dee1d0b251e40c30b6113db2b9c;
+- its byte count matched 8498;
+- its embedded hashes for generation, run metadata, and rendered-prompt audit matched the already-preserved artifacts exactly;
+- its protocol identity matched J12 manifest v3 and runner v2.
+
+The copy placed in the audit directory is byte-identical to the recovered local copy.
+
+Its manifest status is therefore `local_matching_copy_recovered_and_frozen`, not an assertion about an independently demonstrated provenance chain back to the instant the file was originally written.
+
+10. Execution state
+
+Runner v2 remains historical execution lineage.
+
+Its successful model-free dry-run:
+- passed 101/101 checks;
+- loaded no model weights;
+- performed no generation.
+
+Qwen schema-v1 development generation subsequently occurred and is preserved.
+
+At materialization of J12 v4:
+- schema-v2 generation has not occurred;
+- no test content has been accessed;
+- no test gold labels have been accessed;
+- no test generation has occurred;
+- no test result has been observed.
+
+11. Unchanged execution semantics
+
+J12 v4 does not alter:
+- research question;
+- dataset or split;
+- semantic prompt instructions;
+- field names;
+- field order;
+- allowed values;
+- J7 parser;
+- D-rule;
+- J8 generation configuration;
+- J11 candidate model identities, revisions, backends, quantization, or attention implementation;
+- J13 effective EOS semantics;
+- max_new_tokens;
+- row order;
+- J9 estimands;
+- bootstrap matrix;
+- bootstrap cluster unit;
+- bootstrap replicate count;
+- undefined-replicate policy;
+- no-pooling rule;
+- test isolation;
+- one-shot test policy.
+
+12. Next pre-generation gate
+
+Before any schema-v2 model output:
+1. J12 manifest v4 must receive explicit review PASS and be frozen/committed.
+2. Runner v3 must use the active v2 schema/template artifacts.
+3. Runner v3 must preserve frozen J7/J8/J11/J13 semantics.
+4. Runner v3 must be reviewed and committed.
+5. Runner v3 model-free dry-run must pass.
+6. Representative rendered prompts must be visually checked without semantic tuning.
+
+Any protocol-integrity failure remains fail-closed.
+
+13. Pre-test gate
+
+Before the one-shot test:
+- all four candidate models must complete validation on the final common schema version;
+- final model eligibility must be frozen;
+- final M must be frozen under J10 v2;
+- at least two models must be eligible;
+- the J8 determinism preflight must be completed on the final common schema version for every eligible model;
+- no test-dependent decision is permitted.

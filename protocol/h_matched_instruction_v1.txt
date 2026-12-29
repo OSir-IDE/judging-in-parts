@@ -1,0 +1,1 @@
+Before assigning the final label, provide a brief overall assessment of the premise-hypothesis pair in no more than two short sentences. Then assign the final label.

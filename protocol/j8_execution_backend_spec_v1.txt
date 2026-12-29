@@ -1,0 +1,425 @@
+J8 execution and backend specification v1
+
+1. Scope
+
+J8 freezes the common execution policy used for all C1 model conditions.
+
+It covers:
+- chat-template and system-message handling;
+- exact prompt rendering and hashing;
+- tokenization;
+- generation configuration;
+- termination logging;
+- batch/runtime policy;
+- reproducibility settings;
+- attention-backend policy;
+- 4-bit quantization;
+- the post-freeze determinism preflight.
+
+Model-specific values that cannot exist until the model set is frozen are
+instantiated under J11 before any C1 model output is generated.
+
+These include:
+- exact Hugging Face model ID;
+- exact model/tokenizer revision;
+- tokenizer class;
+- SHA-256 of the native chat-template string;
+- exact attn_implementation;
+- any dynamic chat-template argument such as a fixed date_string.
+
+No C1 model output may be generated until J1-J12 are frozen.
+
+2. Chat messages
+
+Each experimental condition is supplied as exactly one user message.
+
+No experiment-authored system message is supplied.
+
+The model/tokenizer native chat template is retained.
+
+Use:
+- add_generation_prompt = true;
+- no tools.
+
+If the native template automatically inserts a default system message or
+other fixed template text, that text is retained.
+
+Such native text is treated as a property of the model/backend, not as part
+of the experimental manipulation.
+
+Within one model, all four conditions receive the same native template
+behavior.
+
+Cross-model absolute differences must therefore not be interpreted as
+prompt-only effects.
+
+3. Model and tokenizer pinning
+
+Before any output is generated for a model, J11 must record:
+- exact Hugging Face repository/model ID;
+- exact pinned revision/commit;
+- tokenizer class;
+- Transformers version;
+- SHA-256 of the exact chat-template string;
+- exact attn_implementation;
+- any model-specific template parameters.
+
+Model and tokenizer loading must use the pinned revision.
+
+No moving repository head is permitted during C1 inference.
+
+4. Dynamic chat-template content
+
+Every selected model must be inspected before inference for dynamic template
+content such as a current-date field.
+
+If a native template can insert runtime-dependent content, that value must be
+fixed explicitly before any C1 output and recorded under J11.
+
+The fixed value must remain identical between development and test runs.
+
+If no such dynamic content exists, record that fact.
+
+5. Rendered-prompt verification
+
+For every model call, save the SHA-256 of the exact final rendered prompt
+string, encoded as UTF-8.
+
+The hash is recorded for every row and every condition.
+
+For the fixed audit sample consisting of the 20 development rows with the
+lowest row_id values, also retain the complete rendered prompt text for all
+four conditions.
+
+Test prompt text or other material containing locked test content must remain
+outside the agent-accessible project according to the existing test-isolation
+policy.
+
+Before the one-shot test run, re-render the same fixed 20-row development
+audit sample in the test execution environment and compare its hashes with
+the hashes obtained during development.
+
+A mismatch must be investigated before test generation begins.
+
+This comparison concerns rendering stability only and does not generate new
+model predictions.
+
+6. Tokenization and special tokens
+
+The canonical procedure is:
+
+1. Render the native chat template with:
+   apply_chat_template(..., tokenize=False, add_generation_prompt=True)
+
+2. Hash the exact rendered UTF-8 string.
+
+3. Tokenize that rendered string with:
+   add_special_tokens=False
+
+This prevents a second BOS/start token or other special token from being
+silently inserted after the chat template has already supplied its native
+special tokens.
+
+Equivalent direct tokenization through apply_chat_template(..., tokenize=True)
+is allowed only if a validation check demonstrates token-for-token identity
+with the canonical procedure above.
+
+The runner must never combine an already rendered chat-template string with
+tokenization that adds special tokens again.
+
+7. Generation configuration
+
+Do not use the repository's native GenerationConfig as the effective
+generation configuration.
+
+The native configuration is read and logged for provenance, but the effective
+configuration is constructed from a new GenerationConfig.
+
+Common effective values:
+
+do_sample = false
+num_beams = 1
+num_return_sequences = 1
+max_new_tokens = 256
+repetition_penalty = 1.0
+use_cache = true
+
+Do not pass:
+- temperature;
+- top_p;
+- top_k.
+
+Do not impose a positive min_new_tokens.
+
+No automatic rerun with a larger token budget is permitted.
+
+8. Native termination tokens
+
+Copy native.eos_token_id exactly from the model's native generation
+configuration.
+
+It may be an integer or a list of integers.
+
+Resolve pad_token_id in this exact order:
+
+1. native generation_config pad_token_id, if present;
+2. tokenizer pad_token_id, if present;
+3. otherwise the first native EOS token ID.
+
+If no usable EOS token exists, stop before inference and resolve the model
+configuration under J11.
+
+Do not silently invent another termination token.
+
+9. Termination logging
+
+For every generation record:
+- generated_token_count;
+- finish_reason;
+- hit_max_new_tokens.
+
+finish_reason is evaluated in this order:
+
+1. "eos" if the final newly generated token is any frozen native EOS token;
+2. otherwise "max_new_tokens" if 256 new tokens were generated;
+3. otherwise "other".
+
+Therefore, if generated token number 256 is itself an EOS token, the finish
+reason is "eos", not "max_new_tokens".
+
+hit_max_new_tokens records whether 256 new tokens were produced, independent
+of the finish_reason label.
+
+A truncation does not trigger an automatic rerun.
+
+10. Native and effective generation-config logging
+
+For each model save:
+- the complete native generation_config.to_dict();
+- the complete effective GenerationConfig.to_dict() actually used.
+
+This exposes repository defaults such as repetition penalties even when they
+are deliberately neutralized in the effective configuration.
+
+11. Runtime policy
+
+For every model and every condition:
+
+batch_size = 1
+
+Use:
+- model.eval();
+- torch.inference_mode();
+- use_cache = true.
+
+Each row is an independent generation starting from a fresh prompt.
+
+No conversation history, KV cache, hidden state, generated text, or other
+model state is reused between rows.
+
+No padding-based batch generation is used.
+
+Process rows in ascending row_id order within every condition.
+
+The identical row order is used across conditions.
+
+With batch size 1 and independent calls, row order is not expected to change
+the scientific result; it is fixed for operational reproducibility.
+
+12. Seed
+
+Use the fixed seed:
+
+20260928
+
+Set and record it for the relevant random-number generators used by the
+runner, including Python, NumPy, PyTorch, and CUDA where applicable.
+
+Greedy decoding should not depend on this seed.
+
+The existence of a fixed seed is not treated as evidence of bitwise
+determinism.
+
+13. Deterministic-algorithm mode
+
+Do not enable:
+
+torch.use_deterministic_algorithms(True)
+
+The 4-bit CUDA backend may use operations for which this mode is unsupported
+or operationally disruptive.
+
+Determinism is measured empirically instead of assumed from this switch.
+
+14. TF32
+
+Explicitly set and record:
+
+torch.backends.cuda.matmul.allow_tf32 = false
+torch.backends.cudnn.allow_tf32 = false
+
+This prevents these settings from changing implicitly across environments.
+
+15. Attention implementation
+
+The attention implementation must be passed explicitly when loading each
+model.
+
+Do not rely on the Transformers default selection.
+
+J11 freezes the exact value for each selected model before any C1 output.
+
+Policy:
+- use SDPA when supported and semantically appropriate for the selected model;
+- if the selected model requires another implementation, freeze that
+  implementation explicitly under J11;
+- no silent fallback between attention implementations during inference.
+
+The effective attention implementation is recorded in run metadata.
+
+16. Quantization
+
+The common primary backend is bitsandbytes 4-bit quantization.
+
+Freeze:
+
+load_in_4bit = true
+bnb_4bit_quant_type = "nf4"
+bnb_4bit_use_double_quant = true
+bnb_4bit_compute_dtype = torch.bfloat16
+bnb_4bit_quant_storage = torch.uint8
+
+At model loading, also explicitly request:
+
+dtype = torch.bfloat16
+
+If the installed Transformers API uses the legacy keyword torch_dtype rather
+than dtype, the semantic value remains torch.bfloat16 and the exact keyword
+used is recorded.
+
+The explicit device placement is:
+
+device_map = {"": 0}
+
+The complete model must therefore reside on GPU 0.
+
+No automatic CPU/GPU offload is allowed.
+
+17. No silent backend fallback
+
+Do not silently change:
+- 4-bit to 8-bit;
+- 4-bit to full precision;
+- BF16 compute to another compute dtype;
+- NF4 to another quantization type;
+- GPU placement to CPU offload;
+- one attention implementation to another.
+
+If a selected model cannot load or run under its frozen configuration, stop
+before producing C1 output for that model.
+
+Any exclusion or preregistered model-specific backend exception must be
+decided and frozen before that model produces C1 output.
+
+18. Effective dtype and placement logging
+
+For every loaded model record:
+- complete BitsAndBytesConfig;
+- requested non-quantized dtype;
+- effective dtype of the input embedding module;
+- effective dtype of lm_head;
+- summary of effective module dtypes;
+- device placement;
+- GPU model;
+- GPU driver;
+- CUDA version;
+- PyTorch version;
+- Transformers version;
+- Accelerate version;
+- bitsandbytes version.
+
+19. Empirical determinism preflight
+
+This preflight is performed only after J1-J12 are fully frozen.
+
+It occurs before the one-shot test generation.
+
+For every selected model use exactly the 20 development rows with the lowest
+row_id values.
+
+Generate all four conditions:
+
+H-base
+H-direct
+H-matched
+D-matched
+
+Run the complete 20 x 4 set twice under the frozen configuration.
+
+Compare the raw generated output strings character-for-character between the
+two runs.
+
+For each model report:
+- number of identical pairs;
+- total pairs;
+- percentage identical.
+
+The expected denominator is 80 output pairs per model.
+
+Do not select a different subset after observing results.
+
+If identity is below 100 percent:
+- report the measured instability;
+- do not automatically change the backend;
+- do not use repeated test runs to choose a preferred output;
+- retain the one-shot test policy.
+
+20. Prompt-render stability before test
+
+In addition to the model-output determinism preflight, re-render the fixed
+20-row development audit sample immediately before the test run and verify
+that its prompt hashes match the previously recorded development hashes.
+
+This check does not inspect test labels and does not generate test
+predictions.
+
+21. Model-access prerequisite for J11
+
+Any selected controlled-access model must be demonstrably accessible before
+the initial model set is frozen.
+
+Required license acceptance, authentication, and download access must
+therefore be resolved before J11 freeze.
+
+Lack of access discovered after J11 must not trigger an unrecorded model
+substitution.
+
+22. Generalization limitation
+
+Primary C1 results obtained under this backend concern models evaluated with
+4-bit NF4 quantization and BF16 computation.
+
+The study must not assume without evidence that the framing effect would be
+identical under full-precision inference.
+
+This limitation should be disclosed in the final report.
+
+23. Relationship to J9 and J11
+
+J8 freezes the common execution/backend policy.
+
+J9 remains responsible for:
+- metric treatment of invalid predictions;
+- by-assignment analysis;
+- per-protocol sensitivity;
+- the exact primary endpoint.
+
+J11 instantiates the model-specific backend fields required by J8:
+- exact model and tokenizer revision;
+- chat-template hash;
+- exact attention implementation;
+- dynamic template values if any;
+- confirmed model access.
+
+No model-specific J11 choice may weaken the no-silent-fallback policy.
+

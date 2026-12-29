@@ -1,0 +1,355 @@
+{
+  "table_type": "c1_test_runner_r1_binding_table",
+  "schema_version": 2,
+  "status": "CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+  "scope": "Active current-machine expectations of R1 after C1 execution amendment v1, section 8. Table v1 and contract v2 stay in force for the historical sources, observation APIs, exact-type rules and canonical byte rule.",
+  "authorities": {
+    "amendment": {
+      "path": "protocol/c1_execution_amendment_v1.md",
+      "sha256": "a9eba56dde8f95e2f4bc7fa8dbe9b819c01162616d51c48242b7d2487494a0be"
+    },
+    "contract": {
+      "path": "protocol/c1_test_runner_r1_binding_contract_v2.md",
+      "sha256": "b6f9d6101b3008e03c30e5f6fd4e559b372dd9f9bae7b704415c18accc80748b"
+    },
+    "historical_table": {
+      "path": "protocol/c1_test_runner_r1_binding_table_candidate_v1.json",
+      "sha256": "bbe5f5527a1676856a885d053147298ce1268867cc1167bdd7241406b15c2c30"
+    },
+    "preflight_manifest": {
+      "path": "protocol/c1_j8_determinism_preflight_repeat_freeze_manifest_v1.json",
+      "sha256": "7b9bbf9774a8dd232f390a0701b686536a3071bd55ea84507c833f62da81e2ce"
+    }
+  },
+  "rules": [
+    "All sources of table v1 are still verified and cross-checked against each other with their historical values. They no longer give the expected current value of gpu_driver or platform_version.",
+    "The observed runtime must equal every active_runtime value, in every source of configuration_bindings, with exact types. A mismatch is STOP under the frozen reason of contract v2.",
+    "P1 applies active_runtime and active_environment in P4 and P5, before any model output.",
+    "For P4 the complete third return value of R23.load_model must equal the object at the source pointer, with exact built-in types and the canonical hash. The post-load report cites this source path, SHA-256 and pointer.",
+    "Each new object equals its historical object in every key, type and value except /model_runtime/gpu_driver.",
+    "P5 has no configuration binding here. Its authority is defined by PC2."
+  ],
+  "model_order": [
+    "qwen2.5_7b_instruct",
+    "llama3.1_8b_instruct",
+    "gemma2_9b_it",
+    "mistral_7b_instruct_v0.3"
+  ],
+  "approved_gpu_driver": "616.56",
+  "active_runtime": [
+    {
+      "field": "python",
+      "expected": "3.14.4",
+      "value_type": "string",
+      "observed_api": "platform.python_version()",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/python"
+    },
+    {
+      "field": "accelerate",
+      "expected": "1.15.0",
+      "value_type": "string",
+      "observed_api": "R23.package_version(\"accelerate\")",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/accelerate"
+    },
+    {
+      "field": "bf16_supported",
+      "expected": true,
+      "value_type": "boolean",
+      "observed_api": "bool(torch.cuda.is_bf16_supported())",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/bf16_supported"
+    },
+    {
+      "field": "bitsandbytes",
+      "expected": "0.50.2",
+      "value_type": "string",
+      "observed_api": "R23.package_version(\"bitsandbytes\")",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/bitsandbytes"
+    },
+    {
+      "field": "cuda_matmul_allow_tf32",
+      "expected": false,
+      "value_type": "boolean",
+      "observed_api": "bool(torch.backends.cuda.matmul.allow_tf32)",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/cuda_matmul_allow_tf32"
+    },
+    {
+      "field": "cuda_runtime",
+      "expected": "13.0",
+      "value_type": "string",
+      "observed_api": "str(torch.version.cuda)",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/cuda_runtime"
+    },
+    {
+      "field": "cudnn_allow_tf32",
+      "expected": false,
+      "value_type": "boolean",
+      "observed_api": "bool(torch.backends.cudnn.allow_tf32)",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/cudnn_allow_tf32"
+    },
+    {
+      "field": "deterministic_algorithms",
+      "expected": false,
+      "value_type": "boolean",
+      "observed_api": "bool(torch.are_deterministic_algorithms_enabled())",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/deterministic_algorithms"
+    },
+    {
+      "field": "gpu",
+      "expected": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "value_type": "string",
+      "observed_api": "torch.cuda.get_device_name(0)",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/gpu"
+    },
+    {
+      "field": "gpu_driver",
+      "expected": "616.56",
+      "value_type": "string",
+      "observed_api": "R23.nvidia_driver_version()",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": true,
+      "json_pointer": "/model_backend/model_runtime/gpu_driver"
+    },
+    {
+      "field": "pytorch",
+      "expected": "2.14.0+cu130",
+      "value_type": "string",
+      "observed_api": "torch.__version__",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/pytorch"
+    },
+    {
+      "field": "seed",
+      "expected": 20260928,
+      "value_type": "integer",
+      "observed_api": "R23.SEED (constant declaration, not an RNG-state measurement)",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/seed"
+    },
+    {
+      "field": "tokenizers",
+      "expected": "0.23.2",
+      "value_type": "string",
+      "observed_api": "R23.package_version(\"tokenizers\")",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/tokenizers"
+    },
+    {
+      "field": "transformers",
+      "expected": "5.17.0",
+      "value_type": "string",
+      "observed_api": "R23.package_version(\"transformers\")",
+      "phase_applicability": [
+        "P4",
+        "P5"
+      ],
+      "changed_from_historical": false,
+      "json_pointer": "/model_backend/model_runtime/transformers"
+    }
+  ],
+  "active_environment": {
+    "source": {
+      "path": "protocol/c1_execution_environment_reference_v2.json",
+      "sha256": "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8"
+    },
+    "bindings": [
+      {
+        "field": "numpy_version",
+        "expected": "2.5.2",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/numpy_version"
+      },
+      {
+        "field": "os_name",
+        "expected": "nt",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/os_name"
+      },
+      {
+        "field": "platform_machine",
+        "expected": "AMD64",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/platform_machine"
+      },
+      {
+        "field": "platform_release",
+        "expected": "11",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/platform_release"
+      },
+      {
+        "field": "platform_system",
+        "expected": "Windows",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/platform_system"
+      },
+      {
+        "field": "platform_version",
+        "expected": "10.0.26300",
+        "value_type": "string",
+        "changed_from_historical": true,
+        "json_pointer": "/runtime/platform_version"
+      },
+      {
+        "field": "pointer_bits",
+        "expected": 64,
+        "value_type": "integer",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/pointer_bits"
+      },
+      {
+        "field": "python_implementation",
+        "expected": "CPython",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/python_implementation"
+      },
+      {
+        "field": "python_version",
+        "expected": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+        "value_type": "string",
+        "changed_from_historical": false,
+        "json_pointer": "/runtime/python_version"
+      }
+    ]
+  },
+  "configuration_bindings": [
+    {
+      "model_id": "qwen2.5_7b_instruct",
+      "phase_applicability": [
+        "P4"
+      ],
+      "source": {
+        "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_run_metadata.json",
+        "sha256": "fda559eea21161c8a548f8d38e441ec6a3c2f0fd794b631900500c6f7e1199e9",
+        "json_pointer": "/model_backend"
+      },
+      "canonical_bytes": 6433,
+      "canonical_sha256": "ea9955fc730c37d923004b12264285b4d7d6bd20163d7d59b7243706001c22b9",
+      "historical_canonical_sha256": "27ec14dd0343da19a820b3839b028c2ec289f4cc1c04088601d761294acb6a38",
+      "only_difference_from_historical": [
+        "/model_runtime/gpu_driver"
+      ]
+    },
+    {
+      "model_id": "llama3.1_8b_instruct",
+      "phase_applicability": [
+        "P4"
+      ],
+      "source": {
+        "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_run_metadata.json",
+        "sha256": "49a24342b2be65ed878d00a902806516f1262ed62e780ceb420bde916d7152f0",
+        "json_pointer": "/model_backend"
+      },
+      "canonical_bytes": 6454,
+      "canonical_sha256": "b5ac197e6dc81a7ac2d7c44b4af651b700c46699be42583c5a750a9463184656",
+      "historical_canonical_sha256": "5f091c1b6f8708767769e09bdd3682fcb0536bf4fa0832148892cded85ecf31a",
+      "only_difference_from_historical": [
+        "/model_runtime/gpu_driver"
+      ]
+    },
+    {
+      "model_id": "gemma2_9b_it",
+      "phase_applicability": [
+        "P4"
+      ],
+      "source": {
+        "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_run_metadata.json",
+        "sha256": "5bd476485227b6c252ea596a282e019ca7e5c185050ab864ac2ba2e4f4b1a940",
+        "json_pointer": "/model_backend"
+      },
+      "canonical_bytes": 6391,
+      "canonical_sha256": "582be1b9e996add8ea2468a30d75cb2312a1e083028f62a82894c7e97d4e10cd",
+      "historical_canonical_sha256": "67816e66da59d0ec9a84719febf8075b8436fde56bb194cfc8500df268554d09",
+      "only_difference_from_historical": [
+        "/model_runtime/gpu_driver"
+      ]
+    },
+    {
+      "model_id": "mistral_7b_instruct_v0.3",
+      "phase_applicability": [
+        "P4"
+      ],
+      "source": {
+        "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_run_metadata.json",
+        "sha256": "83cf12484a503be5f5432b3504a7dfe304f02dcec17750aff13cb3e11e185f5e",
+        "json_pointer": "/model_backend"
+      },
+      "canonical_bytes": 6377,
+      "canonical_sha256": "c4fff8be95253c6c42c110e9c4d8c560e9e2f283a70528e27f32d099d249e6ff",
+      "historical_canonical_sha256": "a68007a44cc29d05e48fec54cdc9a32e38ca8895baf80b907dd761ac6b1ea4cd",
+      "only_difference_from_historical": [
+        "/model_runtime/gpu_driver"
+      ]
+    }
+  ],
+  "baseline_configuration": {
+    "expected_sha256": null,
+    "source": null,
+    "status": "DEFERRED_PC2"
+  }
+}

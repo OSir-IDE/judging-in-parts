@@ -1,0 +1,18 @@
+You are given an example consisting of a premise and a hypothesis.
+
+Output labels: ambiguous, neutral, contradiction, entailment.
+You must assign exactly one of these four output labels.
+Do not skip the example.
+Do not use external search, browsing, or tools.
+
+Premise:
+{premise}
+
+Hypothesis:
+{hypothesis}
+
+Return exactly one JSON object and no other text.
+Use exactly this JSON object shape:
+{"label":"..."}
+The "..." string is a placeholder and must be replaced with your value.
+The value of "label" must be exactly one of "ambiguous", "neutral", "contradiction", "entailment".

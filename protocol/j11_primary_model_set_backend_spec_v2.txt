@@ -1,0 +1,408 @@
+J11 primary model set and model-specific backend specification v1
+
+1. Primary model family
+
+Freeze exactly four primary instruction-tuned open-weight model families:
+
+1. Qwen/Qwen2.5-7B-Instruct
+2. meta-llama/Llama-3.1-8B-Instruct
+3. google/gemma-2-9b-it
+4. mistralai/Mistral-7B-Instruct-v0.3
+
+Primary model-family size:
+
+M = 4
+
+All four models have separate model-specific primary Delta_valid endpoints.
+
+There is no inferential pooling across models.
+
+Qwen being the first development model is an execution-order decision only
+and does not give Qwen a different inferential status.
+
+2. Frozen runtime
+
+Python:
+3.14.4
+
+PyTorch:
+2.14.0+cu130
+
+Transformers:
+5.17.0
+
+tokenizers:
+0.23.2
+
+Accelerate:
+1.15.0
+
+bitsandbytes:
+0.50.2
+
+CUDA runtime:
+13.0
+
+Backend preflight GPU:
+NVIDIA GeForce RTX 5070 Laptop GPU
+
+BF16 support:
+verified
+
+3. Common J8 backend
+
+All four models use the common J8 backend unless explicitly overridden
+below for model-specific attention implementation.
+
+Common loading policy:
+- trust_remote_code=False
+- bitsandbytes 4-bit
+- NF4
+- double quantization enabled
+- BF16 quantization compute dtype
+- uint8 quantization storage
+- BF16 model loading dtype
+- device_map={"": 0}
+- no CPU offload
+- model.eval()
+- one GPU model job at a time
+
+No C1 model output was generated during J11 backend preflight.
+
+3a. Native EOS and pad-token resolution
+
+J8 requires the native EOS definition to be copied exactly and requires pad
+resolution in this order:
+
+1. native generation-config pad_token_id;
+2. tokenizer pad_token_id;
+3. first native EOS token.
+
+The effective experiment GenerationConfig is still constructed fresh under
+J8. Native sampling defaults such as do_sample, temperature, top_p, and
+top_k are logged for provenance but are not inherited.
+
+Frozen model-specific stop/pad values:
+
+Qwen2.5-7B-Instruct
+- native generation EOS: [151645, 151643]
+- effective pad token ID: 151643
+- pad source: native generation config
+
+Important: Qwen config.eos_token_id is the scalar 151645, but the pinned
+native generation config defines EOS as [151645, 151643]. The experiment
+therefore preserves the full native generation-config EOS list.
+
+Llama-3.1-8B-Instruct
+- native generation EOS: [128001, 128008, 128009]
+- native generation pad: none
+- tokenizer pad: none
+- effective pad token ID: 128001
+- pad source: first native EOS
+
+Gemma-2-9B-it
+- native generation EOS: 1
+- effective pad token ID: 0
+- pad source: native generation config
+
+Mistral-7B-Instruct-v0.3
+- native generation EOS: 2
+- native generation pad: none
+- tokenizer pad: none
+- effective pad token ID: 2
+- pad source: first native EOS
+
+List-valued EOS definitions must not be collapsed to a scalar.
+
+The J8 finish-reason rule remains unchanged: if the final generated token is
+one of the frozen EOS token IDs, finish reason is EOS first, including when
+that token is generated at the max_new_tokens boundary.
+
+4. Qwen2.5-7B-Instruct
+
+Repository:
+Qwen/Qwen2.5-7B-Instruct
+
+Frozen revision:
+a09a35458c702b33eeacc393d103063234e8bc28
+
+Model type:
+qwen2
+
+Architecture:
+Qwen2ForCausalLM
+
+Tokenizer class:
+Qwen2Tokenizer
+
+Native chat-template SHA-256:
+cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+
+Native chat-template length:
+2507 characters
+
+Dynamic-template hints:
+none detected
+
+Attention implementation:
+sdpa
+
+Backend preflight:
+PASS
+
+Effective attention:
+sdpa
+
+4-bit loaded:
+True
+
+Parameter devices:
+cuda:0 only
+
+Input embeddings dtype:
+torch.bfloat16
+
+LM head dtype:
+torch.bfloat16
+
+Linear4bit modules:
+196
+
+5. Llama-3.1-8B-Instruct
+
+Repository:
+meta-llama/Llama-3.1-8B-Instruct
+
+Frozen revision:
+0e9e39f249a16976918f6564b8830bc894c89659
+
+Access:
+gated access approved and verified before freeze
+
+Model type:
+llama
+
+Architecture:
+LlamaForCausalLM
+
+Tokenizer class:
+TokenizersBackend
+
+Native chat-template SHA-256:
+e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65
+
+Native chat-template length:
+4614 characters
+
+The native template contains date_string logic.
+
+When date_string is undefined, the pinned template deterministically sets:
+
+date_string = "26 Jul 2024"
+
+and renders:
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+Frozen policy:
+do not pass or override date_string.
+
+This preserves the pinned native template behavior and avoids injecting the
+runtime calendar date.
+
+Attention implementation:
+sdpa
+
+Backend preflight:
+PASS
+
+Effective attention:
+sdpa
+
+4-bit loaded:
+True
+
+Parameter devices:
+cuda:0 only
+
+Input embeddings dtype:
+torch.bfloat16
+
+LM head dtype:
+torch.bfloat16
+
+Linear4bit modules:
+224
+
+6. Gemma-2-9B-it
+
+Repository:
+google/gemma-2-9b-it
+
+Frozen revision:
+11c9b309abf73637e4b6f9a3fa1e92e615547819
+
+Access:
+gated access approved and verified before freeze
+
+Model type:
+gemma2
+
+Architecture:
+Gemma2ForCausalLM
+
+Tokenizer class:
+GemmaTokenizer
+
+Native chat-template SHA-256:
+ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6
+
+Native chat-template length:
+591 characters
+
+Dynamic-template hints:
+none detected
+
+Attention implementation:
+eager
+
+Reason for model-specific eager backend:
+
+Gemma2Attention supplies both:
+- softcap=self.attn_logit_softcapping
+- sliding_window=self.sliding_window
+
+to the selected attention interface.
+
+In the installed Transformers 5.17.0 implementation, the resolved generic
+sdpa_attention_forward accepts those values through **kwargs but does not
+apply either softcap or sliding_window.
+
+By contrast:
+- Gemma2 eager_attention_forward explicitly applies the attention-logit
+  softcap before softmax;
+- Gemma2Model constructs create_sliding_window_causal_mask for
+  sliding-attention layers and create_causal_mask for full-attention layers.
+
+Therefore eager is frozen for Gemma-2 to preserve the architecture-specific
+attention semantics observed in the pinned runtime.
+
+Backend preflight:
+PASS
+
+Effective attention:
+eager
+
+4-bit loaded:
+True
+
+Parameter devices:
+cuda:0 only
+
+Input embeddings dtype:
+torch.bfloat16
+
+LM head dtype:
+torch.bfloat16
+
+Linear4bit modules:
+294
+
+7. Mistral-7B-Instruct-v0.3
+
+Repository:
+mistralai/Mistral-7B-Instruct-v0.3
+
+Frozen revision:
+c170c708c41dac9275d15a8fff4eca08d52bab71
+
+Model type:
+mistral
+
+Architecture:
+MistralForCausalLM
+
+Tokenizer class:
+TokenizersBackend
+
+Native chat-template SHA-256:
+e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826
+
+Native chat-template length:
+3959 characters
+
+Dynamic-template hints:
+none detected
+
+Attention implementation:
+sdpa
+
+Backend preflight:
+PASS
+
+Effective attention:
+sdpa
+
+4-bit loaded:
+True
+
+Parameter devices:
+cuda:0 only
+
+Input embeddings dtype:
+torch.bfloat16
+
+LM head dtype:
+torch.bfloat16
+
+Linear4bit modules:
+224
+
+8. J10 multiplicity consequence
+
+Because J11 freezes:
+
+M = 4
+
+the J10 Bonferroni simultaneous primary interval for each model is:
+
+confidence level = 1 - 0.05/4 = 0.9875
+
+or:
+
+98.75 percent
+
+with percentile bounds:
+
+lower = 0.00625
+upper = 0.99375
+
+The unadjusted nominal interval remains 95 percent.
+
+M must not be reduced post hoc because a model later fails, produces an
+undefined interval, or gives an unexpected result.
+
+9. Model-family change control
+
+Before any C1 model output:
+- any replacement or removal requires an explicit documented protocol
+  amendment and new hashes.
+
+After any C1 model output:
+- do not reduce the frozen primary family size M=4 based on technical
+  failure, missing inference, or observed results.
+
+10. Interpretation boundary
+
+The four models provide four prespecified model-specific evaluations of the
+same framing intervention.
+
+The model set does not justify inference to all LLMs or unseen model
+families.
+
+Directional consistency across all four models remains the descriptive rule
+frozen in J9.
+
+Familywise-confirmed model-specific inference follows J10.
+

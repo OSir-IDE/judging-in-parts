@@ -1,0 +1,342 @@
+{
+  "version": 2,
+  "hash_algorithm": "sha256",
+  "protocol_parent_git_commit": {
+    "short": "0096826",
+    "full": "009682637d07093e87dfaab4b8b4c8c2f1fde4fd"
+  },
+  "scope": {
+    "C1_model_prompt_conditions": [
+      "H-base",
+      "H-direct",
+      "H-matched",
+      "D-matched"
+    ],
+    "D-rule": "No independent model prompt. Deterministic derivation from D-matched intermediate fields under frozen J6 rule.",
+    "assembled_templates_are": "exact user-message content before premise/hypothesis substitution and before model-native chat-template rendering"
+  },
+  "frozen_files": {
+    "data/refnli_c1/refnli_dev_inputs.jsonl": {
+      "sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551",
+      "bytes": 82801
+    },
+    "protocol/refnli_model_instructions_v1.txt": {
+      "sha256": "1751dedbcfc07f9178bd372323aec6cfeb66c95b25db70b8dfdf7a7e88c43205",
+      "bytes": 2581
+    },
+    "protocol/refnli_model_instructions_prompt_body_v1.txt": {
+      "sha256": "b5a215892cbd34bf14b1c65142632166919eddba3d65cd7d0218ee50a81c5a46",
+      "bytes": 2543
+    },
+    "protocol/h_base_semantic_v1.txt": {
+      "sha256": "9a82968b61a8969d831d91a69d4953e4e4a76d9f9183a6ea5f316ae3790a38ef",
+      "bytes": 306
+    },
+    "protocol/h_direct_instruction_v1.txt": {
+      "sha256": "709426fd7f3ed0be56077fd230e5b3ea36537bcfd9e7aa6b4e142fec07cbcb66",
+      "bytes": 28
+    },
+    "protocol/h_matched_instruction_v1.txt": {
+      "sha256": "378ee39d884e5c6bf3aab23f307af88f7c3ddc756cf972879fb39081190d575c",
+      "bytes": 166
+    },
+    "protocol/d_matched_instruction_v1.txt": {
+      "sha256": "6a84da82674ef6bd3c14381965214c93e92c482f3e4dc841cc19399171fda422",
+      "bytes": 802
+    },
+    "protocol/d_rule_truth_table_v1.csv": {
+      "sha256": "c98d69d7a542e9c77c5a5dcc34193ef1c612837d21a86723e7569694d8a72000",
+      "bytes": 3283
+    },
+    "protocol/d_rule_spec_v1.txt": {
+      "sha256": "b6e4bc84599a6045ff6699ef5780c80d701da336c3cfdcfe743de4d52dd285e5",
+      "bytes": 2427
+    },
+    "protocol/input_block_v1.txt": {
+      "sha256": "f1b905d0a88deb42b1dc11340830a4f33e1cfa022e5de7b22db17c62601b5007",
+      "bytes": 45
+    },
+    "protocol/output_schema_direct_v1.txt": {
+      "sha256": "c0425faa407e848dd07205a5f5f6bb994439283a942647c11660616f665cd061",
+      "bytes": 144
+    },
+    "protocol/output_schema_h_matched_v1.txt": {
+      "sha256": "f42ead1e1e0c045f7551b28d8fa3079bbe497e7b3e9d0a567c08d552af05636a",
+      "bytes": 183
+    },
+    "protocol/output_schema_d_matched_v1.txt": {
+      "sha256": "32730b5b63332fbc0726add678637a7fc823574f1ce5f28b64f29d923addb99f",
+      "bytes": 407
+    },
+    "protocol/j7_output_parsing_assembly_spec_v1.txt": {
+      "sha256": "b740e6dbf0ab4ea1f9a826b6ede474e47d558712d1440effd327aaf8ef9d4e01",
+      "bytes": 9552
+    },
+    "protocol/j8_execution_backend_spec_v1.txt": {
+      "sha256": "2f7b12f6dec89bff7e87f534e9b8ccb13598c6f2ea28a7691a71d22d8ef2dc27",
+      "bytes": 11999
+    },
+    "protocol/j8_common_backend_policy_v1.json": {
+      "sha256": "e639f76e60c3cb67b846c4c93db37664b95955d7a1237d1de7a8fb62c5e0b146",
+      "bytes": 2555
+    },
+    "protocol/j9_primary_endpoint_spec_v1.txt": {
+      "sha256": "a3b97d2f0e6ed84c1fb1014170f65820c0cece3ec76909a00cb19b403beb93d8",
+      "bytes": 10202
+    },
+    "protocol/j9_endpoint_policy_v1.json": {
+      "sha256": "a396dda4487c5b9c058545024c42c0afbb1aa00a3768a8b40e187e6a21eba983",
+      "bytes": 4344
+    },
+    "protocol/j10_cluster_bootstrap_spec_v1.txt": {
+      "sha256": "397cb9aa85b2ce30eb32d1717eb65b984ebdf804b58b36928b41030e9b3c073d",
+      "bytes": 11227
+    },
+    "protocol/j10_inference_policy_v1.json": {
+      "sha256": "3dc5dfc733b4218a10604fff9aef0cfefdb22353aa29de2c9f567c2e4e16a022",
+      "bytes": 3202
+    },
+    "protocol/j10_bootstrap_component_indices_v1.npy": {
+      "sha256": "ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918",
+      "bytes": 11400128
+    },
+    "protocol/j11_primary_model_set_backend_spec_v2.txt": {
+      "sha256": "21419166f26461bc1a5761c288b6588745b4d4debff13ca8686386c81694d4c4",
+      "bytes": 7701
+    },
+    "protocol/j11_primary_model_set_backend_policy_v2.json": {
+      "sha256": "26e45a6a1746aca0f4d21aa0040d83f9f687d1b7778d29a5bf68f315b18f02fe",
+      "bytes": 12185
+    },
+    ".gitattributes": {
+      "sha256": "459da880b2b9f93f8777b7be3453d807609e6bdc5fd2ac8dc0e4affbe7d7107e",
+      "bytes": 290
+    },
+    "protocol/j12_prompt_protocol_manifest_v1.json": {
+      "sha256": "d401af7d27ee249156f97722f46dbf619e474b914c14d9ca6d3a727c0bb92a0c",
+      "bytes": 10071
+    },
+    "protocol/j12_prompt_protocol_manifest_spec_v1.txt": {
+      "sha256": "8573c816d905729a1987d6206b6c914c0df1065e067a9a1c254e6f52b186d2ee",
+      "bytes": 7938
+    },
+    "protocol/j13_preexecution_policy_v1.txt": {
+      "sha256": "20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a",
+      "bytes": 12804
+    },
+    "protocol/j13_preexecution_policy_v1.json": {
+      "sha256": "9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f",
+      "bytes": 3264
+    }
+  },
+  "assembled_user_prompt_templates": {
+    "H-base": {
+      "path": "protocol/j12_assembled_h_base_template_v1.txt",
+      "sha256": "7c59116a8422879eec805d8f6bf523f13d9a382b44f748fd37027c1c7a2ee3a6",
+      "bytes": 451,
+      "components": [
+        "protocol/h_base_semantic_v1.txt",
+        "protocol/output_schema_direct_v1.txt"
+      ],
+      "premise_placeholder_count": 1,
+      "hypothesis_placeholder_count": 1
+    },
+    "H-direct": {
+      "path": "protocol/j12_assembled_h_direct_template_v1.txt",
+      "sha256": "15244849e2062e091957f3d43bada2cde5d33e7c16ef5841a8afef3d4b7f47a2",
+      "bytes": 2763,
+      "components": [
+        "protocol/refnli_model_instructions_prompt_body_v1.txt",
+        "protocol/h_direct_instruction_v1.txt",
+        "protocol/input_block_v1.txt",
+        "protocol/output_schema_direct_v1.txt"
+      ],
+      "premise_placeholder_count": 1,
+      "hypothesis_placeholder_count": 1
+    },
+    "H-matched": {
+      "path": "protocol/j12_assembled_h_matched_template_v1.txt",
+      "sha256": "524de3078d7033f04b91b6e79f6aaeda30349b67e8577f0bd3da6f31257475ab",
+      "bytes": 2940,
+      "components": [
+        "protocol/refnli_model_instructions_prompt_body_v1.txt",
+        "protocol/h_matched_instruction_v1.txt",
+        "protocol/input_block_v1.txt",
+        "protocol/output_schema_h_matched_v1.txt"
+      ],
+      "premise_placeholder_count": 1,
+      "hypothesis_placeholder_count": 1
+    },
+    "D-matched": {
+      "path": "protocol/j12_assembled_d_matched_template_v1.txt",
+      "sha256": "345abc4636b3febd439f2c86fdc08d2f114a7600bf4511b1828aacb0ad591fc4",
+      "bytes": 3800,
+      "components": [
+        "protocol/refnli_model_instructions_prompt_body_v1.txt",
+        "protocol/d_matched_instruction_v1.txt",
+        "protocol/input_block_v1.txt",
+        "protocol/output_schema_d_matched_v1.txt"
+      ],
+      "premise_placeholder_count": 1,
+      "hypothesis_placeholder_count": 1
+    }
+  },
+  "prompt_derivation_checks": {
+    "prompt_body_exactly_full_instructions_minus_title_and_blank_line": true,
+    "h_base_input_block_byte_identical_to_input_block_v1": true
+  },
+  "substitution_policy": {
+    "method": "literal_str_replace",
+    "python_format_forbidden": true,
+    "premise_placeholder": "{premise}",
+    "hypothesis_placeholder": "{hypothesis}",
+    "each_placeholder_exactly_once_in_frozen_template": true,
+    "fail_if_input_contains_literal_placeholder_tokens": true,
+    "fail_if_placeholder_remains_after_substitution": true
+  },
+  "chat_rendering_boundary": {
+    "messages": "one user message containing the substituted assembled template",
+    "experiment_authored_system_message": false,
+    "native_chat_template_retained": true,
+    "add_generation_prompt": true,
+    "tokenization_after_render": "tokenize rendered string with add_special_tokens=False",
+    "per_row_rendered_prompt_sha256_required": true
+  },
+  "native_chat_templates": {
+    "qwen2.5_7b_instruct": {
+      "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "chars": 2507
+    },
+    "llama3.1_8b_instruct": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "chars": 4614,
+      "date_string_argument": "do_not_pass",
+      "native_default_date_string": "26 Jul 2024"
+    },
+    "gemma2_9b_it": {
+      "repo_id": "google/gemma-2-9b-it",
+      "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+      "chars": 591,
+      "attn_implementation": "eager"
+    },
+    "mistral_7b_instruct_v0.3": {
+      "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+      "chars": 3959
+    }
+  },
+  "external_locked_hash_references": {
+    "refnli_dataset_sha256": "7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4",
+    "refnli_split_sha256": "06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2",
+    "refnli_split_manifest_sha256": "4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d",
+    "annotation_guidelines_raw_sha256": "3a08a9ffed7324f0734b30c290b58ae7a3018a0a95616d10cd08a6c195945185",
+    "annotation_guidelines_raw_to_model_diff_sha256": "dee556593fd6bc3e1720520903b2912d6fb142db5f72ec0ee752bacf88ede449",
+    "annotation_guidelines_transformation_notes_sha256": "d9c84416234d15bb2dc0d1a5cb6d9111a7b4e5ef1c798e483d624ba8148c3f2a"
+  },
+  "line_ending_integrity": {
+    "gitattributes_in_manifest": true,
+    "text_protocol_files_frozen_as_lf": true,
+    "bootstrap_npy_explicitly_binary": true,
+    "j6_truth_table_authoritative_sha256": "c98d69d7a542e9c77c5a5dcc34193ef1c612837d21a86723e7569694d8a72000",
+    "historical_crlf_sha256": "8cf0e5a071a568f94fe7e534e5374bed6ea0820c9965618de6694c1134080a9c",
+    "historical_difference": "newline serialization only; documented in DECISIONS.md before J12 parent checkpoint"
+  },
+  "superseded_or_excluded": {
+    "j11_v1_artifacts": "intermediate pre-freeze files; not part of frozen J12 protocol",
+    "DECISIONS.md": "not hashed by J12 because J12 registration itself modifies it",
+    "backups": "not part of the frozen protocol",
+    "j12_v1_manifest": "Retained as immutable historical lineage; v2 supersedes it for pre-execution protocol completeness but does not alter the v1 prompt templates."
+  },
+  "test_safety": {
+    "test_content_read_by_J12": false,
+    "gold_labels_read_by_J12": false,
+    "only_safe_dev_input_file_hashed": true,
+    "test_content_read_by_J12_v2": false,
+    "gold_labels_read_by_J12_v2": false,
+    "model_generation_performed_by_J12_v2": false
+  },
+  "lineage": {
+    "previous_manifest": {
+      "path": "protocol/j12_prompt_protocol_manifest_v1.json",
+      "sha256": "d401af7d27ee249156f97722f46dbf619e474b914c14d9ca6d3a727c0bb92a0c",
+      "bytes": 10071
+    },
+    "previous_manifest_spec": {
+      "path": "protocol/j12_prompt_protocol_manifest_spec_v1.txt",
+      "sha256": "8573c816d905729a1987d6206b6c914c0df1065e067a9a1c254e6f52b186d2ee",
+      "bytes": 7938
+    },
+    "reason_for_v2": "Incorporate the frozen J13 pre-execution semantics addendum identified and resolved before any C1 model output.",
+    "prompt_templates_changed_from_v1": false,
+    "prompt_template_hashes_preserved": {
+      "H-base": "7c59116a8422879eec805d8f6bf523f13d9a382b44f748fd37027c1c7a2ee3a6",
+      "H-direct": "15244849e2062e091957f3d43bada2cde5d33e7c16ef5841a8afef3d4b7f47a2",
+      "H-matched": "524de3078d7033f04b91b6e79f6aaeda30349b67e8577f0bd3da6f31257475ab",
+      "D-matched": "345abc4636b3febd439f2c86fdc08d2f114a7600bf4511b1828aacb0ad591fc4"
+    }
+  },
+  "preexecution_addendum": {
+    "status": "frozen_before_any_c1_model_output",
+    "authoritative_policy": {
+      "path": "protocol/j13_preexecution_policy_v1.txt",
+      "sha256": "20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a",
+      "bytes": 12804
+    },
+    "machine_readable_subset": {
+      "path": "protocol/j13_preexecution_policy_v1.json",
+      "sha256": "9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f",
+      "bytes": 3264
+    },
+    "authority_rule": {
+      "txt_is_authoritative": true,
+      "json_is_machine_readable_subset": true,
+      "divergence_action": "stop_until_reconciled"
+    },
+    "key_execution_semantics": {
+      "generated_tokens": "full_sequence[input_length:]",
+      "terminal_eos_removal": "remove exactly one final token iff it belongs to the frozen native EOS list",
+      "skip_special_tokens": false,
+      "clean_up_tokenization_spaces": false,
+      "finish_reason_allowed": [
+        "eos",
+        "max_new_tokens",
+        "other"
+      ],
+      "finish_reason_precedence": [
+        "eos",
+        "max_new_tokens",
+        "other"
+      ],
+      "add_special_tokens": false,
+      "truncation": false,
+      "context_window_rule": "prompt_tokens + max_new_tokens <= model_context_limit",
+      "context_window_failure_action": "stop_before_any_model_output",
+      "automatic_guardrail_repair": false
+    }
+  },
+  "pre_test_gate": {
+    "status": "open_must_resolve_before_test",
+    "all_four_primary_models_dev_format_validation_required": true,
+    "models": [
+      "Qwen/Qwen2.5-7B-Instruct",
+      "meta-llama/Llama-3.1-8B-Instruct",
+      "google/gemma-2-9b-it",
+      "mistralai/Mistral-7B-Instruct-v0.3"
+    ],
+    "determinism_preflight_required": true,
+    "determinism_preflight": {
+      "rows": "20 lowest development row_ids",
+      "conditions_per_model": 4,
+      "executions_per_row_condition": 2,
+      "exact_match_rate_recorded": true,
+      "below_100_percent_action": "report_as_limitation_no_config_change_test_not_blocked"
+    },
+    "must_complete_before_one_shot_test": true
+  }
+}

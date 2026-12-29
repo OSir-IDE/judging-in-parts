@@ -1,0 +1,24 @@
+{
+  "capture": {
+    "architecture_sha256": "350f478c12158ec3ba876fb3b3e3d5fcf1d9b584c03522023e49b0354765fdca",
+    "capture_script_sha256": "c12ed90d6890935a9957c73516e0cc22f58a3759b52959c6433df68a35bbe458",
+    "dont_write_bytecode": true,
+    "isolated": true,
+    "numpy_import_succeeded": true,
+    "schema_sha256": "adc4d7708cf5df785bddd1a5120e9d3f04399289bbcf81b4ba117c2c60c2d2ac",
+    "wire_contract_sha256": "d8e0fe3d9442af5216c94c32013c0ee55dce7923b5716b1ef0adb1ca2f218ef6"
+  },
+  "runtime": {
+    "numpy_version": "2.5.2",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "pointer_bits": 64,
+    "python_implementation": "CPython",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "schema_version": 1,
+  "status": "ENVIRONMENT_REFERENCE_CANDIDATE"
+}

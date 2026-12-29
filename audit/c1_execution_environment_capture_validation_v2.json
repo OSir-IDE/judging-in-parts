@@ -1,0 +1,17 @@
+{
+  "capture_count": 2,
+  "capture_script_sha256": "c12ed90d6890935a9957c73516e0cc22f58a3759b52959c6433df68a35bbe458",
+  "capture_sha256": [
+    "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8",
+    "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8"
+  ],
+  "identical_bytes": true,
+  "operator_reported_exit_codes": [
+    0,
+    0
+  ],
+  "schema_sha256": "adc4d7708cf5df785bddd1a5120e9d3f04399289bbcf81b4ba117c2c60c2d2ac",
+  "schema_version": 1,
+  "source": "operator_console_evidence",
+  "status": "TWO_CAPTURES_IDENTICAL_PENDING_FREEZE"
+}

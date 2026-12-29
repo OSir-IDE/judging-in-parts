@@ -1,0 +1,58 @@
+{
+  "report_type": "c1_nli_baseline_dev_tokenizer_config_length_audit",
+  "report_version": 1,
+  "source_head_commit": "81d48086904cf270293b9f0f44ec14ec9a960033",
+  "repo_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+  "tokenizer_class": "DebertaV2Tokenizer",
+  "tokenizer_is_fast": true,
+  "tokenizer_model_max_length": 512,
+  "config_model_type": "deberta-v2",
+  "config_max_position_embeddings": 512,
+  "config_position_biased_input": false,
+  "config_relative_attention": true,
+  "config_num_labels": 3,
+  "config_id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "config_label2id": {
+    "contradiction": 2,
+    "entailment": 0,
+    "neutral": 1
+  },
+  "dev_input_sha256": "cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551",
+  "n_rows": 282,
+  "encoding": {
+    "pair_order": [
+      "premise",
+      "hypothesis"
+    ],
+    "add_special_tokens": true,
+    "padding": false,
+    "truncation": false
+  },
+  "lengths": {
+    "min": 28,
+    "median": 47.0,
+    "p95": 76.84999999999997,
+    "p95_method": "numpy_linear",
+    "max": 128,
+    "candidate_limit": 512,
+    "rows_over_512": 0,
+    "rows_over_480": 0
+  },
+  "runtime_versions": {
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "huggingface_hub": "1.31.0",
+    "numpy": "2.5.2",
+    "sentencepiece": null
+  },
+  "model_weights_loaded": false,
+  "generation_performed": false,
+  "gold_accessed": false,
+  "test_accessed": false,
+  "overlength_policy_status": "pending_pretest_specification"
+}

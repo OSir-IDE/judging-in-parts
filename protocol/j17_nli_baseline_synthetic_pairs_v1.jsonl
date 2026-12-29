@@ -1,0 +1,6 @@
+{"case_id":"SYN-E-01","premise":"A dog is sleeping on a mat.","hypothesis":"The dog is sleeping.","expected_label":"entailment"}
+{"case_id":"SYN-E-02","premise":"A box is blue and square.","hypothesis":"The box is blue.","expected_label":"entailment"}
+{"case_id":"SYN-N-01","premise":"A dog is sleeping on a mat.","hypothesis":"The dog is wearing a collar.","expected_label":"neutral"}
+{"case_id":"SYN-N-02","premise":"A box is blue and square.","hypothesis":"The box contains a ball.","expected_label":"neutral"}
+{"case_id":"SYN-C-01","premise":"A dog is sleeping on a mat.","hypothesis":"The dog is not sleeping.","expected_label":"contradiction"}
+{"case_id":"SYN-C-02","premise":"A box is blue and square.","hypothesis":"The box is round.","expected_label":"contradiction"}

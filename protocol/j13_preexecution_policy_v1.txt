@@ -1,0 +1,396 @@
+J13 pre-execution policy v1
+
+Status: FROZEN BEFORE ANY C1 MODEL OUTPUT
+
+1. Scope
+
+This addendum freezes execution semantics that were not fully specified by
+J7/J8/J11/J12 but are required before any model output is generated.
+
+It does not modify:
+- the four frozen J12 prompt templates;
+- RefNLI semantics;
+- label definitions;
+- the D-matched decomposition;
+- the J6 D-rule;
+- J8 decoding parameters already frozen;
+- J9/J10 statistical policy;
+- J11 model revisions and backend identities.
+
+No C1 model output may be generated until this policy and the corresponding
+J12 manifest v2 are committed.
+
+Authority rule:
+
+- This TXT document is authoritative.
+- The JSON companion is a machine-readable subset of this TXT.
+- If the TXT and JSON ever diverge, execution stops until they are reconciled.
+- Absence of a TXT rule from the JSON does not cancel or weaken the TXT rule.
+
+2. Definition of generated token sequence
+
+For each generation, let input_length be the number of input tokens supplied
+to model.generate().
+
+Only tokens after input_length are model-generated output tokens.
+
+Define:
+
+generated_token_ids_raw = full_sequence[input_length:]
+
+The complete generated_token_ids_raw sequence must be saved exactly as
+returned by generation, including a terminal EOS token if present.
+
+Input tokens must never be included in generated_token_ids_raw.
+
+3. Terminal EOS handling before text decoding
+
+Use the native EOS token-id list frozen under J8/J11 for the active model.
+
+If generated_token_ids_raw is non-empty and its final token ID is a member of
+that frozen EOS list:
+
+- terminal_eos = true;
+- terminal_eos_token_id = that final token ID;
+- remove exactly that final token from the sequence used for text decoding.
+
+Otherwise:
+
+- terminal_eos = false;
+- terminal_eos_token_id = null;
+- remove no token.
+
+No other generated token may be removed before decoding.
+
+In particular, any non-terminal special token remains present.
+
+4. Raw generated text
+
+After the optional removal of exactly one terminal EOS token described above,
+decode only the remaining generated token IDs with:
+
+tokenizer.decode(
+    ids_for_decode,
+    skip_special_tokens=False,
+    clean_up_tokenization_spaces=False,
+)
+
+The resulting string is raw_generated_text for J7.
+
+No stripping, normalization, repair, special-token deletion, case conversion,
+or JSON extraction occurs during token-to-text decoding.
+
+J7 begins from this raw_generated_text and remains authoritative for subsequent
+.strip(), optional whole-output fence normalization, JSON parsing, validity,
+schema compliance, and manipulation flags.
+
+5. Finish reason
+
+Use only the finish_reason vocabulary already frozen in J8:
+
+- eos
+- max_new_tokens
+- other
+
+Classification precedence:
+
+1. If generation ends with a native EOS token, finish_reason = eos, including
+   when EOS occurs at generated token position max_new_tokens.
+
+2. Otherwise, if the generation reaches the frozen max_new_tokens limit,
+   finish_reason = max_new_tokens.
+
+3. Otherwise, finish_reason = other.
+
+The label "length" is not used.
+
+6. BOS rendering guardrail
+
+During the model-free tokenizer dry-run, inspect the exact tokenized rendered
+prompt produced under J8/J11/J12.
+
+Expected BOS behavior:
+
+- Qwen/Qwen2.5-7B-Instruct: zero BOS tokens.
+- meta-llama/Llama-3.1-8B-Instruct: exactly one BOS token, at the beginning.
+- google/gemma-2-9b-it: exactly one BOS token, at the beginning.
+- mistralai/Mistral-7B-Instruct-v0.3: exactly one BOS token, at the beginning.
+
+The runner must not add, remove, or rewrite BOS tokens to make this check pass.
+
+Any mismatch is a fail-closed STOP requiring investigation before model output.
+
+7. Chat-turn terminator versus native EOS guardrail
+
+Before any model output, resolve the chat-template assistant turn-ending token
+for each frozen model:
+
+- Qwen/Qwen2.5-7B-Instruct: <|im_end|>
+- meta-llama/Llama-3.1-8B-Instruct: <|eot_id|>
+- google/gemma-2-9b-it: <end_of_turn>
+- mistralai/Mistral-7B-Instruct-v0.3: </s>
+
+For each model, the dry-run must record:
+
+- the frozen/native EOS token-id list;
+- the literal turn-ending token;
+- the tokenizer-resolved token ID for that turn-ending token;
+- whether that ID belongs to the native EOS list.
+
+The resolved turn-ending token ID must be a member of the active native EOS
+list.
+
+If it is not, STOP before any model output.
+
+The runner must not silently add the turn-ending token to the EOS list.
+Any such change requires an explicit protocol amendment before generation.
+
+8. Generation/runtime guardrails
+
+J8 and J11 remain authoritative.
+
+The runner must construct a fresh GenerationConfig rather than inheriting
+repository sampling defaults.
+
+The already-frozen settings include:
+
+- do_sample = false;
+- num_beams = 1;
+- num_return_sequences = 1;
+- max_new_tokens = 256;
+- repetition_penalty = 1.0;
+- use_cache = true;
+- no temperature/top_p/top_k sampling controls;
+- native EOS policy preserved exactly;
+- pad token resolved under the frozen J8/J11 rule;
+- batch size = 1;
+- eval mode;
+- inference mode;
+- dtype = bfloat16 where frozen;
+- device_map = {"": 0};
+- BitsAndBytes 4-bit NF4 policy frozen in J8;
+- model-specific attention implementation frozen in J11;
+- Gemma-2 uses eager attention;
+- Llama receives no date_string override;
+- TF32 flags are recorded under the frozen runtime policy.
+
+9. Resume/cache policy
+
+Generation proceeds independently by row in ascending row_id order within each
+condition.
+
+If execution resumes after interruption:
+
+- completed rows must not be regenerated automatically;
+- each cached row must contain the saved exact rendered-prompt SHA-256;
+- before reuse, rerender the row under the frozen protocol and recompute the
+  rendered-prompt SHA-256;
+- the new hash must match the cached hash exactly.
+
+A mismatch causes a fail-closed STOP.
+
+No cache entry may be reused solely on the basis of row_id.
+
+10. Test isolation
+
+Runner source code must contain no path to the locked RefNLI test material,
+including unused constants.
+
+J13 development execution may read only the safe label-free development input
+surface already frozen in J12.
+
+No test content and no gold labels may be accessed.
+
+11. Model-free dry-run
+
+The pre-generation dry-run loads the four pinned tokenizers but no model
+weights and performs no generation.
+
+The dry-run must verify:
+
+- all frozen hashes required by J12/J13;
+- safe dev-input SHA-256;
+- exactly 282 development rows loaded;
+- exact literal placeholder substitution;
+- native chat-template rendering;
+- add_generation_prompt = true;
+- tokenization with add_special_tokens = false;
+- tokenization with truncation = false;
+- BOS guardrail;
+- assistant turn-ending-token membership in the native EOS list;
+- token-length bounds;
+- prompt length + 256 does not exceed the model context limit;
+- any row for which prompt length + 256 exceeds the model context limit causes
+  STOP before any model output; input truncation is forbidden;
+- parser unit tests;
+- D-rule unit tests.
+
+For each model x condition, report only technical quantities:
+
+- number of rendered prompts;
+- minimum prompt token length;
+- maximum prompt token length;
+- context-window check result.
+
+For deterministic visual inspection, save exactly one complete rendered prompt
+per model x condition using the lowest development row_id.
+
+No development accuracy or gold-dependent metric is permitted.
+
+12. Mandatory parser tests
+
+Before first generation, the parser test suite must include at least:
+
+Fence:
+- valid whole-output ```json fenced JSON;
+- valid whole-output ``` fenced JSON;
+- uppercase ```JSON is not stripped and remains invalid;
+- fenced block followed or preceded by extra text remains invalid.
+
+JSON:
+- empty output -> prediction_valid = false;
+- whitespace-only output -> prediction_valid = false;
+- text before JSON;
+- text after JSON;
+- two consecutive objects;
+- top-level array;
+- trailing comma;
+- single quotes;
+- truncated JSON.
+
+Label:
+- capitalized label such as "Neutral";
+- label with trailing whitespace such as "neutral ";
+- null label;
+- numeric label;
+- label only inside a nested object;
+- duplicated top-level label.
+
+Schema:
+- extra H-base key: prediction may remain valid but schema_compliant=false;
+- missing expected key;
+- wrong key order;
+- duplicate non-label key.
+
+H-matched:
+- missing assessment key -> schema_compliant = false and
+  h_manipulation_applied = false;
+- assessment after label;
+- empty assessment;
+- whitespace-only assessment;
+- non-string assessment;
+- "A. B. C." gives sentence count 3;
+- non-empty text without final punctuation gives sentence count 1.
+
+D-matched:
+- all 17 enum-valid J6 combinations;
+- all 7 enum-valid but forbidden J6 combinations;
+- missing intermediate field -> d_rule_evaluable = false;
+- intermediate key after label;
+- out-of-vocabulary intermediate value;
+- duplicated intermediate field;
+- inactive-field noncompliance while D-rule result remains unchanged.
+
+Synthetic token-decoding and finish-reason tests:
+- for every native EOS token ID of each frozen model, a generated sequence
+  ending with that EOS removes exactly one final token before decoding;
+- a generated sequence without a terminal EOS removes no token;
+- a non-terminal special token, including an EOS token before the final
+  position, remains in the sequence passed to decoding and remains visible
+  because skip_special_tokens = false;
+- EOS exactly at generated token position 256 -> finish_reason = eos;
+- 256 generated tokens without terminal EOS -> finish_reason = max_new_tokens;
+- an empty generated-token sequence removes no token, decodes to the empty
+  string, and has finish_reason = other; J7 then yields
+  prediction_valid = false.
+
+Duplicate-key and label occurrence rules apply only to top-level JSON keys.
+A label key nested inside another JSON object is not a top-level label.
+
+13. Handling implementation defects
+
+If a defect is discovered after development output has been generated, classify
+it before taking corrective action.
+
+A. Parsing-only or deterministic post-generation defect
+
+If the defect can be corrected entirely from preserved generated token IDs and
+does not require changing:
+- the rendered model input;
+- model weights;
+- generation parameters;
+- EOS stopping behavior;
+- generated token IDs;
+
+then do not regenerate the model output.
+
+Re-decode and/or re-parse the preserved raw token IDs as appropriate.
+
+Preserve both the original and corrected parsing/analysis versions with explicit
+version identifiers and documented reason.
+
+B. Prompt-format amendment
+
+If development inspection motivates a format-only prompt correction:
+
+- create new versioned prompt artifact(s);
+- document the amendment in DECISIONS.md;
+- create a new cryptographic manifest;
+- retain all previous development outputs;
+- regenerate all development rows for every condition whose rendered prompt
+  changes;
+- test execution uses only the newly frozen version.
+
+No old development output is deleted or overwritten.
+
+C. Substantive protocol change after observing development output
+
+A change to label semantics, task definition, decomposition fields, reference
+logic, or other substantive experimental semantics after development output
+has been observed is a deviation from the preregistered/frozen protocol.
+
+It must not be described merely as a routine format correction or silent new
+version.
+
+The deviation must be explicitly documented in DECISIONS.md and reported in
+the paper, including:
+- what was changed;
+- why it was changed;
+- that the decision occurred after development outputs had been observed;
+- what observation motivated the change, where applicable.
+
+The locked test may remain unused and therefore available, but the development-
+informed protocol deviation must remain visible in the research record.
+
+14. Commit separation
+
+The intended J13 sequence is:
+
+1. freeze and commit this pre-execution policy;
+2. freeze and commit J12 manifest v2 incorporating this addendum;
+3. implement and commit the runner;
+4. perform and commit/report model-free validation;
+5. execute Qwen2.5-7B-Instruct on label-free dev only;
+6. create a separate format/parsing report.
+
+The format/parsing report may contain technical rates such as:
+- prediction validity;
+- schema compliance;
+- manipulation application;
+- fence usage;
+- truncation/finish reasons.
+
+It must not contain accuracy or any gold-dependent metric.
+
+15. Fail-closed principle
+
+No guardrail failure is automatically repaired.
+
+Any failure involving frozen prompt construction, tokenizer rendering, BOS,
+EOS/turn-ending behavior, context-window capacity, model identity, backend
+identity, generation configuration, hash identity, or test isolation causes
+STOP before model output until the discrepancy is investigated and explicitly
+resolved.
+
+Input truncation is never an allowed automatic remedy for a context-window
+failure.

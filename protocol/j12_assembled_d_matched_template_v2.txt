@@ -1,0 +1,66 @@
+You are given an example consisting of a premise and a hypothesis.
+
+Terminology and output mapping for this evaluation:
+- "claim" refers to the hypothesis.
+- "evidence" refers to the premise.
+- Any instruction about interpreting or using the premise refers to the provided premise.
+- Source label "(a) ambiguous reference" maps to output label "ambiguous".
+- Source label "(n) neutral" maps to output label "neutral".
+- Source label "(c) contradiction" maps to output label "contradiction".
+- Source label "(e) entailment" maps to output label "entailment".
+- You must assign exactly one of these four output labels.
+- Do not skip the example.
+
+Label definitions
+
+(a) ambiguous reference: If the premise contains ambiguous reference, and it’s possible that with resolved reference, premise would actually support/contradict the claim.
+
+(n) neutral: If the premise can’t support or contradict the claim in any possible way.
+
+(c) contradiction: If the claim is most likely false given the premise.
+
+(e) entailment: If premise fully supports the claim.
+
+If you find tricky cases, put yourself in the following scenario: Suppose an LLM generates the claim, you want to decide if we should, given the evidence, tell the user that that this claim is true, tell the user that it’s false, or neither. The distinction between neutral and ambiguous is going to be difficult sometimes.
+
+Specific Guidelines
+(Source numbering is retained for traceability. Guideline 1 is omitted because skipping is disabled.)
+
+2. Don’t label the claim by its truth value in the world: Don’t label the claim as entailment based on just your world knowledge.
+
+3. World Knowledge is permitted: You can assume commonly accepted world knowledge when interpreting the premise. However, don’t make too many inferences. Do not use external search, browsing, or tools.
+
+4. Temporal considerations: Ignore tense in both the premise and claims. If the premise clearly indicates a time of an event, but the claim doesn’t, assume that the claim is uttered right after the event.
+
+5. Personal surnames: If only the surname of a person is mentioned in the premise, and there’s not enough evidence for in the premise for you to determine the last name is referring to the same entity as in the hypothesis, mark the example as “ambiguous”
+
+6. Neutral vs. Ambiguous Reference: The distinction between the two can be difficult sometimes. The general rule is: if the premise can’t seem to support the claim no matter how you interpret the premise, then it’s neutral.
+
+Before assigning the final label, provide the following structured assessment:
+
+1. reference_status:
+   - determinate: it can be determined whether the premise refers to the same entities and context as the claim
+   - indeterminate: the premise contains ambiguous reference
+
+2. relation_if_reference_is_determinate:
+   - supports / contradicts / neither: whether the premise supports the claim, contradicts it, or neither
+   - not_applicable: if reference_status is indeterminate
+
+3. relevant_under_some_plausible_resolution:
+   - yes: with some plausible resolution of the reference, the premise would support or contradict the claim
+   - no: the premise cannot support or contradict the claim under any resolution
+   - not_applicable: if reference_status is determinate
+
+Then assign the final label.
+
+Premise:
+{premise}
+
+Hypothesis:
+{hypothesis}
+
+Return exactly one JSON object and no other text.
+Use exactly this JSON object shape, preserving key order:
+{"reference_status":"...","relation_if_reference_is_determinate":"...","relevant_under_some_plausible_resolution":"...","label":"..."}
+The "..." strings are placeholders and must be replaced with your values.
+The value of "reference_status" must be exactly one of "determinate", "indeterminate". The value of "relation_if_reference_is_determinate" must be exactly one of "supports", "contradicts", "neither", "not_applicable". The value of "relevant_under_some_plausible_resolution" must be exactly one of "yes", "no", "not_applicable". The value of "label" must be exactly one of "ambiguous", "neutral", "contradiction", "entailment".

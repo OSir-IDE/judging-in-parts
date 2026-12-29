@@ -1,0 +1,86 @@
+{
+  "report_type": "c1_j8_determinism_preflight_model",
+  "report_version": 2,
+  "protocol_manifest_sha256": "cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8",
+  "runner_sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d",
+  "j16_artifact_freeze_sha256": "b0cd27bb154e1a60be94e6f3b5d50bd82471dcbf95ef1a363614b38d085b35f9",
+  "schema_version": 2,
+  "model_id": "mistral_7b_instruct_v0.3",
+  "comparison": "raw_output_exact_character_match",
+  "dev_rows": "20_lowest_row_ids",
+  "conditions": [
+    "H-base",
+    "H-direct",
+    "H-matched",
+    "D-matched"
+  ],
+  "runs_per_case": 2,
+  "identical_pairs": 80,
+  "total_pairs": 80,
+  "identical_percentage": 100.0,
+  "exact_100_percent": true,
+  "per_condition": {
+    "H-base": {
+      "identical_pairs": 20,
+      "total_pairs": 20,
+      "identical_percentage": 100.0
+    },
+    "H-direct": {
+      "identical_pairs": 20,
+      "total_pairs": 20,
+      "identical_percentage": 100.0
+    },
+    "H-matched": {
+      "identical_pairs": 20,
+      "total_pairs": 20,
+      "identical_percentage": 100.0
+    },
+    "D-matched": {
+      "identical_pairs": 20,
+      "total_pairs": 20,
+      "identical_percentage": 100.0
+    }
+  },
+  "mismatch_case_keys_only": [],
+  "supplemental_cross_session_vs_frozen_dev": {
+    "status": "prespecified_before_j8_preflight_execution",
+    "role": "descriptive_nonblocking_reproducibility_diagnostic",
+    "reference": "frozen_schema_v2_development_generation_from_j16",
+    "comparison": "run1_raw_output_exact_character_match_vs_frozen_dev_raw_output",
+    "identical_pairs": 80,
+    "total_pairs": 80,
+    "identical_percentage": 100.0,
+    "exact_100_percent": true,
+    "per_condition": {
+      "H-base": {
+        "identical_pairs": 20,
+        "total_pairs": 20,
+        "identical_percentage": 100.0
+      },
+      "H-direct": {
+        "identical_pairs": 20,
+        "total_pairs": 20,
+        "identical_percentage": 100.0
+      },
+      "H-matched": {
+        "identical_pairs": 20,
+        "total_pairs": 20,
+        "identical_percentage": 100.0
+      },
+      "D-matched": {
+        "identical_pairs": 20,
+        "total_pairs": 20,
+        "identical_percentage": 100.0
+      }
+    },
+    "mismatch_case_keys_only": [],
+    "blocks_test": false,
+    "automatic_backend_change_if_below_100_percent": false
+  },
+  "automatic_backend_change_if_below_100_percent": false,
+  "below_100_percent_blocks_test": false,
+  "development_gold_available": false,
+  "development_accuracy_computed": false,
+  "development_label_distribution_computed": false,
+  "development_transition_analysis_computed": false
+}

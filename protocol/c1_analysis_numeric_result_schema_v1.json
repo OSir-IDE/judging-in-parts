@@ -1,0 +1,1609 @@
+{
+  "$defs": {
+    "direction": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            null,
+            "zero_test_population",
+            "zero_paired_valid",
+            "zero_per_protocol",
+            "zero_class_support",
+            "zero_population",
+            "zero_predicted_class",
+            "zero_f1_denominator",
+            "zero_valid_predictions",
+            "zero_secondary_pair",
+            "zero_q",
+            "zero_d_rule_valid",
+            "zero_assessment_count_available",
+            "finite_fraction_below_0.95",
+            "undefined_delta_valid",
+            "undefined_model_delta",
+            "interval_not_one_sided"
+          ]
+        },
+        "value": {
+          "enum": [
+            "positive",
+            "negative",
+            null
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "estimate": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "exact": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "reason": {
+              "type": "null"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "properties": {
+            "exact": {
+              "type": "null"
+            },
+            "reason": {
+              "enum": [
+                "zero_test_population",
+                "zero_paired_valid",
+                "zero_per_protocol",
+                "zero_class_support",
+                "zero_population",
+                "zero_predicted_class",
+                "zero_f1_denominator",
+                "zero_valid_predictions",
+                "zero_secondary_pair",
+                "zero_q",
+                "zero_d_rule_valid",
+                "zero_assessment_count_available",
+                "finite_fraction_below_0.95",
+                "undefined_delta_valid",
+                "undefined_model_delta",
+                "interval_not_one_sided"
+              ]
+            },
+            "value": {
+              "type": "null"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "denominator": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "numerator": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "exact": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "zero_test_population",
+            "zero_paired_valid",
+            "zero_per_protocol",
+            "zero_class_support",
+            "zero_population",
+            "zero_predicted_class",
+            "zero_f1_denominator",
+            "zero_valid_predictions",
+            "zero_secondary_pair",
+            "zero_q",
+            "zero_d_rule_valid",
+            "zero_assessment_count_available",
+            "finite_fraction_below_0.95",
+            "undefined_delta_valid",
+            "undefined_model_delta",
+            "interval_not_one_sided"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "exact",
+        "reason",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "indicator": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            null,
+            "zero_test_population",
+            "zero_paired_valid",
+            "zero_per_protocol",
+            "zero_class_support",
+            "zero_population",
+            "zero_predicted_class",
+            "zero_f1_denominator",
+            "zero_valid_predictions",
+            "zero_secondary_pair",
+            "zero_q",
+            "zero_d_rule_valid",
+            "zero_assessment_count_available",
+            "finite_fraction_below_0.95",
+            "undefined_delta_valid",
+            "undefined_model_delta",
+            "interval_not_one_sided"
+          ]
+        },
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "interval": {
+      "additionalProperties": false,
+      "properties": {
+        "bounds": {
+          "oneOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "finite_fraction_below_0.95"
+          ]
+        }
+      },
+      "required": [
+        "bounds",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "three_class_metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "accuracy": {
+          "$ref": "#/$defs/estimate"
+        },
+        "classes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "f1": {
+                "$ref": "#/$defs/estimate"
+              },
+              "fn": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "fp": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "label": {
+                "enum": [
+                  "entailment",
+                  "neutral",
+                  "contradiction"
+                ]
+              },
+              "precision": {
+                "$ref": "#/$defs/estimate"
+              },
+              "recall": {
+                "$ref": "#/$defs/estimate"
+              },
+              "support": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "tp": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "label",
+              "support",
+              "tp",
+              "fp",
+              "fn",
+              "precision",
+              "recall",
+              "f1"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "gold_order": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "entailment"
+            },
+            {
+              "const": "neutral"
+            },
+            {
+              "const": "contradiction"
+            }
+          ],
+          "type": "array"
+        },
+        "macro_f1": {
+          "$ref": "#/$defs/estimate"
+        },
+        "macro_recall": {
+          "$ref": "#/$defs/estimate"
+        },
+        "matrix": {
+          "oneOf": [
+            {
+              "items": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "items": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 5,
+                "minItems": 5,
+                "type": "array"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          ]
+        },
+        "n": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "prediction_order": {
+          "oneOf": [
+            {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "entailment"
+                },
+                {
+                  "const": "neutral"
+                },
+                {
+                  "const": "contradiction"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "entailment"
+                },
+                {
+                  "const": "neutral"
+                },
+                {
+                  "const": "contradiction"
+                },
+                {
+                  "const": "ambiguous"
+                },
+                {
+                  "const": "invalid"
+                }
+              ],
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "n",
+        "gold_order",
+        "prediction_order",
+        "matrix",
+        "accuracy",
+        "classes",
+        "macro_recall",
+        "macro_f1"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:c1:numeric-aggregate-results:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "across_models": {
+      "additionalProperties": false,
+      "properties": {
+        "directionally_consistent": {
+          "$ref": "#/$defs/indicator"
+        }
+      },
+      "required": [
+        "directionally_consistent"
+      ],
+      "type": "object"
+    },
+    "baseline": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguous_recall": {
+          "$ref": "#/$defs/estimate"
+        },
+        "baseline_pb": {
+          "$ref": "#/$defs/three_class_metrics"
+        },
+        "evaluable": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "four_by_three": {
+          "additionalProperties": false,
+          "properties": {
+            "gold_order": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "ambiguous"
+                },
+                {
+                  "const": "neutral"
+                },
+                {
+                  "const": "contradiction"
+                },
+                {
+                  "const": "entailment"
+                }
+              ],
+              "type": "array"
+            },
+            "matrix": {
+              "items": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "prediction_order": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "entailment"
+                },
+                {
+                  "const": "neutral"
+                },
+                {
+                  "const": "contradiction"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "gold_order",
+            "prediction_order",
+            "matrix"
+          ],
+          "type": "object"
+        },
+        "n": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_evaluable_overlength": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pb": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n",
+        "evaluable",
+        "not_evaluable_overlength",
+        "pb",
+        "baseline_pb",
+        "four_by_three",
+        "ambiguous_recall"
+      ],
+      "type": "object"
+    },
+    "class_orders": {
+      "additionalProperties": false,
+      "properties": {
+        "four_labels": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "ambiguous"
+            },
+            {
+              "const": "neutral"
+            },
+            {
+              "const": "contradiction"
+            },
+            {
+              "const": "entailment"
+            }
+          ],
+          "type": "array"
+        },
+        "llm_conditions": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "H-base"
+            },
+            {
+              "const": "H-direct"
+            },
+            {
+              "const": "H-matched"
+            },
+            {
+              "const": "D-matched"
+            }
+          ],
+          "type": "array"
+        },
+        "nli_labels": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "entailment"
+            },
+            {
+              "const": "neutral"
+            },
+            {
+              "const": "contradiction"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "four_labels",
+        "nli_labels",
+        "llm_conditions"
+      ],
+      "type": "object"
+    },
+    "models": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_comparison": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "condition": {
+                  "enum": [
+                    "H-base",
+                    "H-direct",
+                    "H-matched",
+                    "D-matched"
+                  ]
+                },
+                "llm_ambiguous_rate_on_pb": {
+                  "$ref": "#/$defs/estimate"
+                },
+                "llm_pb": {
+                  "$ref": "#/$defs/three_class_metrics"
+                },
+                "llm_pb_valid_only": {
+                  "$ref": "#/$defs/three_class_metrics"
+                },
+                "llm_valid_coverage_on_pb": {
+                  "$ref": "#/$defs/estimate"
+                }
+              },
+              "required": [
+                "condition",
+                "llm_pb",
+                "llm_pb_valid_only",
+                "llm_valid_coverage_on_pb",
+                "llm_ambiguous_rate_on_pb"
+              ],
+              "type": "object"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "conditions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "accuracy_all": {
+                  "$ref": "#/$defs/estimate"
+                },
+                "accuracy_valid": {
+                  "$ref": "#/$defs/estimate"
+                },
+                "condition": {
+                  "enum": [
+                    "H-base",
+                    "H-direct",
+                    "H-matched",
+                    "D-matched"
+                  ]
+                },
+                "confusion_all": {
+                  "items": {
+                    "items": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 5,
+                    "minItems": 5,
+                    "type": "array"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "confusion_valid": {
+                  "items": {
+                    "items": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "fence_stripped_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "fence_stripped_rate": {
+                  "$ref": "#/$defs/estimate"
+                },
+                "label_counts": {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "type": "array"
+                },
+                "label_shares_all": {
+                  "items": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "type": "array"
+                },
+                "label_shares_valid": {
+                  "items": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "n": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "schema_compliant_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "schema_compliant_rate": {
+                  "$ref": "#/$defs/estimate"
+                },
+                "valid_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "valid_coverage": {
+                  "$ref": "#/$defs/estimate"
+                }
+              },
+              "required": [
+                "condition",
+                "n",
+                "valid_count",
+                "valid_coverage",
+                "schema_compliant_count",
+                "schema_compliant_rate",
+                "fence_stripped_count",
+                "fence_stripped_rate",
+                "accuracy_valid",
+                "accuracy_all",
+                "label_counts",
+                "label_shares_all",
+                "label_shares_valid",
+                "confusion_valid",
+                "confusion_all"
+              ],
+              "type": "object"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": false,
+            "properties": {
+              "d_matched": {
+                "additionalProperties": false,
+                "properties": {
+                  "evaluable": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "inactive_field_compliance": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "compliance_rate": {
+                          "$ref": "#/$defs/estimate"
+                        },
+                        "compliant": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "inactive_field": {
+                          "enum": [
+                            "relevant_under_some_plausible_resolution",
+                            "relation_if_reference_is_determinate"
+                          ]
+                        },
+                        "noncompliant": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "observed": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "reference_status": {
+                          "enum": [
+                            "determinate",
+                            "indeterminate"
+                          ]
+                        },
+                        "unavailable_over_all": {
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "reference_status",
+                        "inactive_field",
+                        "observed",
+                        "compliant",
+                        "noncompliant",
+                        "unavailable_over_all",
+                        "compliance_rate"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "manipulation": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "state_counts": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "invalid": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "not_evaluable": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "valid": {
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "not_evaluable",
+                      "invalid",
+                      "valid"
+                    ],
+                    "type": "object"
+                  },
+                  "state_shares": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "invalid": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "not_evaluable": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "valid": {
+                        "$ref": "#/$defs/estimate"
+                      }
+                    },
+                    "required": [
+                      "not_evaluable",
+                      "invalid",
+                      "valid"
+                    ],
+                    "type": "object"
+                  },
+                  "valid_rule_coverage": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "valid_rule_label_counts": {
+                    "items": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "valid_rule_label_shares": {
+                    "items": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "manipulation",
+                  "evaluable",
+                  "state_counts",
+                  "state_shares",
+                  "valid_rule_label_counts",
+                  "valid_rule_label_shares",
+                  "valid_rule_coverage",
+                  "inactive_field_compliance"
+                ],
+                "type": "object"
+              },
+              "h_matched": {
+                "additionalProperties": false,
+                "properties": {
+                  "count_available": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "count_coverage": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "histogram": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "count": {
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "sentence_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "sentence_count",
+                        "count"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "manipulation": {
+                    "$ref": "#/$defs/estimate"
+                  },
+                  "missing_count": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "within_two": {
+                    "$ref": "#/$defs/estimate"
+                  }
+                },
+                "required": [
+                  "manipulation",
+                  "count_available",
+                  "missing_count",
+                  "histogram",
+                  "within_two",
+                  "count_coverage"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "h_matched",
+              "d_matched"
+            ],
+            "type": "object"
+          },
+          "inference": {
+            "additionalProperties": false,
+            "properties": {
+              "b": {
+                "const": 50000
+              },
+              "estimands": {
+                "additionalProperties": false,
+                "properties": {
+                  "delta_all": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "finite_count": {
+                        "maximum": 50000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "finite_fraction": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "unadjusted": {
+                        "$ref": "#/$defs/interval"
+                      }
+                    },
+                    "required": [
+                      "finite_count",
+                      "finite_fraction",
+                      "unadjusted"
+                    ],
+                    "type": "object"
+                  },
+                  "delta_macro_recall": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "finite_count": {
+                        "maximum": 50000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "finite_fraction": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "unadjusted": {
+                        "$ref": "#/$defs/interval"
+                      }
+                    },
+                    "required": [
+                      "finite_count",
+                      "finite_fraction",
+                      "unadjusted"
+                    ],
+                    "type": "object"
+                  },
+                  "delta_pp": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "finite_count": {
+                        "maximum": 50000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "finite_fraction": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "unadjusted": {
+                        "$ref": "#/$defs/interval"
+                      }
+                    },
+                    "required": [
+                      "finite_count",
+                      "finite_fraction",
+                      "unadjusted"
+                    ],
+                    "type": "object"
+                  },
+                  "delta_valid": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "adjusted_direction": {
+                        "$ref": "#/$defs/direction"
+                      },
+                      "bonferroni": {
+                        "$ref": "#/$defs/interval"
+                      },
+                      "familywise_confirmed": {
+                        "$ref": "#/$defs/indicator"
+                      },
+                      "finite_count": {
+                        "maximum": 50000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "finite_fraction": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "nominal_direction": {
+                        "$ref": "#/$defs/direction"
+                      },
+                      "nominal_evidence": {
+                        "$ref": "#/$defs/indicator"
+                      },
+                      "unadjusted": {
+                        "$ref": "#/$defs/interval"
+                      }
+                    },
+                    "required": [
+                      "finite_count",
+                      "finite_fraction",
+                      "unadjusted",
+                      "bonferroni",
+                      "nominal_evidence",
+                      "familywise_confirmed",
+                      "nominal_direction",
+                      "adjusted_direction"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "delta_valid",
+                  "delta_all",
+                  "delta_pp",
+                  "delta_macro_recall"
+                ],
+                "type": "object"
+              },
+              "m": {
+                "const": 4
+              }
+            },
+            "required": [
+              "b",
+              "m",
+              "estimands"
+            ],
+            "type": "object"
+          },
+          "model_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "primary": {
+            "additionalProperties": false,
+            "properties": {
+              "class_supports": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "d_class_correct": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "d_valid": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "d_valid_rate": {
+                "$ref": "#/$defs/estimate"
+              },
+              "delta_all": {
+                "$ref": "#/$defs/estimate"
+              },
+              "delta_all_same_prominence": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "delta_macro_recall": {
+                "$ref": "#/$defs/estimate"
+              },
+              "delta_pp": {
+                "$ref": "#/$defs/estimate"
+              },
+              "delta_valid": {
+                "$ref": "#/$defs/estimate"
+              },
+              "h_class_correct": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "h_valid": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "h_valid_rate": {
+                "$ref": "#/$defs/estimate"
+              },
+              "n": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "paired_coverage": {
+                "$ref": "#/$defs/estimate"
+              },
+              "paired_valid": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "per_protocol": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "per_protocol_coverage": {
+                "$ref": "#/$defs/estimate"
+              },
+              "robust_to_invalid_handling": {
+                "$ref": "#/$defs/indicator"
+              }
+            },
+            "required": [
+              "n",
+              "h_valid",
+              "d_valid",
+              "paired_valid",
+              "per_protocol",
+              "paired_coverage",
+              "per_protocol_coverage",
+              "delta_valid",
+              "delta_all",
+              "delta_pp",
+              "class_supports",
+              "h_class_correct",
+              "d_class_correct",
+              "delta_macro_recall",
+              "delta_all_same_prominence",
+              "robust_to_invalid_handling",
+              "h_valid_rate",
+              "d_valid_rate"
+            ],
+            "type": "object"
+          },
+          "secondary": {
+            "additionalProperties": false,
+            "properties": {
+              "agreement": {
+                "$ref": "#/$defs/estimate"
+              },
+              "contrasts": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coverage": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "delta": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "delta_all": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "first": {
+                      "type": "string"
+                    },
+                    "first_accuracy": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "first_valid_coverage": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "paired_n": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "second": {
+                      "type": "string"
+                    },
+                    "second_accuracy": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "second_valid_coverage": {
+                      "$ref": "#/$defs/estimate"
+                    },
+                    "signed_correct_difference": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "second",
+                    "paired_n",
+                    "coverage",
+                    "first_accuracy",
+                    "second_accuracy",
+                    "signed_correct_difference",
+                    "delta",
+                    "delta_all",
+                    "first_valid_coverage",
+                    "second_valid_coverage"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "d_rule_accuracy": {
+                "$ref": "#/$defs/estimate"
+              },
+              "d_rule_confusion": {
+                "items": {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "d_rule_state_counts": {
+                "additionalProperties": false,
+                "properties": {
+                  "invalid": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "not_evaluable": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "valid": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "not_evaluable",
+                  "invalid",
+                  "valid"
+                ],
+                "type": "object"
+              },
+              "disagreement": {
+                "$ref": "#/$defs/estimate"
+              },
+              "q": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "q_coverage": {
+                "$ref": "#/$defs/estimate"
+              }
+            },
+            "required": [
+              "d_rule_state_counts",
+              "q",
+              "q_coverage",
+              "agreement",
+              "disagreement",
+              "d_rule_accuracy",
+              "d_rule_confusion",
+              "contrasts"
+            ],
+            "type": "object"
+          },
+          "transitions": {
+            "additionalProperties": false,
+            "properties": {
+              "groups": {
+                "additionalProperties": false,
+                "properties": {
+                  "into_neutral": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "accuracy_neutral": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "corrective": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "harmful": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "net_count": {
+                        "type": "integer"
+                      },
+                      "rates": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "accuracy_neutral": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "corrective": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "harmful": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "net_count": {
+                            "$ref": "#/$defs/estimate"
+                          }
+                        },
+                        "required": [
+                          "corrective",
+                          "harmful",
+                          "accuracy_neutral",
+                          "net_count"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "corrective",
+                      "harmful",
+                      "accuracy_neutral",
+                      "net_count",
+                      "rates"
+                    ],
+                    "type": "object"
+                  },
+                  "non_neutral_switch": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "accuracy_neutral": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "corrective": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "harmful": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "net_count": {
+                        "type": "integer"
+                      },
+                      "rates": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "accuracy_neutral": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "corrective": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "harmful": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "net_count": {
+                            "$ref": "#/$defs/estimate"
+                          }
+                        },
+                        "required": [
+                          "corrective",
+                          "harmful",
+                          "accuracy_neutral",
+                          "net_count"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "corrective",
+                      "harmful",
+                      "accuracy_neutral",
+                      "net_count",
+                      "rates"
+                    ],
+                    "type": "object"
+                  },
+                  "out_of_neutral": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "accuracy_neutral": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "corrective": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "harmful": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "net_count": {
+                        "type": "integer"
+                      },
+                      "rates": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "accuracy_neutral": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "corrective": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "harmful": {
+                            "$ref": "#/$defs/estimate"
+                          },
+                          "net_count": {
+                            "$ref": "#/$defs/estimate"
+                          }
+                        },
+                        "required": [
+                          "corrective",
+                          "harmful",
+                          "accuracy_neutral",
+                          "net_count"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "corrective",
+                      "harmful",
+                      "accuracy_neutral",
+                      "net_count",
+                      "rates"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "into_neutral",
+                  "out_of_neutral",
+                  "non_neutral_switch"
+                ],
+                "type": "object"
+              },
+              "identity": {
+                "additionalProperties": false,
+                "properties": {
+                  "group_net_sum": {
+                    "type": "integer"
+                  },
+                  "signed_correct_count_difference": {
+                    "type": "integer"
+                  },
+                  "verified": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "signed_correct_count_difference",
+                  "group_net_sum",
+                  "verified"
+                ],
+                "type": "object"
+              },
+              "matrix": {
+                "items": {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "over_neutralization": {
+                "$ref": "#/$defs/estimate"
+              }
+            },
+            "required": [
+              "matrix",
+              "groups",
+              "over_neutralization",
+              "identity"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "model_id",
+          "primary",
+          "transitions",
+          "conditions",
+          "diagnostics",
+          "secondary",
+          "baseline_comparison",
+          "inference"
+        ],
+        "type": "object"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "population": {
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "test_rows": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "test_rows",
+        "components"
+      ],
+      "type": "object"
+    },
+    "result_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "result_version",
+    "class_orders",
+    "population",
+    "models",
+    "baseline",
+    "across_models"
+  ],
+  "type": "object"
+}

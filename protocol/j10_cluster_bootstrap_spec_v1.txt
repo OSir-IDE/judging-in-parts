@@ -1,0 +1,435 @@
+J10 component-cluster bootstrap and inference specification v1
+
+1. Scope
+
+J10 freezes:
+- the bootstrap resampling unit;
+- the bootstrap resampling matrix;
+- the number of replicates and RNG;
+- percentile confidence intervals;
+- handling of undefined replicates;
+- the criterion for model-specific nominal evidence;
+- Bonferroni familywise simultaneous intervals across primary models;
+- the criterion for a primary effect being called inferentially established.
+
+J10 does not change any J9 estimand.
+
+There is no row-level bootstrap and no inferential pooling across models.
+
+2. Frozen bootstrap unit
+
+The bootstrap unit is the connected component from the frozen RefNLI C1
+test split.
+
+The frozen test contains exactly:
+
+114 connected components
+861 rows
+
+Rows within the same component are never resampled independently.
+
+3. Canonical component ordering
+
+The bootstrap matrix contains integer positions 0 through 113 rather than
+test component identifiers.
+
+At analysis time, construct the canonical component list as follows:
+
+1. read the frozen test rows in ascending row_id order;
+2. scan them once;
+3. whenever a component_id is encountered for the first time, append it to
+   the canonical component list;
+4. continue until all test rows have been scanned.
+
+The resulting list must contain exactly 114 unique component IDs.
+
+Bootstrap index 0 refers to the first component in this canonical list,
+index 1 to the second, and so on.
+
+If the canonical list does not contain exactly 114 components, stop and
+treat this as a split/analysis integrity error.
+
+4. Frozen resampling matrix
+
+Use one and only one bootstrap resampling matrix for:
+- every frozen evaluated model;
+- Delta_valid;
+- Delta_all;
+- Delta_PP;
+- Delta_MacroRecall.
+
+The matrix has shape:
+
+50000 x 114
+
+and dtype:
+
+uint16
+
+RNG:
+
+NumPy PCG64
+
+Seed:
+
+20260928
+
+Frozen matrix artifact:
+
+protocol/j10_bootstrap_component_indices_v1.npy
+
+SHA-256:
+
+ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918
+
+Do not regenerate a different matrix during analysis.
+
+5. Resampling procedure
+
+For bootstrap replicate b, read the 114 integer component positions from row
+b of the frozen bootstrap matrix.
+
+These are sampled uniformly with replacement from positions 0 through 113.
+
+For every selected component position:
+- include all rows belonging to that component;
+- if the same component position appears multiple times, include all its rows
+  with the same bootstrap multiplicity.
+
+H-matched and D-matched information for the same row always enters together.
+
+The pairing is therefore preserved within every bootstrap replicate.
+
+Do not bootstrap individual rows.
+
+Do not stratify bootstrap sampling by gold label or any other variable.
+
+6. Recalculation within each replicate
+
+For each replicate, reconstruct the relevant J9 analysis population from the
+resampled components and calculate the estimand from scratch.
+
+For Delta_valid:
+- rebuild the paired-valid population;
+- calculate the paired exact-gold-agreement contrast.
+
+For Delta_all:
+- use all assigned rows represented in the resampled components, with
+  invalid final predictions scored as incorrect according to J9.
+
+For Delta_PP:
+- rebuild the per-protocol population according to J9.
+
+For Delta_MacroRecall:
+- use the J9 paired-valid definition and calculate all four class recalls
+  before their unweighted mean.
+
+Do not bootstrap a precomputed model-level summary.
+
+7. Point estimates
+
+All reported point estimates come from the original frozen test sample.
+
+The bootstrap mean or median is not substituted for the original-sample
+point estimate.
+
+Bootstrap replicates are used for uncertainty intervals only.
+
+8. Number of replicates
+
+Use exactly:
+
+B = 50000
+
+bootstrap replicates.
+
+Do not increase or decrease B after seeing model results.
+
+9. Percentile interval
+
+Use the nonparametric percentile cluster-bootstrap interval.
+
+Quantiles are computed using NumPy quantile method:
+
+method = "linear"
+
+For a nominal 95 percent interval use:
+
+lower = 0.025 quantile
+upper = 0.975 quantile
+
+of the finite bootstrap replicate values.
+
+Do not use:
+- normal-approximation intervals;
+- BCa intervals;
+- row-level bootstrap intervals.
+
+10. Undefined replicate policy
+
+Do not impute an estimand in a bootstrap replicate when its required
+analysis population is undefined.
+
+Delta_valid is undefined when:
+- the replicate contains zero paired-valid rows.
+
+Delta_PP is undefined when:
+- the replicate contains zero per-protocol rows.
+
+Delta_MacroRecall is undefined when:
+- one or more of the four gold classes has zero support in the relevant
+  bootstrap analysis population.
+
+Delta_all is defined whenever the resampled replicate contains rows and the
+frozen test structure is valid.
+
+For every estimand report:
+
+finite_bootstrap_fraction =
+    number of finite bootstrap replicates / 50000
+
+11. Minimum finite-replicate fraction
+
+A bootstrap CI is produced only when:
+
+finite_bootstrap_fraction >= 0.95
+
+Otherwise the interval is reported as undefined.
+
+No missing bootstrap replicate is replaced, imputed, or assigned an
+artificial statistic.
+
+For primary Delta_valid, if the finite fraction is below 0.95:
+- report the original-sample point estimate;
+- report the finite fraction;
+- do not make an inferential interpretation for that model.
+
+12. Macro-recall when its interval is undefined
+
+If Delta_MacroRecall fails the 0.95 finite-replicate threshold:
+- still report Delta_MacroRecall from the original test sample when it is
+  defined there;
+- report the four original-test class recalls;
+- report the finite bootstrap fraction;
+- report the bootstrap CI as undefined;
+- keep the result descriptive.
+
+Do not modify the bootstrap rule to force all classes into every replicate.
+
+13. Primary nominal interval
+
+For every primary model report the unadjusted 95 percent percentile
+cluster-bootstrap CI for Delta_valid.
+
+A model has:
+
+model-specific nominal evidence
+
+only when its unadjusted 95 percent CI lies strictly on one side of zero.
+
+An interval whose lower or upper bound equals zero does not meet this
+criterion.
+
+14. Primary model family
+
+Let M be the number of primary evaluated models frozen under J11.
+
+This M defines the primary multiplicity family.
+
+M is fixed before C1 output.
+
+Do not reduce M post hoc because:
+- a model later fails;
+- an interval is undefined;
+- an effect is inconvenient;
+- a model produces an unexpected result.
+
+Any preregistered exclusion or change to the primary model family must occur
+before C1 output and must be reflected in J11.
+
+15. Bonferroni simultaneous intervals
+
+For the M primary model-specific Delta_valid estimands, control familywise
+error at:
+
+alpha = 0.05
+
+using Bonferroni simultaneous percentile intervals.
+
+For each model the simultaneous confidence level is:
+
+1 - 0.05 / M
+
+and the two percentile bounds are:
+
+lower quantile = 0.05 / (2*M)
+
+upper quantile = 1 - 0.05 / (2*M)
+
+Example:
+
+if M = 4
+
+individual simultaneous confidence level = 98.75 percent
+
+lower quantile = 0.00625
+upper quantile = 0.99375
+
+Use the same frozen bootstrap replicate matrix.
+
+16. Primary inferential terminology
+
+For a model:
+
+"model-specific nominal evidence"
+means:
+- its unadjusted 95 percent Delta_valid CI excludes zero.
+
+"familywise-confirmed primary effect"
+means:
+- its Bonferroni simultaneous Delta_valid CI excludes zero.
+
+The phrase:
+
+"inferentially established"
+
+is reserved for a primary model-specific effect satisfying the
+familywise-confirmed criterion.
+
+If the simultaneous interval:
+- contains zero; or
+- touches zero;
+
+the effect is not called inferentially established.
+
+The direction of an established effect is determined by the side of zero on
+which the complete interval lies.
+
+17. Secondary and sensitivity intervals
+
+Calculate unadjusted 95 percent component-cluster bootstrap percentile
+intervals for:
+- Delta_all;
+- Delta_PP;
+- Delta_MacroRecall;
+
+subject to their finite-replicate rules.
+
+These are secondary/sensitivity intervals.
+
+Do not apply the J10 Bonferroni primary-model correction to these intervals.
+
+Do not promote them to confirmatory primary conclusions.
+
+18. Transition mechanism
+
+The J9 transition decomposition remains a prespecified descriptive mechanism
+analysis.
+
+Report its frozen counts and rates and verify its exact identity with
+Delta_valid.
+
+No confirmatory inference is required for individual transition cells or
+mechanism subcategories under J10.
+
+This avoids creating an additional unplanned family of hypothesis tests.
+
+19. Shared bootstrap replicates
+
+The exact same component-resampling replicate b represents the same
+alternative test-set composition:
+- across all models;
+- across Delta_valid, Delta_all, Delta_PP, and Delta_MacroRecall.
+
+Do not advance or reseed the RNG separately by model or estimand.
+
+The saved matrix, rather than runtime RNG state, is the authoritative
+resampling object.
+
+20. Analysis integrity checks
+
+Before using the matrix:
+- verify its SHA-256;
+- verify shape = (50000, 114);
+- verify dtype = uint16;
+- verify all entries are in [0, 113];
+- verify the test canonical component list contains exactly 114 unique
+  components.
+
+Within each replicate:
+- preserve H/D row pairing;
+- apply component multiplicity equally to H and D;
+- never sample individual rows independently.
+
+A violation stops inference.
+
+21. No mixed-effects robustness model
+
+The component-cluster bootstrap is the frozen primary uncertainty procedure.
+
+No mixed-effects regression is retained as an optional robustness analysis
+in the C1 protocol.
+
+Leaving such a model unspecified would create post-result analytical
+flexibility.
+
+Any previous DECISIONS.md reference to an optional mixed-effects model is
+superseded and must be removed or explicitly marked rejected when J10 is
+registered.
+
+22. Relationship to J9
+
+J9 defines the estimands and their interpretation.
+
+J10 supplies uncertainty around those frozen estimands.
+
+The bootstrap does not redefine:
+- paired-valid eligibility;
+- invalid-output handling;
+- per-protocol eligibility;
+- macro-recall;
+- transition categories.
+
+23. Relationship to J11
+
+J11 freezes M by freezing the primary model family before any C1 output.
+
+The value of M determines the Bonferroni simultaneous confidence level.
+
+Once J11 is frozen, M cannot be changed in response to model results.
+
+24. Reporting
+
+For each model, report at minimum:
+
+Primary:
+- original-test Delta_valid;
+- N_valid_pair;
+- paired-valid coverage;
+- finite bootstrap fraction;
+- unadjusted 95 percent CI;
+- Bonferroni simultaneous CI;
+- nominal-evidence indicator;
+- familywise-confirmed indicator.
+
+Sensitivities/secondary:
+- original-test Delta_all and unadjusted 95 percent CI;
+- original-test Delta_PP and unadjusted 95 percent CI when defined;
+- original-test Delta_MacroRecall and unadjusted 95 percent CI when defined;
+- finite bootstrap fractions.
+
+If a CI is undefined, state the frozen reason rather than silently omitting
+the interval.
+
+25. Interpretation boundary
+
+A nonzero point estimate alone is descriptive.
+
+An unadjusted 95 percent CI excluding zero provides model-specific nominal
+evidence.
+
+Only a Bonferroni simultaneous primary CI excluding zero satisfies the
+frozen criterion for an inferentially established primary effect.
+
+No inference is pooled across models.
+

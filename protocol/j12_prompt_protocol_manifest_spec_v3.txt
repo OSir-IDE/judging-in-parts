@@ -1,0 +1,228 @@
+J12 prompt/protocol cryptographic manifest specification v3
+
+Status: CANDIDATE - REQUIRES EXPLICIT REVIEW PASS BEFORE FREEZE
+
+1. Purpose
+
+J12 manifest v3 is the complete pre-generation cryptographic boundary after the J13 v2 pre-output amendment.
+
+It preserves every frozen prompt template and all unaffected J1-J12 execution/statistical decisions from J12 manifest v2.
+
+No C1 model generation or model output existed when this v3 candidate was materialized.
+
+2. Parent checkpoint
+
+Git parent:
+- short: 8ddaa11
+- full: 8ddaa11c9ed6891cd6943a4a90058c8247574293
+
+The parent commit is the committed J13 v2 freeze.
+
+3. J12 manifest lineage
+
+J12 manifest v2 remains preserved as historical lineage.
+
+J12 v2 machine-readable manifest:
+- path: protocol/j12_prompt_protocol_manifest_v2.json
+- SHA-256: b3b7711e60d471d80de55baf2545800b1b048c72d7549167d23f0cae4288e47e
+
+J12 v2 human-readable specification:
+- path: protocol/j12_prompt_protocol_manifest_spec_v2.txt
+- SHA-256: 093258dd4d6e59d9a2d6d1a2f2ed3d1bb2648ec18a6d76b704a4cc2569da6354
+
+J12 v3 supersedes v2 as the active complete pre-generation manifest.
+
+No assembled experimental user-message template changes between v2 and v3.
+
+4. Frozen prompt-template invariance
+
+H-base:
+7c59116a8422879eec805d8f6bf523f13d9a382b44f748fd37027c1c7a2ee3a6
+
+H-direct:
+15244849e2062e091957f3d43bada2cde5d33e7c16ef5841a8afef3d4b7f47a2
+
+H-matched:
+524de3078d7033f04b91b6e79f6aaeda30349b67e8577f0bd3da6f31257475ab
+
+D-matched:
+345abc4636b3febd439f2c86fdc08d2f114a7600bf4511b1828aacb0ad591fc4
+
+These SHA-256 values are identical to J12 v1 and J12 v2.
+
+5. J13 policy lineage
+
+J13 v1 remains preserved as historical lineage.
+
+J13 v1 authoritative TXT:
+- SHA-256: 20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a
+
+J13 v1 machine-readable JSON:
+- SHA-256: 9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f
+
+J13 v2 is the active pre-execution policy where it explicitly amends v1.
+
+J13 v2 authoritative TXT:
+- SHA-256: 2fc45c7cba7915f4a7b8ed2870eb120f0ac98d70b896e9d471412fa1c2322fde
+- bytes: 7551
+
+J13 v2 machine-readable JSON subset:
+- SHA-256: 760026ca003cb0ac8f38e26c4b89b0c2820891bb2f4bfa6692377fa426049286
+- bytes: 4353
+
+Authority:
+- TXT is authoritative.
+- JSON is the machine-readable subset.
+- Any divergence requires STOP until reconciled.
+
+All J13 v1 rules not explicitly amended by J13 v2 remain in force.
+
+6. Preserved failed dry-run audit
+
+The first committed-runner model-free dry-run is preserved byte-for-byte:
+
+audit/c1_j13_dry_run_v1_failed_report.json
+
+SHA-256:
+d406d8bef5ca96155b601c55db2a5ca63b1246e8eb519f9c915b6f3475ddbd57
+
+Runner:
+- commit: 06f4028
+- source SHA-256: 2c644d92243352b6177dd07a5bdc69705e6d1f284fa5f408cbea8af68fd1f395
+
+The dry-run:
+- loaded no model weights;
+- performed no generation;
+- produced no C1 model output;
+- ran 83 checks;
+- produced exactly one failure;
+- the sole failure was Gemma's native EOS / chat-template turn-terminator inconsistency.
+
+The audit artifact must not be overwritten.
+
+7. Gemma-specific J13 v2 amendment
+
+J8's exact-copy native-EOS rule remains unchanged for Qwen, Llama, and Mistral.
+
+For gemma2_9b_it only:
+- native EOS provenance: [1]
+- effective EOS: [1, 107]
+- effective pad token ID: 0
+- 107 is the only permitted EOS addition.
+
+Frozen native/effective EOS values:
+
+Qwen:
+- native: [151645, 151643]
+- effective: [151645, 151643]
+
+Llama:
+- native: [128001, 128008, 128009]
+- effective: [128001, 128008, 128009]
+
+Gemma:
+- native: [1]
+- effective: [1, 107]
+
+Mistral:
+- native: [2]
+- effective: [2]
+
+For Qwen, Llama, and Mistral, native and effective EOS must be identical.
+
+For every model, the native chat-template turn-ending token must be contained in the effective EOS set.
+
+8. EOS-dependent semantics
+
+From J13 v2 onward, effective EOS governs:
+- generation termination;
+- finish_reason;
+- terminal-EOS stripping;
+- synthetic decoding tests.
+
+For Gemma both terminal 1 and terminal 107 must be recognized as EOS and removed exactly once before decoding.
+
+Non-terminal special/EOS tokens remain untouched.
+
+9. GenerationConfig enforcement
+
+Repository sampling defaults must not be inherited.
+
+The runner must:
+- save the native model generation_config for provenance;
+- construct the effective GenerationConfig fresh under J8;
+- replace model.generation_config with a deep copy of the effective configuration;
+- verify the replacement;
+- verify do_sample=False;
+- verify repetition_penalty=1.0;
+- explicitly pass that same effective GenerationConfig to generate().
+
+For Gemma, effective eos_token_id must be [1, 107].
+
+10. Output logging
+
+Every generated row must log terminal_eos_token_id.
+
+For Gemma development output, the format report must descriptively report counts for terminal EOS 1, terminal EOS 107, and null/no terminal EOS.
+
+This distribution is descriptive and not a pass/fail criterion.
+
+11. Unchanged frozen layers
+
+J12 v3 does not alter:
+- research question;
+- RefNLI dataset or split;
+- experimental prompt templates;
+- J7 parsing;
+- D-rule semantics;
+- primary model membership or order;
+- model revisions;
+- attention implementations;
+- quantization;
+- dtype;
+- device placement;
+- max_new_tokens;
+- row order;
+- J9 endpoints;
+- J10 multiplicity;
+- test isolation;
+- one-shot test policy.
+
+The J8 determinism preflight remains mandatory and descriptive:
+- 20 lowest development row_ids;
+- 4 conditions;
+- 2 executions per row-condition per model;
+- exact-match rate recorded per model;
+- below 100% is reported as a limitation;
+- below 100% does not block the test;
+- no configuration change is triggered by a below-100% rate.
+
+12. C1 output state
+
+At materialization of J12 v3:
+- no model weights had been loaded by the failed dry-run;
+- no C1 generation had occurred;
+- no C1 model output had been observed.
+
+13. Pre-generation gate
+
+No C1 model generation may begin until:
+1. J12 manifest v3 receives explicit review PASS and is frozen/committed.
+2. Runner v2 implements J13 v2.
+3. Runner v2 preserves the GenerationConfig enforcement.
+4. Runner v2 is reviewed and committed.
+5. The model-free dry-run under runner v2 passes.
+
+Because Gemma's first dry-run stopped at the turn-ending-token guardrail, later Gemma guardrails will be reached for the first time under runner v2.
+
+Any additional failure requires STOP before generation.
+
+14. Relationship to later test gates
+
+The existing all-four-model development validation gate remains unchanged.
+
+The existing empirical determinism preflight remains unchanged.
+
+The one-shot test policy remains unchanged.
+
+The open pre-decision concerning a very high development invalid-output rate remains unresolved and must still be frozen before observing development outputs from Llama, Gemma, or Mistral.

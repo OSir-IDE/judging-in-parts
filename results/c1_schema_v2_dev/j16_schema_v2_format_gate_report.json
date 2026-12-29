@@ -1,0 +1,157 @@
+{
+  "report_type": "c1_j16_schema_v2_global_format_gate",
+  "report_version": 1,
+  "protocol_manifest_sha256": "cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8",
+  "runner_sha256": "d206c2013454eed24e60500d18cb5d60abd1f78b21273f1740c08fba023eb1bf",
+  "schema_version_evaluated": 2,
+  "candidate_model_order": [
+    "qwen2.5_7b_instruct",
+    "llama3.1_8b_instruct",
+    "gemma2_9b_it",
+    "mistral_7b_instruct_v0.3"
+  ],
+  "conditions": [
+    "H-base",
+    "H-direct",
+    "H-matched",
+    "D-matched"
+  ],
+  "threshold": {
+    "prediction_valid_rate_minimum": 0.95,
+    "minimum_valid_on_282_rows": 268,
+    "maximum_invalid_on_282_rows": 14
+  },
+  "per_model": {
+    "qwen2.5_7b_instruct": {
+      "all_four_conditions_pass_v2": true,
+      "conditions": {
+        "H-base": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-direct": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "D-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        }
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "all_four_conditions_pass_v2": true,
+      "conditions": {
+        "H-base": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-direct": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "D-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        }
+      }
+    },
+    "gemma2_9b_it": {
+      "all_four_conditions_pass_v2": true,
+      "conditions": {
+        "H-base": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-direct": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "D-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        }
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "all_four_conditions_pass_v2": true,
+      "conditions": {
+        "H-base": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-direct": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "H-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        },
+        "D-matched": {
+          "prediction_valid_count": 282,
+          "prediction_invalid_count": 0,
+          "prediction_valid_rate": 1.0,
+          "j16_cell_pass": true
+        }
+      }
+    }
+  },
+  "all_16_model_condition_cells_pass": true,
+  "development_gold_available": false,
+  "development_accuracy_computed": false,
+  "human_review_rule": "Any decision to create the single permitted global schema v3 must use only redacted syntactic diagnostics, not model-produced value strings.",
+  "schema_v2_is_final_common_schema": true,
+  "single_global_schema_v3_permitted_or_needed": false,
+  "final_model_eligibility_determined": true,
+  "final_eligible_models": [
+    "qwen2.5_7b_instruct",
+    "llama3.1_8b_instruct",
+    "gemma2_9b_it",
+    "mistral_7b_instruct_v0.3"
+  ],
+  "final_M": 4,
+  "next_action": "Freeze schema v2 as the final common schema, then complete the remaining pre-test gates including the J8 determinism preflight before any one-shot test execution."
+}

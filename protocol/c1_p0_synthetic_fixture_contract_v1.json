@@ -1,0 +1,111 @@
+{
+  "baseline_source_sha256": {
+    "dataset": "dbe34074a968c5b35915668bd26664e810cee103510878e27832e51a31168575",
+    "split": "52807904133535c3f1dba62f807c459aa43e8889beece92c13ce0f2228f80198",
+    "split_manifest": "e20d124757e68c230c0d58a698e93222c50edf11ba4d38d94e482c807675d99d"
+  },
+  "contract_type": "c1_p0_synthetic_fixture_contract",
+  "dataset_generation": "For i=0..1142, insertion order hypothesis, premise, source, label, extra. Texts: Synthetic hypothesis {i}; Synthetic premise {i}. source=SYNTHETIC_SOURCE; label=SYNTHETIC_GOLD_SENTINEL_NOT_REFNLI; extra=DISCARDED_SYNTHETIC_FIELD. Default json.dumps, ensure_ascii=False, UTF-8, LF after each record.",
+  "dataset_rows": 1143,
+  "dev_groups": 38,
+  "dev_rows": 282,
+  "expected_cases": {
+    "exception_sanitization": "No source sentinel or raw exception message in console.",
+    "golden_and_permitted_inputs": "Projection succeeds; exact bytes match; empty strings counted; source CRLF decoded without output CR; ignored fields have no effect.",
+    "isolation": "Non-isolated invocation stops; shadow modules are not imported.",
+    "malformed_source_or_identity": "Each case asserts only Stop with its exact prespecified reason. Generic ValueError/UnicodeError/OSError do not satisfy a STOP assertion.",
+    "postwrite_io_failure": "Nonzero result; existing fragments preserved; no automatic repair or retry.",
+    "remaining_windows_cases": "Reviewed candidate cases included for junction, 8.3 and case aliases. A skip is incomplete validation, never a PASS."
+  },
+  "expected_input_bytes": 107193,
+  "expected_input_rows": 861,
+  "expected_input_sha256": "6390e21c5ad97f3c917a189702d775c373adf40316e3429c32957e243847d001",
+  "expected_output": "Exact independent byte formatting in test_golden_projection; ordered indices 282..1142, four projected fields, spaced separators, UTF-8, LF.",
+  "manifest": {
+    "dataset": {
+      "rows": 1143
+    },
+    "dev": {
+      "groups": 38,
+      "rows": 282
+    },
+    "grouping": {
+      "components": 152
+    },
+    "test": {
+      "groups": 114,
+      "rows": 861
+    }
+  },
+  "origin": "All source records are fabricated; no RefNLI content.",
+  "report_fixed_values": {
+    "dataset_lines": 1143,
+    "dev_groups": 38,
+    "dev_rows": 282,
+    "empty_group_id_rows": 0,
+    "gold_values_exported": false,
+    "gold_values_used": false,
+    "manifest_count_checks_passed": true,
+    "output_schema": [
+      "row_id",
+      "hypothesis",
+      "premise",
+      "source"
+    ],
+    "predictions_performed": false,
+    "projection_verified": true,
+    "python_isolated": true,
+    "report_type": "c1_p0_test_input_materialization",
+    "report_version": 1,
+    "row_index_coverage_passed": true,
+    "selection": "split == test",
+    "shared_groups": 0,
+    "split_rows": 1143,
+    "status": "COMPLETE",
+    "test_groups": 114,
+    "test_rows": 861,
+    "total_groups": 152
+  },
+  "report_keys": [
+    "dataset_lines",
+    "dev_groups",
+    "dev_rows",
+    "empty_group_id_rows",
+    "empty_string_counts",
+    "git_version",
+    "gold_values_exported",
+    "gold_values_used",
+    "j17_sha256",
+    "manifest_count_checks_passed",
+    "output",
+    "output_schema",
+    "p0_specification_sha256",
+    "pc5_sha256",
+    "predictions_performed",
+    "projection_verified",
+    "python_isolated",
+    "python_version",
+    "report_type",
+    "report_version",
+    "repository_commit",
+    "row_index_coverage_passed",
+    "selection",
+    "shared_groups",
+    "source_hashes",
+    "split_rows",
+    "status",
+    "test_groups",
+    "test_rows",
+    "tool_sha256",
+    "total_groups"
+  ],
+  "split_generation": "CSV header row_id,group_id,split,label,source,exact_record_hash. Ascending i. i<282: dev, dev_{i%38}; otherwise test, test_{(i-282)%114}. Label sentinel as above, source SYNTHETIC_SOURCE, exact_record_hash UNUSED. csv.writer with LF.",
+  "status": "CANDIDATE_REVIEW_REQUIRED_NOT_EXECUTED",
+  "test_groups": 114,
+  "test_instrumentation": "Only a loaded copy inside a fabricated temporary repository receives synthetic source hashes in memory. Production CLI has no hash override.",
+  "test_rows": 861,
+  "unicode_separators_case": "In source row 282 replace the premise with JSON escapes A\\u2028B\\u2029C\\u0085D. All other source bytes unchanged. Projected UTF-8 retains raw Unicode separators. Exactly 861 LF-delimited records; str.splitlines would yield 864 and must not define downstream JSONL records.",
+  "unicode_separators_input_bytes": 107184,
+  "unicode_separators_input_sha256": "abb5035cfb8f3dc8ddc9b4cf019b01a1dc07e35578a98286f450aebd955bf9fd",
+  "version": 2
+}

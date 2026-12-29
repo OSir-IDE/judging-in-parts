@@ -1,0 +1,460 @@
+J9 primary endpoint and analysis-population specification v1
+
+1. Scope
+
+J9 freezes:
+- the primary estimand;
+- the primary analysis population;
+- invalid-output sensitivity;
+- per-protocol sensitivity;
+- the key class-balanced secondary endpoint;
+- the prespecified transition decomposition;
+- cross-model descriptive language.
+
+J9 does not define statistical uncertainty or significance.
+
+J10 will freeze:
+- component-cluster bootstrap;
+- confidence intervals;
+- the rule for when an effect is inferentially established;
+- any multiple-comparison policy across models.
+
+2. Primary comparison
+
+The primary comparison is:
+
+D-matched versus H-matched
+
+The endpoint is estimated separately for each frozen evaluated model.
+
+There is no inferential pooling across models.
+
+3. Primary analysis population
+
+The primary population consists only of rows for which both H-matched and
+D-matched have:
+
+prediction_valid = true
+
+This population is called the paired-valid population.
+
+Let:
+
+N_valid_pair = number of paired-valid rows.
+
+Always report:
+- H-matched prediction-valid rate;
+- D-matched prediction-valid rate;
+- paired-valid coverage = N_valid_pair / all assigned rows.
+
+4. Primary row-level score
+
+For paired-valid row i define:
+
+C_H_i = 1 if H-matched label equals the human gold label, else 0.
+
+C_D_i = 1 if D-matched label equals the human gold label, else 0.
+
+Define:
+
+d_i = C_D_i - C_H_i
+
+Therefore:
+- d_i = +1 when D-matched corrects an H-matched error;
+- d_i = -1 when D-matched changes an H-matched correct answer into an error;
+- d_i = 0 when exact-gold correctness does not change.
+
+5. Primary endpoint
+
+For each model:
+
+Delta_valid = mean(d_i over paired-valid rows)
+
+Equivalently:
+
+Delta_valid =
+    (number of corrective switches - number of harmful switches)
+    / N_valid_pair
+
+Delta_valid is reported as a proportion and may also be reported in
+percentage points.
+
+Example:
+
+Delta_valid = 0.035
+
+means D-matched has 3.5 percentage points higher exact four-way gold
+agreement than H-matched on the paired-valid population.
+
+A positive value means higher exact gold agreement under D-matched.
+
+A negative value means lower exact gold agreement under D-matched.
+
+Statistical uncertainty around this quantity is deferred to J10.
+
+6. Dependence on dataset composition
+
+Delta_valid is item-weighted.
+
+Its value therefore depends on the gold-label composition of RefNLI.
+
+The same behavioral transition pattern can yield a different Delta_valid on
+a dataset with a different class distribution.
+
+This limitation must be stated when interpreting the endpoint.
+
+7. Key secondary endpoint: change in macro-recall
+
+For the same paired-valid population, calculate recall separately for:
+
+- ambiguous;
+- neutral;
+- contradiction;
+- entailment.
+
+For each condition:
+
+MacroRecall =
+    unweighted mean of the four class-specific recalls.
+
+Then define:
+
+Delta_MacroRecall =
+    MacroRecall_D - MacroRecall_H
+
+This is the key class-balanced secondary endpoint.
+
+If any of the four gold classes has zero support in the paired-valid
+population, Delta_MacroRecall is reported as undefined rather than silently
+assigning zero recall to the absent class.
+
+Class-specific recalls are always reported descriptively when defined.
+
+8. Joint interpretation of the two endpoints
+
+If:
+
+Delta_valid > 0
+and
+Delta_MacroRecall > 0
+
+then both overall item-weighted exact agreement and class-balanced recall
+improve descriptively.
+
+If:
+
+Delta_valid > 0
+and
+Delta_MacroRecall < 0
+
+then overall exact agreement improves while class-balanced performance
+worsens.
+
+Such a result must not be described as an unqualified improvement.
+
+The disagreement alone does not prove that neutral-class prevalence caused
+the pattern.
+
+A causal/descriptive attribution to neutral is made only if the
+prespecified transition analysis supports it.
+
+The corresponding symmetric interpretation applies when Delta_valid < 0.
+
+9. Sensitivity 1: invalid predictions counted as incorrect
+
+The first sensitivity uses every assigned test row.
+
+The frozen RefNLI C1 test contains 861 rows.
+
+For each row define:
+
+H_correct_all = 1
+only if H-matched prediction_valid = true
+and its label equals gold;
+otherwise 0.
+
+D_correct_all = 1
+only if D-matched prediction_valid = true
+and its label equals gold;
+otherwise 0.
+
+Then:
+
+Delta_all =
+    mean(D_correct_all - H_correct_all over all 861 assigned rows)
+
+This treats an invalid final prediction as incorrect.
+
+Always report Delta_all in addition to Delta_valid.
+
+If paired-valid coverage is below 95 percent, Delta_all must receive the same
+reporting prominence as the primary paired-valid result.
+
+10. Robustness to invalid-output handling
+
+A directional result is described as:
+
+robust to invalid-output handling
+
+only if Delta_valid and Delta_all have the same strict sign.
+
+If:
+- either value is exactly zero; or
+- their signs differ;
+
+the direction is not described as robust to invalid-output handling.
+
+This is a descriptive robustness rule.
+
+It is not a substitute for the inferential uncertainty procedure frozen in
+J10.
+
+11. Sensitivity 2: per-protocol population
+
+The per-protocol sensitivity includes only rows satisfying all four:
+
+- H-matched prediction_valid = true;
+- D-matched prediction_valid = true;
+- h_manipulation_applied = true;
+- d_manipulation_applied = true.
+
+On this population calculate the same endpoint:
+
+Delta_PP =
+    mean(C_D_i - C_H_i)
+
+Report the size and coverage of the per-protocol population.
+
+If no rows satisfy the per-protocol definition, Delta_PP is undefined.
+
+The per-protocol result is a sensitivity analysis, not the primary estimand.
+
+12. Transition-analysis population
+
+The transition mechanism analysis uses the same paired-valid population as
+the primary endpoint.
+
+All mechanism rates use exactly:
+
+N_valid_pair
+
+as denominator unless explicitly labeled otherwise.
+
+Also report raw counts.
+
+13. Full transition matrix
+
+Report the complete 4 x 4 matrix:
+
+H-matched label -> D-matched label
+
+using the label order:
+
+ambiguous
+neutral
+contradiction
+entailment
+
+Unchanged diagonal cells and changed off-diagonal cells are both retained.
+
+14. Transition group 1: into Neutral
+
+Define:
+
+into_neutral =
+    H != neutral
+    AND
+    D == neutral
+
+Within this group:
+
+corrective_into_neutral:
+    D == gold
+    AND
+    H != gold
+
+Since D is neutral here, this is equivalent to gold == neutral.
+
+Contribution to Delta_valid: +1 per row.
+
+harmful_into_neutral:
+    H == gold
+    AND
+    D != gold
+
+Contribution to Delta_valid: -1 per row.
+
+accuracy_neutral_into_neutral:
+    H != gold
+    AND
+    D != gold
+
+Contribution to Delta_valid: 0 per row.
+
+Also report the broader descriptive quantity:
+
+over_neutralization =
+    into_neutral
+    AND
+    gold != neutral
+
+This equals:
+
+harmful_into_neutral
++
+accuracy_neutral_into_neutral
+
+Therefore over_neutralization is not identical to harmful neutralization and
+must not be used directly as the negative contribution to Delta_valid.
+
+15. Transition group 2: out of Neutral
+
+Define:
+
+out_of_neutral =
+    H == neutral
+    AND
+    D != neutral
+
+Within this group:
+
+corrective_out_of_neutral:
+    D == gold
+    AND
+    H != gold
+
+Contribution to Delta_valid: +1 per row.
+
+harmful_out_of_neutral:
+    H == gold
+    AND
+    D != gold
+
+Since H is neutral here, this includes cases with gold == neutral.
+
+Contribution to Delta_valid: -1 per row.
+
+accuracy_neutral_out_of_neutral:
+    H != gold
+    AND
+    D != gold
+
+Contribution to Delta_valid: 0 per row.
+
+16. Transition group 3: non-Neutral to different non-Neutral
+
+Define:
+
+non_neutral_switch =
+    H != neutral
+    AND
+    D != neutral
+    AND
+    H != D
+
+Within this group:
+
+corrective_non_neutral:
+    D == gold
+    AND
+    H != gold
+
+Contribution to Delta_valid: +1 per row.
+
+harmful_non_neutral:
+    H == gold
+    AND
+    D != gold
+
+Contribution to Delta_valid: -1 per row.
+
+accuracy_neutral_non_neutral:
+    H != gold
+    AND
+    D != gold
+
+Contribution to Delta_valid: 0 per row.
+
+17. Exact decomposition identity
+
+Because H and D are single four-way labels, if H != D at most one of the two
+can equal the same gold label.
+
+Therefore every changed prediction belongs to exactly one of:
+- corrective;
+- harmful;
+- accuracy-neutral.
+
+The three transition groups are mutually exclusive and cover all changed
+predictions.
+
+Consequently:
+
+Delta_valid =
+(
+  corrective_into_neutral
+  - harmful_into_neutral
+  + corrective_out_of_neutral
+  - harmful_out_of_neutral
+  + corrective_non_neutral
+  - harmful_non_neutral
+)
+/ N_valid_pair
+
+This identity must be verified programmatically during analysis.
+
+If the reconstructed value differs from directly calculated Delta_valid
+beyond exact integer/count arithmetic, stop and treat it as an analysis bug.
+
+18. Mechanism reporting
+
+For each of the three transition groups report:
+- total count;
+- total rate using N_valid_pair;
+- corrective count and rate;
+- harmful count and rate;
+- accuracy-neutral count and rate;
+- net contribution to Delta_valid.
+
+This makes the mechanism analysis an exact decomposition of the primary
+effect rather than a separate narrative analysis.
+
+19. No inferential pooling across models
+
+Compute all J9 endpoints separately for every frozen evaluated model.
+
+Do not average model-level Delta values into a pooled inferential estimate.
+
+The selected models are not treated as a random sample from a population of
+LLMs.
+
+20. Cross-model directional consistency
+
+A descriptive cross-model property may be reported as:
+
+directionally consistent across all evaluated models
+
+only if every frozen evaluated model has the same strict sign of
+Delta_valid.
+
+Zero in any model fails this strict-sign criterion.
+
+Do not translate this criterion into claims that the effect:
+- generalizes to LLMs;
+- is universal;
+- applies to unseen model families.
+
+21. Relationship to J10
+
+J9 does not determine whether an observed nonzero Delta_valid is
+inferentially established.
+
+J10 must freeze:
+- the component-cluster bootstrap procedure;
+- confidence interval construction;
+- the criterion for an effect being treated as distinguishable from zero;
+- whether and how multiple model-level inferential statements are adjusted
+  for multiplicity.
+
+Until J10 is frozen, signs and point estimates remain descriptive.
+

@@ -1,0 +1,92 @@
+{
+  "manifest_type": "c1_j17_test_execution_specification_freeze",
+  "manifest_version": 1,
+  "status": "FROZEN",
+  "source_head_commit": "28a35949112484d802af934966dad2b5e8730b68",
+  "spec_revision": "v12",
+  "new_artifact_count": 6,
+  "artifacts": [
+    {
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234",
+      "bytes": 56468,
+      "lines": 1057
+    },
+    {
+      "path": "protocol/j17_nli_baseline_synthetic_pairs_v1.jsonl",
+      "sha256": "261cc52ee37c04058dc5d17e32b4144a28504fb915279dc825bda570604dafd9",
+      "bytes": 777,
+      "lines": 6
+    },
+    {
+      "path": "audit/c1_nli_baseline_dev_length_check_v1.json",
+      "sha256": "354347931538031e37bd3eb7b27cfc094b5487e47103846dfb15b54b2c33739a",
+      "bytes": 1600,
+      "lines": 58
+    },
+    {
+      "path": "c1_dev_inputs_reconstruction_candidate_v2.py",
+      "sha256": "b278b6d99beb8c954c5a49e0205aa0881e4a06e091c275be437b5d780a4e88f3",
+      "bytes": 7149,
+      "lines": 182
+    },
+    {
+      "path": "audit/c1_dev_inputs_reconstruction_validation_v2.json",
+      "sha256": "056d8cc77aba3a02c90994c77fd00f500d73877f90aec8f38f74ee7be29257f9",
+      "bytes": 1558,
+      "lines": 36
+    },
+    {
+      "path": "c1_split_structure_recon_candidate_v2.py",
+      "sha256": "f529359c17ac9a22e06701276c6fcb30fac824124f11062fa8a268e378694f73",
+      "bytes": 9512,
+      "lines": 242
+    }
+  ],
+  "previously_frozen_reference_count": 2,
+  "previously_frozen_references": [
+    {
+      "path": "c1_group_id_correspondence_check_candidate_v2.py",
+      "sha256": "bd4e251435a609e89a6132bc605dc060f5c1e8b4c54d6a83e4ffa325697f03c4",
+      "bytes": 9120,
+      "lines": 244,
+      "freeze_commit": "c2f0138a419502f4fb13db527a92ee511d4d6c5c"
+    },
+    {
+      "path": "audit/c1_group_id_correspondence_validation_v2.json",
+      "sha256": "7e76ce9a3c74ffd8b4d568377347a0fff93dbd867c6594148d9856c44e04efa9",
+      "bytes": 2285,
+      "lines": 69,
+      "freeze_commit": "28a35949112484d802af934966dad2b5e8730b68"
+    }
+  ],
+  "protocol_state": {
+    "schema_version": 2,
+    "M": 4,
+    "group_id_correspondence": "PASS",
+    "j17_freeze_authorizes_test_execution": false,
+    "pre_campaign_gates_PC1_to_PC5_still_required": true
+  },
+  "freeze_preparation": {
+    "locked_sources_read": false,
+    "historical_operator_technical_reads_recorded": true,
+    "gold_analysis_performed": false,
+    "predictions_performed": false,
+    "checks_rerun": false
+  },
+  "freeze_effective_when": "committed with DECISIONS.md and the six new artifacts",
+  "header_note": "The frozen specification retains its review-stage header ('v12 CANDIDATE'); its frozen status is established by this manifest, DECISIONS.md and the freeze commit, not by the header.",
+  "section_J_resolution": {
+    "D2_correspondence": "resolved and frozen before J17",
+    "external_layout": "resolved",
+    "complete_J17_review": "PASS",
+    "J17_freeze": "established upon the freeze commit",
+    "documents_remaining_before_PC1": [
+      "P0 test-input materialization specification",
+      "analysis-code implementation specification"
+    ],
+    "remaining_documents_block_J17_freeze": false,
+    "PC1_to_PC5_remain_required_before_campaign": true
+  },
+  "structural_reconnaissance_evidence_note": "Structural reconnaissance results are recorded in J17 D0b; no separate reconnaissance report is frozen. Split row/group counts and absence of shared groups are corroborated by the frozen D2 report."
+}

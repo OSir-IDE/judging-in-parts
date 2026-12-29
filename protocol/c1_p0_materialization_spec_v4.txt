@@ -1,0 +1,482 @@
+C1 P0 label-free test-input materialization specification
+Version: v4 CANDIDATE (not frozen; requires review PASS before freeze)
+
+Purpose: specify the separate operator-run P0 tool required by J17.
+This document contains no executable materialization code. Preparing it
+performs no locked-source reading, predictions or gold analysis.
+
+Revision basis: v3 SHA-256
+5a0a241a6a0f6f02cee7d709d3a28b16a55e2df3cdc8cc753e09080616bb9846.
+
+[FROZEN] denotes a requirement inherited from a frozen reference.
+[NEW] denotes a concrete implementation choice introduced here.
+
+============================================================================
+1. References and scope
+============================================================================
+
+[FROZEN] J17: protocol/j17_test_execution_spec_v12.txt, frozen at 5e24f53,
+SHA-256
+9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234.
+Principal sections: A2-A4, C, D0-D2, H1-H4 and I2.
+
+[FROZEN] Validated reconstruction R30:
+c1_dev_inputs_reconstruction_candidate_v2.py, SHA-256
+b278b6d99beb8c954c5a49e0205aa0881e4a06e091c275be437b5d780a4e88f3.
+Its validation R31:
+audit/c1_dev_inputs_reconstruction_validation_v2.json, SHA-256
+056d8cc77aba3a02c90994c77fd00f500d73877f90aec8f38f74ee7be29257f9.
+R30 reproduces frozen development bytes; it is not identified as the
+original script and has no test mode. It remains unchanged.
+
+[FROZEN] D2 correspondence evidence R33:
+audit/c1_group_id_correspondence_validation_v2.json, frozen at 28a3594,
+SHA-256
+7e76ce9a3c74ffd8b4d568377347a0fff93dbd867c6594148d9856c44e04efa9.
+It establishes group_id as the frozen connected-component identifier.
+P0 does not rerun D2, reconstruct components or modify the split.
+The row_id-to-dataset-line association relies on the frozen R30/R31 and
+D2 evidence; P0 verifies index coverage, not a newly inferred association.
+
+[NEW provenance citation] The manifest count-field paths in section 3 were
+observed in operator structural reconnaissance with
+c1_split_structure_recon_candidate_v2.py, SHA-256
+f529359c17ac9a22e06701276c6fcb30fac824124f11062fa8a268e378694f73.
+The previously supplied operator console output is transcribed in
+audit/c1_split_structure_recon_validation_v2.json, SHA-256
+9bec69974a3b892a74a62e5f8fc31ea11596e601ce81c7226843755e0030dfe7.
+This report is prepared without rerunning reconnaissance or reading locked
+sources. Its status is EVIDENCE_PENDING_FREEZE; freeze it with this spec.
+It records observed key paths/types, not unseen manifest scalar values.
+J17 D0b/D2 records the reconnaissance role; R33 separately corroborates the
+CSV counts and component identity. A field-path error is a contract failure,
+not permission to guess a new key.
+
+[FROZEN] The new tool is implemented, reviewed and frozen in PC1; its exact
+code identity is bound by PC5. P0 starts only after PC1-PC5 have completed.
+No pre-campaign validation of this tool reads real test input or gold.
+[NEW] Before any locked-source read, perform the automatic repository and
+PC5 checks in section 2. The operator remains responsible for campaign
+launch authorization and isolation; this does not replace those checks.
+The P0 materialization is separate from the test runner and analysis code.
+The runner never opens the locked dataset, CSV or split manifest.
+
+============================================================================
+2. Operator arguments and isolation
+============================================================================
+
+[NEW] Required path arguments, with no defaults:
+--dataset, --split, --split-manifest, --campaign-root,
+--pre-campaign-manifest (the committed PC5 artifact).
+No literal locked-source path, including an unused constant, is in code.
+Reviewed placement and fixed repository-relative paths [NEW]:
+- tool: c1_p0_materialize_test_inputs_v1.py at the project root;
+- J17: protocol/j17_test_execution_spec_v12.txt;
+- this specification: protocol/c1_p0_materialization_spec_v4.txt.
+The root is the resolved parent of the actual executing tool. Before source
+reading, require DECISIONS.md, protocol/ and both specification files there.
+Use Git read-only commands with explicit cwd/root and captured stdout/stderr.
+Every invocation uses git --no-optional-locks; no shell interpolation:
+- git --no-optional-locks rev-parse --show-toplevel must identify that same
+canonical root;
+- git --no-optional-locks diff --quiet and its --cached counterpart
+  must both succeed;
+- the executing tool and both specs must be tracked at their fixed paths;
+- record the full git --no-optional-locks rev-parse HEAD commit ID;
+- the supplied PC5 file must resolve within protocol/ and be tracked;
+- compare its working-tree bytes exactly with git --no-optional-locks show
+HEAD:<relative-path>;
+- require every PC5-listed artifact to be tracked at HEAD; verify both
+  its working-tree SHA-256 and the SHA-256 of its HEAD blob against PC5;
+- require entries for this executing tool, this specification and J17.
+PC5-listed local paths must resolve inside the repository; reject escaping
+or unexpected external references. Hash tool and specs from their actual
+files; compare against PC5, and additionally check J17 against section 1.
+Missing Git, an untracked prerequisite, dirty tracked state, unavailable
+objects or any mismatch causes STOP. Existing unrelated untracked files do
+not alone make the tracked state dirty and are never opened by this tool.
+A copy of the tool elsewhere fails these root/tracking checks; do not infer
+an alternative root from cwd or accept an override. No mutations of Git,
+permissions or files in the repository are performed by P0.
+
+[NEW] Isolated Python launch is mandatory:
+python -I <project-root>/c1_p0_materialize_test_inputs_v1.py <arguments>.
+Check sys.flags.isolated before imports other than built-in sys; if false,
+print only a fixed launch-contract STOP and exit 2. Do not insert the
+project root into sys.path or import project-root helper modules. P0 uses
+standard-library modules only. Record sys.version and the isolated flag in
+the report and the external diagnostic log. Isolated mode prevents a root
+json.py or csv.py from shadowing the standard library; it does not replace
+operator isolation or verified code identity.
+
+[FROZEN] The operator launches P0 manually in the isolated environment.
+Coding agents do not launch P0 or receive source contents. A resolved root
+outside the project is necessary but not sufficient: the operator ensures
+that agents cannot access the area through mounts, shares or tool access.
+
+[NEW] Reject any locked source whose resolved path is inside the project.
+Resolve the campaign root and reject the project root or any descendant.
+The campaign root must be new, or an existing empty directory. It cannot be
+one of the sources, any source's containing directory, or a descendant of
+such a directory. Do not place campaign artifacts inside the locked source
+area. No source is moved or modified.
+Use canonical filesystem path containment/identity, not string prefixes:
+resolve symlinks/junctions, normalize Windows case, and check commonpath or
+samefile where applicable, including existing-path aliases such as 8.3
+names. If an alias or containment relationship cannot be established safely,
+STOP. Exclusive directory creation prevents concurrent initialization.
+Unexpected entries or an existing P0 destination cause STOP.
+Symlinks or junctions must not redirect a planned destination into the
+project or onto a source; check resolved destinations before writing.
+No command-line option disables hashes, isolation or exclusive creation.
+
+2a. Shared PC5 manifest schema [NEW; binding for all PC5 consumers]
+This schema is fixed here before PC1. No separate schema document or
+post-check choice of layout is required. PC5 is a UTF-8 JSON object with
+exactly these top-level keys:
+- manifest_type: "c1_pre_campaign_manifest";
+- schema_version: integer 1, not a boolean;
+- artifacts: a nonempty array of objects with exactly path, sha256 and kind.
+Each path is a unique canonical repository-relative POSIX path, with no
+absolute prefix, backslash, empty component, "." or ".." component.
+Resolve it under the verified root and reject escapes, alias duplicates,
+or a reference to PC5 itself. sha256 is 64 lowercase hexadecimal digits.
+kind is one of: code, specification, reference, baseline_technical_report,
+nli_encoding_reference, analysis_verification_report, runner_dry_run_report.
+
+Required roles means at least one artifact of each kind except reference.
+The executing P0 tool must occur as code at the fixed section 2 path; this
+P0 specification and J17 must occur as specification at their fixed paths.
+Additionally, require audit/c1_split_structure_recon_validation_v2.json as
+reference with SHA-256
+9bec69974a3b892a74a62e5f8fc31ea11596e601ce81c7226843755e0030dfe7.
+The reference kind has no other blanket minimum; other references remain
+optional unless explicitly required by another frozen contract. A wrong
+kind, missing mandatory entry or wrong mandatory hash causes STOP.
+
+List every PC1 code artifact at its checked version, including the P0 tool,
+baseline-check implementation, analysis implementation and test runner;
+include their imported project-code dependencies and synthetic-test code.
+Include this P0 specification, J17 and the frozen analysis specification as
+specification artifacts. Include all frozen PC2 baseline technical reports,
+NLI encoded-input reference hash files, the PC3 analysis verification report,
+and PC4 runner dry-run report, using their corresponding kinds. Additional
+frozen protocol references may use reference. PC5 never contains test input,
+gold, locked-source paths or external data artifacts. No item is silently
+skipped by a consumer, regardless of its kind. Duplicate JSON keys,
+unsupported schema versions/kinds, missing required roles or malformed
+entries cause STOP. The final exact artifact paths are set by the reviewed
+PC1-PC4 artifacts, not guessed during a P0 run.
+
+Construct and commit PC5 only after PC2-PC4 succeed (J17 A2); it excludes
+its own hash and commit ID. P0 obtains the commit ID from Git and the PC5
+hash from its verified bytes. A missing applicable check report cannot be
+represented as null or a placeholder. Revisions follow the frozen J17 A2
+review/check/new-manifest rule. Report JSON formatting matches section 5.
+
+The freeze entry in DECISIONS.md must identify this section 2a as the shared
+PC5 interface. Before PC1, the PC5 builder, runner and analysis implementation
+contracts must explicitly cite this section; no consumer invents a separate
+layout. This interface requirement is additive to the frozen J17/analysis
+requirements and does not edit their frozen bytes or change estimands.
+
+============================================================================
+3. Source identity and structural checks
+============================================================================
+
+[FROZEN] Verify all three source hashes before content parsing:
+Dataset R27:
+7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4
+Split CSV R28:
+06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2
+Split manifest R29:
+4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d
+Mismatch causes STOP before any projected record is written.
+
+[NEW] The bytes parsed must be the same bytes verified. Use verified
+in-memory snapshots, with the UTF-8/universal-newline reading semantics of
+R30, rather than hash one version and subsequently parse changed sources.
+The implementation must not silently discard blank dataset lines.
+
+[FROZEN] Dataset reading: UTF-8, splitlines(), exactly 1143 lines. A row_id
+is a zero-based line index, not an embedded identifier or a sorted position.
+CSV reading: csv.DictReader with UTF-8 and newline="" semantics as in R30.
+[NEW] Require exactly these six headers in this order, without duplicates:
+row_id, group_id, split, label, source, exact_record_hash.
+Require exactly 1143 CSV records. row_id must match the entire ASCII
+pattern (?:0|[1-9][0-9]*) using re.fullmatch, without signs, surrounding
+whitespace, underscores, non-ASCII digits or leading zeros. Do not use
+match with a trailing $ anchor: a final newline must be rejected.
+Convert to int only after this check.
+Require no duplicates and the exact row_id set 0 through 1142. For each
+DictReader record require
+exactly the six header keys, no None key, and six string values with no None
+value. Reject extra or missing fields; DictReader's permissiveness is not a
+validation rule. After shape validation, retain only row_id, group_id and
+split. Discard label, source and exact_record_hash values immediately. The
+CSV label column is technically parsed but never inspected for meaning,
+validated as a gold label, compared, counted or retained for analysis.
+
+[NEW] UTF-8 decoding is strict. A leading BOM in a source causes STOP;
+R30 uses UTF-8 rather than utf-8-sig, so a BOM is not silently removed.
+Dataset CRLF is handled by R30's universal-newline reading semantics before
+splitlines(); CSV CRLF is accepted under newline="" CSV parsing. Empty
+physical dataset lines cause STOP and are never filtered or renumbered.
+
+[FROZEN] Selection uses split membership only. Require exactly dev and test:
+- dev: 282 rows and 38 distinct nonempty group_id values;
+- test: 861 rows and 114 distinct nonempty group_id values;
+- total: 152 distinct group_id values, none shared between splits.
+[NEW] Compare group_id values as stored, without numeric coercion, case
+conversion or reassignment. Count them; never output their values.
+
+[NEW] Parse the hash-verified split manifest as a JSON object and check its
+known structural count fields against the CSV and required counts:
+dataset.rows = 1143; dev.rows = 282; dev.groups = 38;
+test.rows = 861; test.groups = 114; grouping.components = 152.
+Each must be an integer, not a boolean. Missing or mismatching fields cause
+STOP. Ignore label_counts and other unused fields. An unexpected count
+field contract is not resolved by automatically trying alternative keys.
+
+[FROZEN] group_id represents components by the already frozen D2 PASS;
+the manifest supplies count consistency, not an independently reconstructed
+partition. exact_record_hash is unused because its algorithm is unknown.
+No new split, canonical component ordering or grouping is produced by P0.
+
+============================================================================
+4. Projection and exact serialization
+============================================================================
+
+[FROZEN] Sort only selected test row_ids in ascending numeric order.
+For each selected i, parse dataset line i and project precisely these keys:
+1. row_id: integer i;
+2. hypothesis: original parsed hypothesis;
+3. premise: original parsed premise;
+4. source: original parsed source.
+
+[NEW] Require a JSON object and exactly one occurrence of each projected
+source key. hypothesis, premise and source must be strings. Missing,
+duplicated or wrong-type projected fields cause STOP; no repair or aliases.
+Gold fields are discarded by projection. Their values are not validated,
+compared, counted, used for filtering or stored in any output by P0.
+Other unprojected fields never enter the output.
+
+[NEW; conformity clarification for J17 D1] All additional validations are
+pre-write STOP conditions only. For inputs that pass them, projected values
+and output bytes are exactly the R30 projection/serialization applied to
+the frozen test selection. No validation repairs text or filters a row.
+
+[NEW] Use object_pairs_hook to preserve projected-key occurrences. This is
+stricter validation than R30's plain json.loads, not a claim that R30 had
+duplicate-key detection. Reject duplicate projected keys; do not introduce
+validation of gold or other discarded values. Preserve projected strings
+exactly, including whitespace-only strings. Empty strings are allowed:
+P0 is not a quality filter. Count exactly empty strings separately for
+hypothesis, premise and source; report only the three aggregate counts.
+Never exclude, replace or fill such a row. No optional dev reserialization
+check is added: the validated reconstruction remains the provenance basis.
+
+[FROZEN] Keep the same R30 serialization, including key insertion order:
+json.dumps(projected_record, ensure_ascii=False) with default separators
+(", " and ": "), followed by "\n" for every record. Encode as UTF-8 without
+BOM. No normalization, whitespace stripping within fields, lowercasing,
+Unicode normalization or content transformation. Final LF is required.
+
+[FROZEN] Write only inputs/refnli_test_inputs.jsonl under the external root.
+No per-row audit, component map, gold file or test prompt is produced.
+
+============================================================================
+5. Persistence, verification and P0 completion
+============================================================================
+
+[NEW] Before creating any directory, complete repository/PC5, source and
+structural checks, all projections and in-memory validation. Build the
+entire expected input byte buffer with strict UTF-8 encoding and the report
+byte buffer with the verified identities, counts and expected input hash.
+An isolated surrogate or any encoding failure causes STOP at this stage.
+In-memory buffers are transient and never printed or logged.
+
+Only after these checks create the campaign root if needed, then inputs/
+and materialization/, exclusively. Never overwrite an existing destination.
+Write inputs/refnli_test_inputs.jsonl in binary exclusive mode ("xb"), using
+exactly the prepared byte buffer, flush and fsync its file descriptor.
+Read-back is binary; it must equal the prepared buffer byte for byte.
+Any interrupted or failed output is preserved as found. Text-mode newline
+translation is not used for either input or report.
+
+[NEW] Read back the completed input and verify:
+- 861 JSONL records, UTF-8 without BOM, LF only and a final LF;
+- exactly the four projected keys in their required order and types;
+- strictly increasing unique row_ids whose set equals the frozen test set;
+- exact projected values for each selected dataset row;
+- exact serialization bytes from section 4.
+Compute its SHA-256, byte count and line count. No test-input hash is
+prespecified by guessing: it is recorded after successful materialization.
+
+[FROZEN] Write materialization/p0_materialization_report.json with only safe
+counts, verified hashes and the label-free file identity (J17 D1).
+[NEW] Required report fields:
+- report_type: c1_p0_test_input_materialization;
+- report_version: 1; status: COMPLETE;
+- tool_sha256, P0 specification SHA-256, J17 SHA-256 and PC5 SHA-256;
+- repository_commit: full HEAD ID verified by the read-only Git checks;
+- python_version: sys.version; python_isolated: true;
+- source hashes with individual verification flags;
+- dataset_lines and split_rows (both 1143);
+- dev_rows = 282, dev_groups = 38, test_rows = 861, test_groups = 114;
+- total_groups = 152; shared_groups = 0; empty_group_id_rows = 0;
+- manifest_count_checks_passed and row_index_coverage_passed;
+- output relative path, SHA-256, bytes and lines;
+- output_schema: ordered list row_id, hypothesis, premise, source;
+- selection: split == test; projection_verified = true;
+- empty_string_counts: hypothesis, premise and source (exactly empty only);
+- gold_values_used = false; gold_values_exported = false;
+- predictions_performed = false.
+No absolute locked paths, row_ids, group_ids, source values, gold counts or
+text samples occur in the report. Source parsing is a technical read of
+records containing gold; the flags do not claim that such records were
+never read.
+
+[NEW] Report buffer formatting: UTF-8 without BOM, sorted JSON keys,
+indent=2, LF and a final LF, allow_nan=false, strict UTF-8 encoding.
+Do not include its own SHA-256 in the report. Create it in binary exclusive
+mode ("xb") only after successful input read-back. Write the prevalidated
+buffer, flush and fsync its file, then verify its binary read-back and hash.
+COMPLETE and exit 0 occur only after these steps. The readable, verified
+report is the completion marker; an input alone is not a completed P0.
+
+[NEW] Windows durability contract: flush and fsync the regular files; do
+not require directory fsync on Windows. This is not a claim of guaranteed
+power-loss durability of directory metadata. On the Windows target no
+unsupported directory operation is attempted or hidden as successful.
+Failure of required file writes, flush or fsync causes STOP; preserve the
+artifacts. A readable report with a nonzero P0 exit does not authorize P1.
+
+[NEW] P0 creates no generation segment. Segment and inference recovery
+rules remain in J17 G. A partial P0 is not automatically resumed, repaired,
+removed or overwritten. The operator must record an explicit resolution
+before any further P0 attempt; preserve all remnants externally. No repeat
+attempt is silently substituted for the first, and no inference starts
+without a verified COMPLETE P0 report. Report identity is subsequently
+recorded in the runner's external log and output manifest (J17 C, I2).
+
+[NEW] STOP before initialization creates no new campaign artifacts and does
+not modify an existing empty root. Once directory creation begins, any
+remnants are preserved. Every new P0 attempt, including one following a
+pre-write STOP, requires an explicit recorded operator decision; no automatic
+retry. If resolving a code defect, renew code review and PC1 identity,
+the applicable checks, and PC5 before a new attempt, as required by J17 A2.
+A specification-contract change likewise requires a versioned review/freeze.
+Do not silently change a manifest key, decoding rule or selection policy.
+
+============================================================================
+6. Console, errors and exit codes
+============================================================================
+
+[FROZEN] Console contains only approved counts, hashes and booleans.
+[NEW] Successful output: source-hash verification, aggregate counts, input
+SHA-256, report SHA-256, RESULT: COMPLETE, exit code 0.
+Controlled STOP: fixed stage/reason label only, exit code 2.
+Unexpected Exception: fixed stage and exception type only, exit code 3.
+KeyboardInterrupt: fixed interrupted status, exit code 130. Catch it at the
+top level without a traceback; never swallow it and continue. Other
+BaseException cases, including parser-triggered SystemExit, are converted
+to a fixed controlled status and exit code 2. Process termination or power
+loss cannot be caught; preserved-artifact rules apply on the next attempt.
+No exception message, traceback, text, gold value or record representation
+reaches the console. No row_id or group_id is printed by P0.
+[NEW] P0 diagnostic path: materialization/p0_diagnostics.log under the
+campaign root. Create exclusively after directory initialization, before
+input writes; append fixed stage/status labels, exception types and the
+verified repository commit ID, Python version and isolated flag only. Use
+binary UTF-8/LF records, flush and
+fsync. Its bytes are inventoried in the campaign output manifest at P6.
+Before initialization there is only the sanitized console, no log file.
+Failure to initialize/write the log causes STOP; never create a log outside
+the chosen root or repair earlier artifacts. In-memory stage information
+may be written when the log is first created; no source values are retained.
+
+This is an explicit P0-specific restriction of J17 H4's external error
+logging: P0 does not preserve raw exception messages, tracebacks or warning
+messages even externally. Capture/suppress third-party warnings; at most
+record their category and fixed stage. Errors are not serializations of
+failing records. Preserve artifacts on failure. Nonzero exit or a missing
+report never permits P1 to proceed.
+
+============================================================================
+7. PC1 verification without real sources
+============================================================================
+
+[NEW] Before code freeze, validate on fabricated datasets, CSVs and
+manifests only. Test the production logic through a synthetic harness;
+there is no production CLI switch that bypasses the frozen source hashes.
+Fixtures and expected hashes are explicit and reviewed before execution.
+Run the production-path synthetic tests with the same target Windows
+version/build and Python version planned for P0; record both in the PC1
+validation report.
+Cross-platform checks may supplement but cannot replace that target run.
+Use a fabricated Git repository for the identity checks, not real sources.
+Match the real project's effective core.autocrlf setting and .gitattributes
+bytes in that fixture; record their identities/settings. Capture the bytes
+of its Git index before and after the P0 identity checks and require exact
+equality. Failure is an identity-check implementation defect, not a reason
+to remove the no-write contract.
+Required cases:
+- correct projection, numeric sorting, key order and exact UTF-8/LF bytes;
+- non-ASCII text and embedded escaped newlines retained without alteration;
+- gold and other extra source fields absent from every output;
+- wrong source hash, missing source or malformed JSON/CSV;
+- duplicated, missing, negative or out-of-range row_id;
+- incorrect split value, row/group counts, empty or shared group_id;
+- missing or wrong-type manifest count fields, including boolean-as-integer;
+- missing, duplicated or wrong-type projected source fields;
+- existing output, project-contained destination and redirected destination;
+- failed write/fsync, partial input and missing or partial report;
+- error sanitization: no fabricated source text or gold in console/logs;
+- copied tool/wrong root, missing required root files, unavailable Git,
+  dirty tracked state, untracked PC5 or listed artifact, HEAD-blob mismatch,
+  committed-copy mismatch, or mismatch
+  of tool/spec/J17/prerequisite hashes in PC5; each causes pre-read STOP;
+- unrelated untracked files do not bypass checks or get inspected;
+- launch with python -I and untracked json.py/csv.py in the root: their
+  sentinel side effects must not occur; a nonisolated launch stops before
+  project-root module imports, and Python identity is recorded;
+- PC5 schema/version/duplicate-key errors, malformed paths/hashes, missing
+  roles, a missing structural reference, incorrect mandatory-entry kind,
+  self-reference, path alias duplicates and escaping paths cause STOP;
+- noncanonical row_id forms (" 7 ", "+7", "1_0", "07", "7\n", Unicode digits)
+  cause STOP before integer conversion; canonical "0" and "7" pass;
+- short/long CSV records (None values/keys), duplicated headers, UTF-8 BOM,
+  CRLF dataset and CSV, blank dataset lines and duplicate projected keys;
+- isolated Unicode surrogates cause pre-directory encoding STOP;
+- empty strings are preserved, with exact aggregate counts; whitespace-only
+  strings are preserved unchanged and not counted as exactly empty;
+- input/report byte buffers contain 0x0A and no 0x0D; embedded text newlines
+  remain JSON escapes, with no Windows text-mode translation;
+- Ctrl-C before and after initialization, warning suppression, diagnostic
+  log failure, no report after a failed read-back, and no automatic retry;
+- campaign root under a locked source directory, Windows case/alias path
+  handling, and a junction/symlink redirect into the project cause STOP.
+Compare a small successful fixture byte for byte with hand-specified output.
+No real test materialization is a PC1 test or a PC2-PC4 check.
+
+============================================================================
+8. Review and freeze
+============================================================================
+
+Remaining work: review and freeze this complete candidate before PC1.
+Implementation then follows J17 PC1; PC2-PC5 retain their frozen order.
+This specification freeze does not itself authorize P0 or test inference.
+
+V3 decisions: M1 uses the shared schema in section 2a; M2 requires isolated
+Python startup; M3 uses the transcribed historical structural report without
+new execution. Git optional locks are disabled, R30 byte equivalence and
+canonical row_id spelling are explicit, and the Git fixture matches newline
+settings. The optional code-stack-location diagnostic is not added: fixed
+stage/type diagnostics remain the deliberate P0 rule.
+
+V4 decisions: C1 defines mandatory kinds and fixed-path entries; section 2a
+is placed after the isolation rules. The freeze decision and implementation
+contracts bind the shared interface, all PC5 artifacts must be tracked and
+verify against HEAD, the structural evidence is a mandatory reference, and
+row_id validation uses fullmatch including the terminal-newline test.

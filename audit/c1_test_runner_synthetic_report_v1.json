@@ -1,0 +1,30 @@
+{
+  "runtime": {
+    "numpy": "2.5.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.14.0+cu130"
+  },
+  "scope": "invented data and fake models; not a campaign result",
+  "selection": "all",
+  "sha256": {
+    "c1_j13_runner_v4.py": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d",
+    "c1_llm_load_check_v1.py": "5b1daf4e2936f0f510cf772dd1dc16cfc28dfb57f1d863b3972471b241f85999",
+    "c1_nli_baseline_checks_v1.py": "3001e134129b2fb27488ef09bd8f8a84729d35712affa2a32fac38662171f429",
+    "c1_test_runner_tests_v1.py": "fb0bae4d0c21d330f5b1d56b3edd294f1903776f95e708d10e8a2b7b90cf9a99",
+    "c1_test_runner_v1.py": "68693111443f752a5066d7cd6b9dfad476c3aadd77eaa6086feeb9c104b5ab40",
+    "protocol/c1_analysis_external_artifact_contract_v6.md": "d8e0fe3d9442af5216c94c32013c0ee55dce7923b5716b1ef0adb1ca2f218ef6",
+    "protocol/c1_execution_amendment_v1.md": "a9eba56dde8f95e2f4bc7fa8dbe9b819c01162616d51c48242b7d2487494a0be",
+    "protocol/c1_execution_environment_reference_v2.json": "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8",
+    "protocol/c1_p0_materialization_report_schema_v1.json": "6c8c386adceb5db89b25582df33fb1e1d9dcfea00c74b5a275e9260f6be10e50",
+    "protocol/c1_test_runner_gate_payload_fixture_contract_candidate_v3.json": "1b905e8fa424e2ef1c499efaa69fe21800c1990a954f9855d52744d22309eb63",
+    "protocol/c1_test_runner_gate_payload_schema_candidate_v3.json": "28b3c9ef2f806e2184925ed7f1bd73561f5dd654028ed7b229efcde8da528135",
+    "protocol/c1_test_runner_r1_binding_table_candidate_v1.json": "bbe5f5527a1676856a885d053147298ce1268867cc1167bdd7241406b15c2c30",
+    "protocol/c1_test_runner_r1_binding_table_v2.json": "d441ffe7ce02b8c043355027a4a51f8fe1372d76bb559b126def0476fdef9c16",
+    "protocol/d_rule_truth_table_v1.csv": "c98d69d7a542e9c77c5a5dcc34193ef1c612837d21a86723e7569694d8a72000",
+    "protocol/j17_test_execution_spec_v12.txt": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234"
+  },
+  "status": "PASS",
+  "subtests_run": 1199,
+  "tests_run": 87
+}

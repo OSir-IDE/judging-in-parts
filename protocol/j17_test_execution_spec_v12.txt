@@ -1,0 +1,1057 @@
+J17 test-execution specification
+Version: v12 CANDIDATE (not frozen; requires review PASS before freeze)
+
+This document specifies how the one-shot C1 RefNLI test campaign is prepared,
+executed, closed and handed over to analysis. It instantiates existing frozen
+requirements for the test; it does not modify J7, J8, J9, J10, J11, J12, J13,
+J16 or any other freeze.
+
+Tag legend:
+[FROZEN]   requirement already fixed by an existing frozen decision or
+           specification; the source is cited
+[INTERP]   interpretation of a frozen requirement
+[NEW]      new choice introduced by J17 (frozen only when J17 is frozen)
+[OPEN]     item that must be resolved before J17 freeze
+[FILL]     exact value to be inserted before freeze; not a design decision
+
+============================================================================
+REFERENCES (exact repository paths and full SHA-256)
+============================================================================
+
+Decisions (DECISIONS.md, cited by date and title; not hashed by J17):
+R1  Test isolation (2026-09-28): "No file accessible from the project working
+    tree may allow an agent to reconstruct RefNLI test content or test gold
+    labels."
+R2  Test-execution rule: the test is evaluated once, after the J items are
+    frozen; any rerun is recorded with its reason and never silently replaces
+    the original.
+R3  One descriptive NLI baseline included in C1.
+
+Protocol artifacts:
+R4  protocol/j7_output_parsing_assembly_spec_v1.txt
+    b740e6dbf0ab4ea1f9a826b6ede474e47d558712d1440effd327aaf8ef9d4e01
+R5  protocol/j8_execution_backend_spec_v1.txt
+    2f7b12f6dec89bff7e87f534e9b8ccb13598c6f2ea28a7691a71d22d8ef2dc27
+R6  protocol/j8_common_backend_policy_v1.json
+    e639f76e60c3cb67b846c4c93db37664b95955d7a1237d1de7a8fb62c5e0b146
+R7  protocol/c1_j8_determinism_preflight_freeze_manifest_v1.json
+    9affa1bb051de7083894898358bdce933824d8ab872bfe029b3e758538118fc8
+R8  protocol/j9_primary_endpoint_spec_v1.txt
+    a3b97d2f0e6ed84c1fb1014170f65820c0cece3ec76909a00cb19b403beb93d8
+R9  protocol/j9_endpoint_policy_v1.json
+    a396dda4487c5b9c058545024c42c0afbb1aa00a3768a8b40e187e6a21eba983
+R10 protocol/j10_cluster_bootstrap_spec_v2.txt
+    b0183ad6b0f6801fa6dca979424a9bcefa9aebd7044170089d13a9edf42b8f53
+R11 protocol/j10_inference_policy_v2.json
+    ba4e8ce12000f9e08f0fddf8749f85e57649265e884b87ebe555f9b43343626d
+R12 protocol/j10_bootstrap_component_indices_v1.npy
+    ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918
+R13 protocol/j11_primary_model_set_backend_spec_v2.txt
+    21419166f26461bc1a5761c288b6588745b4d4debff13ca8686386c81694d4c4
+R14 protocol/j11_primary_model_set_backend_policy_v2.json
+    26e45a6a1746aca0f4d21aa0040d83f9f687d1b7778d29a5bf68f315b18f02fe
+R15 protocol/j12_prompt_protocol_manifest_v4.json
+    cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8
+R16 protocol/j12_prompt_protocol_manifest_spec_v4.txt
+    dabd6136c9356993e26609351a3e0b1ea5522fd13e09d4b92fefebdddf4a19b8
+R17 protocol/j13_preexecution_policy_v1.txt
+    20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a
+R18 protocol/j13_preexecution_policy_v1.json
+    9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f
+R19 protocol/j13_preexecution_policy_v2.txt
+    2fc45c7cba7915f4a7b8ed2870eb120f0ac98d70b896e9d471412fa1c2322fde
+R20 protocol/j13_preexecution_policy_v2.json
+    760026ca003cb0ac8f38e26c4b89b0c2820891bb2f4bfa6692377fa426049286
+R21 audit/c1_j16_schema_v2_dev_artifact_freeze.json
+    b0cd27bb154e1a60be94e6f3b5d50bd82471dcbf95ef1a363614b38d085b35f9
+R22 results/c1_schema_v2_dev/j16_schema_v2_format_gate_report.json
+    fca444e3563b010798edbf3f2375dff5d07929fe28654b17fe4afadbcfb9138d
+R23 c1_j13_runner_v4.py (commit 7e591d5)
+    028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d
+R24 data/refnli_c1/refnli_dev_inputs.jsonl
+    cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551
+R25 audit/c1_nli_baseline_dev_length_check_v1.json
+    354347931538031e37bd3eb7b27cfc094b5487e47103846dfb15b54b2c33739a
+R26 protocol/j17_nli_baseline_synthetic_pairs_v1.jsonl
+    261cc52ee37c04058dc5d17e32b4144a28504fb915279dc825bda570604dafd9
+R30 c1_dev_inputs_reconstruction_candidate_v2.py
+    b278b6d99beb8c954c5a49e0205aa0881e4a06e091c275be437b5d780a4e88f3
+R31 audit/c1_dev_inputs_reconstruction_validation_v2.json
+    056d8cc77aba3a02c90994c77fd00f500d73877f90aec8f38f74ee7be29257f9
+R32 c1_group_id_correspondence_check_candidate_v2.py
+    bd4e251435a609e89a6132bc605dc060f5c1e8b4c54d6a83e4ffa325697f03c4
+R33 audit/c1_group_id_correspondence_validation_v2.json (commit 28a3594)
+    7e76ce9a3c74ffd8b4d568377347a0fff93dbd867c6594148d9856c44e04efa9
+
+External locked-data hash references (recorded in J12; locked paths are
+supplied only by the operator at execution time):
+R27 RefNLI dataset
+    7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4
+R28 RefNLI split
+    06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2
+R29 RefNLI split manifest
+    4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d
+
+The development prompt-audit files used as reference by Section E are those
+inventoried, with their hashes, in R21.
+
+============================================================================
+SECTION A. Freeze dependencies, pre-campaign gates and campaign phases
+============================================================================
+
+A1. What the J17 freeze requires [NEW]
+The J17 freeze requires documentary evidence, including the completed
+preparatory D2 correspondence check. It does not require execution of the
+post-freeze PC1-PC5 gates or any campaign phase:
+- this specification reviewed, with every [OPEN] resolved and every [FILL]
+  inserted;
+- the synthetic diagnostic pair file R26 frozen (already materialized and
+  semantically reviewed);
+- the split-manifest schema and the meaning of group_id documented
+  (Section D).
+J17 does not depend on any code, check or report that itself requires J17.
+
+A2. Pre-campaign gates, after the J17 freeze, in this order [NEW]
+(Labelled PC1-PC5 to avoid confusion with the subsections of Section G.)
+PC1. Code written, reviewed and committed: the test-input materialization
+     tool (Section D), the baseline technical-check code (Section B, B6), the
+     analysis code (J9, J10 and B9), and the test runner (Sections C, E, F,
+     G, H, I).
+PC2. Baseline technical checks executed on development data and synthetic
+     pairs only (B6); their reports, including the encoded-input reference
+     hashes, frozen.
+PC3. Analysis code verified on synthetic data only; verification report
+     frozen.
+PC4. Test runner model-free dry-run executed without reading any test input;
+     report frozen.
+PC5. Pre-campaign manifest, committed before the campaign, recording the
+     SHA-256 of: every PC1 code artifact at the exact version that passed the
+     applicable checks of PC2-PC4; the frozen PC2 reports and the NLI
+     encoded-input reference hashes; the PC3 verification report; the PC4
+     dry-run report.
+Each code artifact named in PC5 must be the same version that passed its
+applicable checks. Any later modification requires renewed review, the
+pertinent check again, and a new pre-campaign manifest.
+No pre-campaign gate reads test inputs or gold.
+
+A3. Campaign phases, in this order [NEW]
+P0  isolated test-input materialization by the operator (Section D);
+P1  environment and identity verification (Section C);
+P2  label-free test-input verification by the runner (Section D);
+P3  LLM rendering gate on the development audit sample (Section E);
+P4  LLM generation on test inputs (Section F);
+P5  NLI encoding gate on the development audit sample, then NLI baseline
+    inference on test inputs (Sections E and B);
+P6  closure: completeness check and output manifest (Section I);
+P7  output-manifest commit in the repository (Section I);
+P8  analysis with gold access, using the frozen analysis code (Section I).
+No phase starts before the previous one has ended successfully.
+
+A4. Gold before P8 [NEW]
+Before P8, gold values are never used, written, displayed, logged,
+transmitted to any inference phase, or used to select rows, configurations
+or code. During the campaign, the only pre-P8 process that parses records
+containing a gold field is the P0 materialization tool, which discards that
+field in memory. A narrowly scoped preparatory exception covers these
+operator-run tools before the campaign:
+- development-input reconstruction validation (R30, R31; already executed);
+- structural reconnaissance (script SHA-256
+  f529359c17ac9a22e06701276c6fcb30fac824124f11062fa8a268e378694f73;
+  already executed);
+- D2 correspondence check (already executed; PASS, R32 and R33).
+These tools may technically parse the locked sources solely to validate
+faithful label-free development-input materialization, structure, integrity
+and the frozen grouping rule. Gold values are ignored, never used for
+grouping, selection or analysis, and never written, displayed, logged or
+transmitted. Row selection for reconstruction uses frozen split membership
+only. No predictions are produced and the frozen split is never modified.
+Only approved structural metadata, counts, hashes and boolean outcomes may
+be exported for review. The reconstructed label-free development artifact
+is written only to an external operator-controlled comparison destination,
+with only row_id, hypothesis, premise and source; it contains no gold and
+does not replace the frozen development input. This exception does not
+authorize coding agents to open the locked sources. The runner never opens
+the locked dataset, the split or the split manifest.
+
+[FROZEN] The test is evaluated once, after all J items are frozen (R2).
+[FROZEN] Final M = 4 is frozen before any test access (R11, R21).
+[INTERP] The campaign is a single logical evaluation; it may span more than
+one operating-system process only through the interruption rule of Section G.
+
+============================================================================
+SECTION C. Reuse of runner v4 and identity verification
+============================================================================
+
+[FROZEN] Runner v4 (R23) remains immutable historical lineage; history is not
+rewritten (R17, s.13).
+
+[NEW] The test runner is a separate source file. It does not copy the frozen
+functions of runner v4; it imports them from R23 after verifying the R23
+SHA-256 (STOP on mismatch). Reused functions include prompt substitution,
+native chat rendering, tokenization, effective GenerationConfig construction,
+model loading, decoding, finish-reason classification and parsing.
+
+[FROZEN] The test runner source contains no path to locked test material,
+including unused constants (R17, s.10).
+
+[NEW] External paths are supplied by the operator at execution time as
+command-line arguments, without default values in the source.
+
+[NEW] P1 verifies, before any data is read:
+- test runner source SHA-256 equal to its frozen value; runner tracked and
+  clean in Git;
+- every artifact R4-R26 and R30-R33 by full SHA-256, and every frozen file
+  listed in R15 and R21. R27-R29 are locked sources: the runner never opens
+  them; during the campaign they are verified only by the P0 tool (D1),
+  separately from the preparatory checks permitted by A4;
+- the P0 materialization report: it records the R27-R29 verification as
+  passed with the frozen hash values, and the counts required by D1 (STOP
+  otherwise); its SHA-256 is logged externally and entered in the output
+  manifest;
+- the PC5 pre-campaign manifest and every artifact it lists, including the
+  frozen baseline technical reports and the NLI encoded-input reference
+  hashes;
+- J17 itself by SHA-256;
+- runtime library versions, GPU model, driver and CUDA version equal to those
+  recorded for the development runs (R5 s.18, R13, R14); any difference
+  causes STOP.
+
+[FROZEN] Any identity or integrity failure causes STOP before model output
+(R17, s.15).
+
+============================================================================
+SECTION D. Test-input materialization (P0) and verification (P2)
+============================================================================
+
+D0. Provenance of the development inputs [NEW record]
+- The procedure that originally produced R24 has not been conclusively
+  identified. Historical descriptions refer to a PowerShell script writing
+  compact JSON; this is inconsistent with the format of R24 (separators with
+  spaces, LF line terminators, UTF-8 without BOM, no \u escapes).
+- A reconstructed procedure (R30) reproduces R24 byte for byte, with identical
+  SHA-256 (R31; executed by the operator on development rows only, output
+  stored externally, R24 unchanged).
+- Status: reconstructed procedure validated against the frozen development
+  artifact; not identified as the original script.
+
+D0b. Split file schema [NEW record]
+Columns recovered: row_id, group_id, split, label, source, exact_record_hash.
+- row_id: 0-based line index into the dataset (enforced by R30: unique values
+  covering exactly 0..N-1, N = 1143 dataset lines).
+- split: development rows are selected by split == "dev" (R30); test rows
+  by split == "test" (structural reconnaissance: exactly two split values,
+  dev 282 rows / 38 group_id values, test 861 rows / 114 group_id values,
+  152 group_id values in total, none empty, none shared across splits).
+- label: gold label. During the campaign it is parsed before P8 only by
+  P0 and discarded; preparatory technical parsing is limited by A4.
+- group_id: established as the frozen connected-component identifier by
+  the completed D2 correspondence check (PASS; R32 and R33).
+- exact_record_hash: computation method unknown; not used until established.
+
+D1. P0 materialization tool [NEW]
+- derived from the validated reconstruction R30: same reading, row_id
+  handling, projection, key order, serialization, line terminator and
+  encoding; differs only in the split value selected, the test-specific
+  checks below and the external output location;
+- to be implemented, reviewed and frozen as part of PC1; it is not R30;
+- separate frozen tool, launched by the operator in the isolated
+  environment; not part of the runner;
+- verifies the locked dataset, split and split manifest against R27, R28 and
+  R29 (STOP on mismatch);
+- selects rows by split == "test" only;
+- writes inputs/refnli_test_inputs.jsonl in the external area (H1.2): a
+  label-free file with exactly the fields and field order of R24: row_id,
+  hypothesis, premise, source;
+- discards every gold field in memory; never writes, prints or logs a gold
+  value;
+- checks: exactly 861 rows; row_id values unique; the row_id set equals the
+  test row_id set of the frozen split; exactly 114 connected components among
+  the test rows according to the frozen split manifest;
+- writes materialization/p0_materialization_report.json containing only
+  counts, the verified source hashes and the SHA-256 of the label-free file.
+
+D1b. P2 verification by the runner [NEW]
+- the label-free file SHA-256 equals the one in the materialization report;
+- exactly 861 rows, unique row_id values, exactly the four fields above;
+- STOP on any failure.
+
+[FROZEN] The canonical component order for the J10 bootstrap is defined in
+R10 and R11. It is computed by the analysis code in P8, not during generation.
+
+D2. group_id correspondence check [NEW; method fixed before execution]
+Frozen script: R32, committed before execution at c2f0138. Its logic is
+unchanged from v1; only the module docstring was aligned with the confirmed
+normalization. The operator subsequently executed it on 2026-10-05.
+No additional normalization diagnostic was introduced.
+
+Purpose: establish whether the partition of rows induced by group_id equals
+the partition into connected components defined by the frozen grouping
+rule. The check never reconstructs, reassigns or modifies the split.
+
+Context: the structural reconnaissance (script SHA-256
+f529359c17ac9a22e06701276c6fcb30fac824124f11062fa8a268e378694f73) confirmed
+the split schema and counts above. The visible manifest schema contains
+counts but no usable explicit partition; the partition is therefore compared
+with the frozen grouping rule.
+
+Method:
+1. A separate frozen script, launched by the operator in the isolated
+   environment, verifies R27, R28 and R29 by SHA-256 (STOP on mismatch).
+2. It verifies that split row_id values are unique and cover exactly
+   0..N-1 for the N = 1143 dataset lines (STOP otherwise).
+3. In memory only, it builds connected components over all 1143 rows: two
+   rows are linked when their normalized hypotheses are equal or their
+   normalized premises are equal; components are the transitive closure.
+4. It verifies exact partition equivalence: every reconstructed component
+   maps to exactly one group_id, and every group_id maps to exactly one
+   reconstructed component.
+5. It checks split integrity without modifying it: 282 dev rows and 38
+   groups, 861 test rows and 114 groups, every group within one split.
+   label and exact_record_hash are not read beyond CSV parsing.
+6. It prints and records only hashes, counts and booleans: no text, row_id,
+   group_id, source or gold value.
+
+Normalization [INTERP; confirmed before execution]: the frozen split
+decision specifies Unicode NFKC normalization and whitespace collapse,
+without lowercase conversion, fuzzy matching or semantic similarity. The
+agreed implementation is unicodedata.normalize("NFKC", text), followed by
+" ".join(result.split()), removing leading/trailing whitespace and
+collapsing whitespace runs to one space. This implements the recorded rule;
+it is not claimed to be recovered original code. The implementation is fixed
+before the correspondence check is executed.
+
+Diagnostic variant [NEW]: in the same run, the script also reports the same
+equivalence counts for raw, unnormalized equality. It is reported only to
+localize a discrepancy; it never replaces the primary result.
+
+Outcome rule [NEW], fixed before execution:
+- PASS requires normalized partition equivalence AND split integrity:
+  282 dev rows / 38 groups, 861 test rows / 114 groups, no other split
+  values, no group shared across splits and no reconstructed component
+  spanning splits. Only this complete PASS establishes group_id as the
+  identifier of the frozen connected components for analysis;
+- equivalence or split integrity fails: group_id is not used; the
+  normalization and method are
+  not adjusted after observing the result; the failure is recorded and the
+  component definition for J10 is resolved by a separate, explicitly
+  documented decision.
+The exit status distinguishes PASS (0), FAIL with completed comparison (1),
+controlled STOP (2) and unexpected error (3).
+
+Recorded result [EVIDENCE; operator execution; report R33 frozen at commit
+28a3594]:
+- source hash checks passed; the completed run returned PASS, exit code 0;
+- normalized partition: 152 components and 152 group_id values, exact
+  equivalence in both directions, no component spanning splits;
+- split integrity: dev 282 rows / 38 groups, test 861 rows / 114 groups,
+  no other split values and no shared groups;
+- diagnostic raw partition: also equivalent, 152 components / 152 groups;
+- descriptive component statistics: median size 7.0, maximum 15, three
+  components with more than one normalized hypothesis. These statistics
+  and the raw variant do not determine the PASS.
+The prespecified complete PASS establishes group_id as the identifier of
+the frozen connected components. It does not modify the split or the J10
+canonical ordering rule. R33 records the operator console output, not an
+independent recalculation by the report writer. Its SHA-256 was verified
+and the report was frozen unchanged at commit 28a3594. No locked source was
+reread and no check was rerun for this record.
+
+============================================================================
+SECTION E. Rendering and encoding gates
+============================================================================
+
+[FROZEN] Before the one-shot test, re-render the fixed development audit
+sample in the test execution environment and compare its hashes with the
+development hashes; a mismatch is investigated before test generation; no
+predictions are generated (R5, s.5 and s.20).
+
+[INTERP] The development reference hashes are the schema-v2 rendered-prompt
+audit hashes inventoried in R21, not those of the historical Qwen schema-v1
+run.
+
+E1. LLM rendering gate (P3) [NEW]
+Scope: the 20 development rows with the lowest row_id values x 4 conditions
+x 4 models = 320 rendered-prompt hashes. Runs in the runner process after P1
+and P2 and before any model weights are loaded.
+
+E2. Criterion [NEW]
+All 320 hashes equal. Any mismatch causes STOP; the campaign does not
+continue until the discrepancy is investigated and explicitly resolved, and
+the resolution is recorded (R17, s.15).
+
+E3. NLI encoding gate (start of P5) [NEW]
+For the same 20 development rows, the runner encodes premise and hypothesis
+as specified in B3 and compares the SHA-256 of each encoded input with the
+reference hashes recorded in the frozen B6 reports. All 20 must match;
+any mismatch causes STOP as in E2. No inference is run for this gate.
+
+E4. Repetition at continuation [NEW]
+Before any continuation in a new process: P1 is repeated; E1 is repeated
+before any LLM generation resumes; E3 is repeated before any baseline
+inference resumes.
+
+E5. Encoded-input serialization for hashing [NEW]
+The SHA-256 is computed over the UTF-8 bytes of the JSON array of input
+token IDs produced by the B3 encoding, serialized without whitespace
+(separators "," and ":"), with no other fields.
+
+============================================================================
+SECTION F. LLM inference on test inputs (P4)
+============================================================================
+
+[FROZEN] Generation configuration, chat rendering, tokenization, effective
+EOS handling, decoding and logging are unchanged from R5, R6, R13, R14, R19,
+R20 and the active schema-v2 templates (R15).
+
+[FROZEN] Rows are processed in ascending row_id order within every condition,
+with identical row order across conditions (R5, s.11).
+
+[NEW] Canonical execution order: models in the J11 order (Qwen, Llama, Gemma,
+Mistral); within each model, conditions H-base, H-direct, H-matched,
+D-matched; within each condition, ascending row_id. This is the order used in
+the J16 development run.
+
+[FROZEN] No automatic rerun on truncation (R5, s.7 and s.9).
+[NEW] No automatic retry of any row for any reason. [FROZEN] No backend,
+precision or attention fallback (R5, s.17).
+
+[FROZEN] Per-row records include the rendered-prompt SHA-256, generated token
+IDs, generated token count, finish reason, max-token flag and raw generated
+text (R5, s.5 and s.9; R17, R19).
+
+[NEW] Each model is loaded once for all its conditions and released before the
+next model is loaded.
+
+============================================================================
+SECTION B. Descriptive NLI baseline
+============================================================================
+
+----------------------------------------------------------------------------
+B1. Status and scope
+----------------------------------------------------------------------------
+
+[FROZEN] One descriptive NLI baseline is included in C1 (DECISIONS.md entry
+"One descriptive NLI baseline included in C1").
+
+[FROZEN] The baseline does not enter any J9 primary, secondary or sensitivity
+estimand, does not change final M = 4, and is not part of the J10 Bonferroni
+family. No inferential test is performed on baseline results.
+
+[FROZEN] The baseline is run within the single frozen C1 test evaluation
+campaign. Running it on test data outside that campaign would be a second test
+access.
+
+[NEW] Within the campaign, the baseline phase runs after the LLM generation
+phase. The baseline model is loaded only when no LLM is loaded.
+
+[FROZEN] Test isolation (DECISIONS.md, 2026-09-28): no file accessible from the
+project working tree may allow an agent to reconstruct RefNLI test content or
+test gold labels.
+
+[NEW] Storage locations, console and log rules defined in the other sections
+of J17 apply to the baseline; they become frozen with J17.
+
+----------------------------------------------------------------------------
+B2. Model identity and label mapping
+----------------------------------------------------------------------------
+
+[NEW] Repository: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+[NEW] Pinned revision: b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7
+
+Expected identity, verified at load time (STOP on any mismatch):
+- tokenizer class: DebertaV2Tokenizer (fast tokenizer reported: true)
+- config model_type: deberta-v2
+- config num_labels: 3
+- config id2label: {0: entailment, 1: neutral, 2: contradiction}
+- config label2id: {entailment: 0, neutral: 1, contradiction: 2}
+- tokenizer model_max_length: 512
+- config max_position_embeddings: 512
+
+[NEW] Label mapping is verified directly against config id2label and label2id
+and the output index order. Mapping to C1 labels is the identity on the three
+NLI labels: entailment -> entailment, neutral -> neutral,
+contradiction -> contradiction. The baseline never predicts "ambiguous".
+
+Evidence: c1_nli_baseline_dev_length_check_v1.json,
+SHA-256 354347931538031e37bd3eb7b27cfc094b5487e47103846dfb15b54b2c33739a.
+
+----------------------------------------------------------------------------
+B3. Input encoding
+----------------------------------------------------------------------------
+
+[NEW] Input source: the same label-free test input file used by the LLM
+conditions (external, verified by hash under J17). No separate test input is
+created for the baseline.
+
+[NEW] Encoding: tokenizer(premise, hypothesis), premise first, hypothesis
+second, add_special_tokens = true, truncation = false, padding = false.
+Premise and hypothesis text are passed exactly as stored; no normalization.
+
+----------------------------------------------------------------------------
+B4. Length limit and over-length rows
+----------------------------------------------------------------------------
+
+[NEW] Operational limit: 512 tokens including special tokens, equal to both
+tokenizer model_max_length and config max_position_embeddings.
+
+[NEW] For every test row, the encoded length is computed before inference.
+A row whose length exceeds 512 is not evaluable by the baseline:
+- no inference is run for that row;
+- no truncation, rewriting, sliding window or chunking is applied;
+- the row is recorded with status "not_evaluable_overlength" and its length;
+- the run continues with the remaining rows (an over-length row is not a STOP).
+
+[NEW] Reported: number of evaluable rows, number of over-length rows, and
+baseline coverage of every analysis population in B9.
+
+[FROZEN] Over-length rows have no effect on the primary C1 population or on
+any J9 estimand.
+
+[INTERP] The development measurement (max 128 tokens over 282 rows, none
+above 480) is evidence of low risk only; it does not guarantee test lengths.
+
+----------------------------------------------------------------------------
+B5. Execution backend
+----------------------------------------------------------------------------
+
+[NEW] Device: GPU 0, device_map {"": 0}; no CPU offload.
+[NEW] Precision: FP32; no quantization; no mixed precision or autocast.
+[NEW] batch_size = 1; model.eval(); torch.inference_mode().
+[NEW] Seed 20260928 set for Python, NumPy, PyTorch and CUDA before every
+complete pass over a row set, and recorded.
+[NEW] TF32 disabled (torch.backends.cuda.matmul.allow_tf32 = false,
+torch.backends.cudnn.allow_tf32 = false) and recorded, consistent with J8 s.14.
+[NEW] torch.use_deterministic_algorithms is not enabled, consistent with J8 s.13.
+[NEW] Recorded effective configuration: model class, effective dtype of
+parameters, device placement, attention implementation reported by the
+model, library and GPU versions as listed in J8 s.18 where applicable.
+
+[NEW] Output per row: the three logits and the softmax probabilities, in
+id2label order; predicted label = argmax of the logits.
+[NEW] Tie rule: if two or more logits are exactly equal and maximal, the
+lowest label index is chosen; the number of ties is reported.
+[NEW] No thresholds, calibration, temperature or label re-weighting.
+[NEW] Any non-finite logit or probability (NaN or infinity) causes STOP.
+
+[NEW] No automatic fallback to CPU, half precision, quantization or batching.
+- If the model cannot be loaded on GPU 0 in FP32 with the identity in B2,
+  STOP before any baseline output.
+- If an error occurs after baseline outputs have been written, STOP and
+  preserve every output already written; continuation follows B8.
+
+----------------------------------------------------------------------------
+B6. Pre-test technical checks (no gold, no test data)
+----------------------------------------------------------------------------
+
+[NEW] Identity and mapping check: B2 values verified at load time against
+config and output index order.
+
+[NEW] Development reproducibility check on all 282 label-free development
+rows:
+- the model is loaded once; two complete passes over the 282 rows are run
+  in the same loaded session, with the seed reset before each pass;
+- reported: number and percentage of rows with identical predicted label,
+  and maximum absolute logit difference across the two passes;
+- a predicted-label mismatch is a reported limitation; it does not block the
+  test and does not trigger any configuration change;
+- the check compares two passes within one loaded session; it does not
+  measure stability across separate model loads;
+- the limitation applies only to numerically valid results; any non-finite
+  value causes STOP (B5).
+
+[NEW] Encoded-input reference hashes: during the development reproducibility
+check, the runner records for each of the 20 development rows with the lowest
+row_id values the SHA-256 of the encoded input, serialized as defined in
+Section E (E5). These hashes are frozen with the B6 reports and are the
+reference for the NLI encoding gate of Section E.
+
+[NEW] Synthetic diagnostic pairs:
+- file: protocol/j17_nli_baseline_synthetic_pairs_v1.jsonl
+- 6 project-authored pairs, two per relation (entailment, neutral,
+  contradiction); fields: case_id, premise, hypothesis, expected_label;
+- size: 777 bytes;
+- SHA-256: 261cc52ee37c04058dc5d17e32b4144a28504fb915279dc825bda570604dafd9;
+- not drawn from RefNLI; no real entities; no ambiguous reference;
+- one contradiction pair relies on negation and one on semantic
+  incompatibility, so that a negation-only heuristic cannot satisfy both;
+- the file hash is verified before use (STOP on mismatch).
+- Their role is diagnostic only.
+- An unexpected classification is investigated and reported. Pairs are never
+  replaced, edited or removed on the basis of observed predictions.
+- An unexpected classification does not by itself establish an inverted
+  mapping. The mapping is established by B2.
+
+[INTERP] Development predictions produced by these checks are technical
+evidence only. No development gold is accessed and no development accuracy
+is computed.
+
+----------------------------------------------------------------------------
+B7. Row-level outputs and storage
+----------------------------------------------------------------------------
+
+[FROZEN] Row-level material that could reveal test content or test gold is
+stored outside the agent-accessible project (test isolation, B1).
+
+[NEW] Per-row record: row_id, input token count, evaluable status, logits,
+probabilities, predicted label, tie flag, model identity and revision,
+runner hash.
+
+[NEW] The project repository may contain only the hash manifest of the
+external output files and aggregate results.
+
+[NEW] Console and logs contain no premise, hypothesis or prediction text for
+test rows; error messages identify rows only by row_id.
+
+----------------------------------------------------------------------------
+B8. Interruptions
+----------------------------------------------------------------------------
+
+[FROZEN] Completed rows must not be regenerated automatically (J13 s.9); any
+rerun must be recorded with its reason and must not silently replace an
+original output (DECISIONS.md test-execution rule).
+
+[NEW] On interruption:
+- STOP; the partial output file is preserved unchanged;
+- no automatic restart of the phase from the beginning;
+- continuation computes only the missing rows, after verifying:
+  - model identity and revision;
+  - runner hash and test input hash;
+  - the frozen effective configuration: tokenizer identity, encoding
+    parameters (B3), precision, device placement and backend settings
+    (TF32 flags, seed policy, deterministic-algorithm setting) as in B5;
+  - the integrity and finiteness of every completed row record;
+- a row whose computation started but whose record was not saved requires an
+  explicit, recorded decision before it is computed again;
+- every interruption and continuation is logged with its reason and listed in
+  the output manifest.
+
+[NEW] This rule is the baseline instance of the common interruption policy
+of Section G. Event markers, their persistence, the recovery of a complete
+saved record without regeneration, and the gates required before any
+continuation follow Section G.
+
+----------------------------------------------------------------------------
+B9. Descriptive analysis (after gold access, with the frozen analysis code)
+----------------------------------------------------------------------------
+
+[FROZEN] Gold "ambiguous" rows are excluded only at analysis time; inference
+runs on all evaluable test rows without gold.
+
+Population P_B: test rows with gold != ambiguous AND baseline-evaluable.
+
+B9.1 Metric definitions [NEW]
+
+For each of the three NLI classes c:
+- support(c) = number of P_B rows with gold c;
+- TP(c) = rows with gold c predicted c;
+- FP(c) = rows with gold != c predicted c;
+- FN(c) = rows with gold c not predicted c (any other prediction, including
+  "ambiguous" or invalid for LLMs);
+- precision(c) = TP / (TP + FP); undefined if TP + FP = 0;
+- recall(c) = TP / support(c); undefined if support(c) = 0;
+- F1(c) = 2TP / (2TP + FP + FN), computed directly, not from precision and
+  recall; undefined only if 2TP + FP + FN = 0.
+  Consequence: a class present in gold but never predicted has undefined
+  precision, recall 0 and F1 0.
+- accuracy = correctly predicted P_B rows / |P_B|; undefined if P_B is empty.
+
+Macro averages over the three classes:
+- if any of the three classes has zero gold support in the evaluated
+  population, macro-recall and macro-F1 are undefined;
+- per-class supports and metrics are reported in every case.
+
+This support rule is a new J17 choice for this descriptive analysis; it is
+not inherited from J9, which governs only the C1 macro-recall estimand.
+
+B9.2 Baseline on P_B [FROZEN in substance; metric list NEW]
+- 3 x 3 confusion matrix (gold x prediction) with counts in every cell;
+- accuracy, per-class precision, recall and F1, macro-recall and macro-F1;
+- denominators explicit.
+
+B9.3 Four-class descriptive table [FROZEN]
+On all baseline-evaluable rows, the 4 x 3 table of gold (4 classes) by
+baseline prediction (3 classes). Recall of "ambiguous" is zero by
+construction when at least one baseline-evaluable row has gold "ambiguous";
+otherwise it is undefined. It is reported as such.
+
+B9.4 Comparison with LLM conditions on P_B [NEW]
+For each model x condition:
+- 3 x 5 matrix: gold rows entailment, neutral, contradiction; prediction
+  columns entailment, neutral, contradiction, ambiguous, invalid;
+- "ambiguous" and invalid predictions are errors and count as FN for the gold
+  class; they never enter the FP of the three NLI classes;
+- metrics as in B9.1.
+
+Main descriptive comparison: full P_B denominator, with invalid and
+"ambiguous" predictions counted as incorrect.
+Supplement: for each model x condition, valid-only metrics on the subset of
+P_B rows with a valid LLM prediction. Supports, denominators and all metrics
+are recomputed on that subset, and the number and share of valid predictions
+are reported. These subsets may differ across model x condition and do not
+form a common population; the comparison on the common P_B remains the main
+descriptive comparison.
+The LLM "ambiguous" prediction rate on P_B is reported separately, since the
+baseline cannot produce that label.
+
+Rationale: the baseline comparison uses the full P_B denominator because it
+compares systems on a fixed row set; this differs deliberately from the J9
+primary, which compares conditions within model on paired-valid rows.
+
+B9.5 Uncertainty [NEW]
+No intervals are reported for the baseline or the comparison. This is a
+scope choice; descriptive intervals would be methodologically possible.
+
+[FROZEN] No baseline result is used in any C1 inferential conclusion.
+
+----------------------------------------------------------------------------
+B10. Items still open before J17 freeze
+----------------------------------------------------------------------------
+
+1. Synthetic diagnostic pair set (B6): materialized and semantically
+   reviewed; to be included in the J17 freeze.
+2. B8 alignment with the common interruption rule: addressed by Section G.
+3. Storage, console and log rules referenced in B1 and B7: addressed by
+   Section H.
+4. Review the complete J17 specification and freeze it as a whole.
+
+============================================================================
+SECTION G. Interruptions (common rule for LLM and baseline phases)
+============================================================================
+
+[FROZEN] Completed rows are not regenerated automatically; reuse requires
+hash verification; a mismatch causes STOP (R17, s.9).
+[FROZEN] Any rerun is recorded with its reason and never silently replaces an
+original output (R2).
+
+G1. Segments [NEW]
+G1.1 Definition. A segment is the unit in which the runner writes. Every
+runner process creates a new segment at start, before P1, and declares in it
+the inference phase it is intended for: P4 or P5. A segment covers exactly
+one inference phase. A segment may contain only gate results and errors if a
+gate fails before any row is computed.
+
+G1.2 Phase transition. When a process moves from P4 to P5, it closes the P4
+segment (G1.5) and creates a new segment for P5 before any P5 gate runs.
+
+G1.3 Location and fixed files. Segments are directories
+segments/segment_NNNN/ inside the external area (H1), each containing
+exactly these files:
+- records.jsonl: row records, one per line;
+- events.jsonl: START, terminal and operator-decision events;
+- errors.log: full exception messages, tracebacks and captured warnings;
+- gate_report.json: results of the gates run for this segment (P1, P2 and
+  P3 for a P4 segment; E3, and P1 and P2 when repeated under E4, for a P5
+  segment). Results are accumulated in memory and the report is written,
+  flushed and fsynced once: after all gates of the segment have passed and
+  before its first inference, or, on a controlled STOP during the gates,
+  with the results available up to the STOP. If the process is interrupted
+  abruptly before this write, the file may be missing; that case falls
+  under G1.7;
+- segment_metadata.json: segment number, declared phase, models and
+  conditions covered, process start time, runner and J17 hashes, state
+  (open or closed) and, once closed, the final hashes of G1.5.
+Model, condition and phase are also recorded in every record and event.
+
+G1.4 Numbering and creation.
+- Numbers are campaign-wide, not per phase. The format is exactly
+  segment_0001 to segment_9999.
+- The new number is the highest existing number plus one. A gap in the
+  existing sequence causes STOP; gaps are never filled.
+- Any entry in segments/ that does not match the format causes STOP.
+- Exceeding segment_9999 causes STOP; there is no automatic extension.
+- The directory is created exclusively; if it already exists, STOP.
+
+G1.5 Closing a segment. A segment is closed when its phase ends or when its
+process ends normally, including when the process continues into the next
+phase. At closure the runner records in segment_metadata.json the SHA-256,
+size and line count of records.jsonl, events.jsonl, errors.log and
+gate_report.json, and sets the state to closed. segment_metadata.json is
+written at creation and replaced exactly once, at closure, by an atomic
+write (temporary file in the same directory, flush and fsync, atomic rename,
+fsync of the directory). A segment interrupted before closure keeps its
+metadata in the open state.
+
+G1.6 Immutability. After closure, or after its process ends for any reason,
+no file of a segment is appended to, modified, truncated, renamed or
+deleted. Within an open segment, records.jsonl, events.jsonl and errors.log
+are append-only and gate_report.json is written once. A file containing a
+partial fragment is never extended.
+
+G1.7 Incomplete segment artifacts. A segment interrupted during creation,
+during the gates or during closure may lack one or more fixed files, may
+contain the temporary file of the atomic metadata write
+(segment_metadata.json.tmp), or may contain metadata that is missing,
+partial or unreadable. When a continuation finds any such deviation in an
+earlier segment:
+- STOP;
+- every remnant is preserved as found; nothing is deleted, renamed,
+  completed or repaired automatically;
+- the deviation is resolved only by an explicit operator decision, supplied
+  to a later continuation process and recorded, before any computation, as
+  an operator-decision event in events.jsonl of that process's new segment,
+  stating the segment number, the deviation found and the decision taken;
+- the decision resolves only the artifact anomaly: it does not alter the
+  earlier segment, does not replace any record or event verification and
+  does not authorize any recomputation; G5 to G8 remain mandatory for the
+  rows of that segment. The segment number stays consumed.
+
+G2. Persistent markers [NEW]
+For every row computation within a segment:
+- START, containing phase, model, condition, row_id and the rendered-prompt
+  SHA-256 (or, for the baseline, the encoded-input SHA-256), written, flushed
+  and fsynced to the segment's events.jsonl before the computation begins;
+- the row record, written, flushed and fsynced as the next line of the
+  segment's records.jsonl;
+- COMPLETE, containing the same keys, the segment number, the line number of
+  the record in that segment's records.jsonl and the SHA-256 of the record,
+  written, flushed and fsynced after the record.
+
+G3. Terminal events [NEW]
+A row key is complete only when it has exactly one terminal event:
+COMPLETE, or "recovered_without_recomputation" (G6a). Every terminal event
+identifies the segment, the line number and the SHA-256 of the final record,
+and that record must verify. Resumption checks and closure checks recognize
+both terminal event types. An operator decision alone never makes a row
+complete: completeness requires a verifiable final record referenced by a
+terminal event.
+
+G4. On interruption [NEW]
+STOP. All segment files are preserved unchanged. There is no automatic
+restart and no automatic continuation.
+
+G5. Continuation [NEW]
+Started explicitly by the operator in a new process, which creates a new
+segment under G1.4. Before computing anything, the gates of E4 are passed and
+the following are verified:
+- test runner hash, J17 hash and every reference of Section C;
+- model identity, revision and the frozen effective configuration
+  (tokenizer, encoding, precision, device placement, backend settings,
+  effective GenerationConfig for LLMs; B5 for the baseline);
+- the label-free test-input SHA-256;
+- every earlier segment: directory name and numbering valid under G1.4,
+  exactly the fixed files of G1.3 and nothing else, and metadata readable;
+  any deviation is handled under G1.7 unless already resolved by a recorded
+  operator decision;
+- every earlier closed segment: the final hashes recorded in its
+  segment_metadata.json match its files. This verifies that closed segments
+  are unchanged; it does not replace the record and event checks below;
+- every earlier open (interrupted) segment: preserved as found, examined only
+  through the record and event checks below and G6;
+- for every row key with a terminal event: the referenced record exists at
+  the referenced segment and line, parses, carries the expected keys, its
+  rendered-prompt or encoded-input hash recomputes identically, and its
+  SHA-256 equals the one in the terminal event.
+Any failed verification causes STOP. Earlier segments remain immutable
+(G1.6). Only row keys without any START in any segment are computed
+automatically.
+
+G6. Row keys with START and no terminal event [NEW]
+(a) Exactly one complete record for the key exists in the segment of the
+    START, its position is unambiguous, and it verifies as in G5 except for
+    the missing terminal hash: the operator may write, in events.jsonl of
+    the new segment, a "recovered_without_recomputation" event identifying
+    the original segment, line number and record SHA-256. No recomputation;
+    the original segment is not modified.
+(b) No record exists: STOP. The key is handled only by an explicit operator
+    decision supplied to a later continuation process and recorded, before
+    any computation, in events.jsonl of its new segment with key, reason and
+    action. No
+    recomputation is pre-authorized by J17. A recomputation, if decided,
+    runs in a new segment; its record is marked
+    "recomputed_after_interruption" and receives a normal COMPLETE.
+(c) A partial or unverifiable record exists: it is preserved unchanged;
+    STOP; handled only by an explicit recorded operator decision as in (b).
+If more than one candidate record exists for a key, or the position of the
+record cannot be determined unambiguously, STOP.
+
+G7. Inconsistent events [NEW]
+A terminal event without a preceding START for the same key; more than one
+terminal event for one key; a terminal event whose reference points to a
+missing record, a record of a different key, or a record with a different
+SHA-256: integrity failure; STOP.
+
+G8. Final record selection [NEW]
+At closure, exactly one final verified record exists for every expected key,
+selected only through its terminal event. Fragments, partial records and
+earlier attempts remain in the external area as audit material and are
+listed in the output manifest. Any ambiguity in the selection causes STOP.
+
+[INTERP] Section B, B8, is the baseline instance of this rule.
+
+============================================================================
+SECTION H. Isolation, operator execution, console and logs
+============================================================================
+
+[FROZEN] No file accessible from the project working tree may allow an agent
+to reconstruct test content or test gold (R1).
+[FROZEN] Test prompt text and other material containing locked test content
+remain outside the agent-accessible project (R5, s.5).
+
+H1. External area [NEW]
+H1.1 Root. The external root directory is supplied by the operator at
+execution time. The runner resolves it and causes STOP if the resolved path
+lies inside the project working tree. This check is necessary but not
+sufficient: the operator must also ensure that the area is not accessible to
+coding agents (not inside any directory, mount, share or tool permission
+available to them). Being outside the project does not by itself guarantee
+this.
+
+H1.2 Layout (relative to the root):
+- inputs/refnli_test_inputs.jsonl: the label-free test-input file (P0);
+- materialization/p0_materialization_report.json: the P0 report;
+- segments/segment_NNNN/: the fixed segment files of G1.3;
+- closure/final_selection_index.json and closure/output_manifest.json (I2);
+- analysis/: results and row-level intermediates of P8. The analysis never
+  writes into closure/, segments/, inputs/ or materialization/.
+
+H1.3 Content rules.
+- Per-row rendered-prompt hashes are stored inside the records; complete
+  rendered test prompts are not retained (consistent with R5 s.5, which
+  requires complete text only for the development audit sample).
+- LLM per-row records, raw generated text and generated token IDs, and NLI
+  baseline per-row records, are stored only in segment records.jsonl files.
+
+Sources containing gold remain in the locked area. During the campaign,
+before P8 they are read only technically by P0, which discards every gold
+field. Preparatory structural checks are limited to the exception in A4.
+Gold values are accessed for analysis only in P8.
+
+H2. Execution [NEW]
+The campaign is launched and continued only by the operator. Coding agents
+do not execute the materialization tool or the test runner, do not read the
+external or locked areas, and are not given console output from the campaign.
+
+H3. Console [NEW]
+The console shows only phase names and states, model and condition
+identifiers, row counters, aggregate counts, hash verification results and
+final status. It never shows premise, hypothesis, rendered prompt, generated
+text, predicted labels or gold labels for test rows.
+
+H4. Errors and warnings [NEW]
+A top-level handler catches every exception. The console shows only the
+exception type, the phase and, where relevant, the row key (model, condition,
+row_id). The full traceback and exception message are written only to the
+external error log, because messages from third-party libraries may contain
+data values. Library warnings are captured and written to the external log,
+not to the console.
+
+============================================================================
+SECTION I. Closure, output manifest and analysis hand-off
+============================================================================
+
+I1. P6 completeness check (STOP on failure) [NEW]
+- for each model x condition: exactly 861 expected keys, one per test row_id,
+  each with exactly one terminal event and one final verified record (G3,
+  G8);
+- no row key with START and no terminal event remains unresolved;
+- for the baseline: evaluable rows plus over-length rows equal 861;
+- every final record verifies as in G5.
+
+I2. Final-selection index and output manifest, written in P6 [NEW]
+Final-selection index (closure/final_selection_index.json, external):
+- for every expected key: the segment, line number and SHA-256 of its final
+  record and the type of its terminal event;
+- the G6 resolutions by key, with their recorded decisions;
+- the segment-artifact anomalies found under G1.7 (segment number, missing
+  fixed files, fragments, temporary or unreadable files) and their recorded
+  resolutions.
+
+Output manifest (closure/output_manifest.json, committable):
+- an inventory of every file actually present in the external area at P6,
+  including every file of every segment (fixed files, fragments and
+  segment_metadata.json.tmp where present), the test-input file, the P0
+  report and the final-selection index, each with relative path, SHA-256,
+  size in bytes and line count;
+- closure/output_manifest.json excludes itself from this inventory; its
+  identity is fixed by the P7 commit, which avoids a self-referential hash;
+- the label-free test-input SHA-256; the P0 materialization-report SHA-256;
+  runner, J17, pre-campaign-manifest and reference hashes;
+- aggregate counts only: per model x condition valid predictions, finish
+  reasons and maximum-token hits; terminal events by type; G6 resolutions
+  by type; segments, segment-artifact anomalies by type and their
+  resolutions; missing fixed files; baseline evaluable and over-length rows.
+It contains no row key, segment position, list of missing files by segment
+or other row-level information; those are recorded only in the
+final-selection index.
+
+I3. P7 [NEW]
+The output manifest is committed to the repository before any access to
+gold for analysis (P0 technical reads as defined in A4 excepted).
+From then on the external outputs, including the final-selection index, are
+immutable. Before using any output, the analysis verifies that the external
+closure/output_manifest.json is byte-identical to the committed copy, then
+verifies the final-selection index and every inventoried file against it,
+and selects final records only through the verified index.
+
+I4. P8 [NEW]
+The frozen analysis code verifies the manifest, reads the external outputs
+and the gold labels, and computes the J9 estimands (R8, R9), the J10
+intervals with M = 4 (R10, R11, R12), the transition decomposition and the B9
+descriptive baseline analysis.
+
+I5. Repository export after P8 [NEW]
+Only aggregate results (estimates, intervals, counts, aggregate transition
+matrices, B9 tables) and safe manifests. No per-row results, predictions or
+correctness, since predictions and correctness together would reconstruct
+test gold.
+
+[FROZEN] Gold is not used for any decision about generation, prompts, models,
+backend or analysis code (R1, R2; A4).
+
+============================================================================
+SECTION J. Items open before J17 freeze
+============================================================================
+
+1. [RESOLVED] D2 script frozen before execution at c2f0138; operator
+   execution PASS; result report R33 frozen unchanged at commit 28a3594.
+2. P0 test materialization tool: to be derived from R30, implemented,
+   reviewed and frozen (PC1); not required for the J17 freeze itself.
+3. [RESOLVED] External area layout, segment naming, creation, closure and
+   immutability rules (G1, H1).
+4. Analysis-code implementation specification: required before PC1; it is a
+   separate document and does not block the J17 freeze (A1).
+5. Review of the complete J17 and freeze as a whole.
+
+Closed in v2: decision for START without a recoverable record (G4 in v2,
+G6 in v4: case by case, no pre-authorized recomputation); NLI encoding
+stability gate (E3, E5; reference hashes recorded in B6).
+Closed in v3: development-input provenance (D0): reconstructed procedure
+validated byte for byte against R24, not identified as the original.
+Closed in v4: R7 and R25 paths; recovery as terminal event; segmented
+continuations; gold wording; binding of post-freeze artifacts through the
+PC5 pre-campaign manifest.
+Closed in v5: locked sources excluded from runner verification (P0 only);
+row-level final selection moved to an external index referenced by hash in
+the committable manifest.
+Closed in v6: split value for test rows (split == "test"); split schema and
+counts; group_id correspondence method fixed (D2), execution pending.
+
+Closed in v7: preparatory technical-parsing exception bounded in A4 and
+consistent campaign-only wording in C, D0b and H1; D2 normalization
+implementation confirmed before execution; D2 PASS requires both normalized
+partition equivalence and split integrity. A1 distinguishes the preparatory
+D2 evidence from post-freeze gates and campaign execution.
+
+Closed in v8: A4 also records the already completed R30/R31 development-
+input reconstruction validation, distinguishes past checks from pending D2
+execution, and bounds the external label-free comparison artifact. The D2
+script v2 identity is recorded; normalization and diagnostic logic unchanged.
+
+Closed in v12: I2 aligned with G1.7: inventory of files actually present,
+including fragments and temporary files; missing files and anomaly
+resolutions only in the external index, aggregate counts in the manifest;
+G1.7 decisions do not replace G5 to G8 or authorize recomputation; the
+output manifest excludes itself and is identified by the P7 commit.
+Closed in v11: recovery of incomplete segment artifacts (G1.7, G5, G6);
+timing and content of gate_report.json (G1.3); fixed names of the files
+outside segments (D1, H1.2, I2); R33 recorded as frozen at 28a3594 (D2, J).
+Closed in v10: external area layout and isolation requirement (H1);
+campaign-wide segment numbering, one inference phase per segment, segment
+creation before P1, closure with atomically finalized metadata, immutability
+(G1); continuation checks on earlier segments (G5); G2, G6 and I2 wording
+aligned to the fixed segment files; R33 freeze commit 28a3594; two over-width
+lines reflowed outside section B.
+Closed in v9: D2 completed with the prespecified PASS; group_id meaning
+established; frozen script and operator result report added as R32/R33 and
+to P1 verification. The duplicate D2 heading for P2 verification is renamed
+D1b; its requirements are unchanged. R33 and J17 freeze remain pending.

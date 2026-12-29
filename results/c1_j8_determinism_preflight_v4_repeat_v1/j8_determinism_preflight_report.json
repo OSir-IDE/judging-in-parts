@@ -1,0 +1,95 @@
+{
+  "report_type": "c1_j8_determinism_preflight_global",
+  "report_version": 1,
+  "protocol_checkpoint": "b2ca7e3",
+  "protocol_manifest_sha256": "cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8",
+  "runner_sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d",
+  "j16_artifact_freeze_sha256": "b0cd27bb154e1a60be94e6f3b5d50bd82471dcbf95ef1a363614b38d085b35f9",
+  "schema_version": 2,
+  "final_M": 4,
+  "model_order": [
+    "qwen2.5_7b_instruct",
+    "llama3.1_8b_instruct",
+    "gemma2_9b_it",
+    "mistral_7b_instruct_v0.3"
+  ],
+  "dev_rows": "20_lowest_row_ids",
+  "conditions": [
+    "H-base",
+    "H-direct",
+    "H-matched",
+    "D-matched"
+  ],
+  "runs_per_case": 2,
+  "total_pairs_per_model": 80,
+  "comparison": "raw_output_exact_character_match",
+  "per_model": {
+    "qwen2.5_7b_instruct": {
+      "identical_pairs": 80,
+      "total_pairs": 80,
+      "identical_percentage": 100.0,
+      "exact_100_percent": true,
+      "cross_session_vs_frozen_dev": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "identical_pairs": 80,
+      "total_pairs": 80,
+      "identical_percentage": 100.0,
+      "exact_100_percent": true,
+      "cross_session_vs_frozen_dev": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true
+      }
+    },
+    "gemma2_9b_it": {
+      "identical_pairs": 80,
+      "total_pairs": 80,
+      "identical_percentage": 100.0,
+      "exact_100_percent": true,
+      "cross_session_vs_frozen_dev": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "identical_pairs": 80,
+      "total_pairs": 80,
+      "identical_percentage": 100.0,
+      "exact_100_percent": true,
+      "cross_session_vs_frozen_dev": {
+        "identical_pairs": 80,
+        "total_pairs": 80,
+        "identical_percentage": 100.0,
+        "exact_100_percent": true
+      }
+    }
+  },
+  "all_models_100_percent_identical": true,
+  "supplemental_cross_session_diagnostic": {
+    "prespecified_before_preflight_execution": true,
+    "reference": "frozen_schema_v2_development_generation_from_j16",
+    "comparison": "run1_raw_output_exact_character_match_vs_frozen_dev_raw_output",
+    "descriptive_only": true,
+    "blocks_test": false,
+    "automatic_backend_change_if_below_100_percent": false,
+    "all_models_100_percent_identical": true
+  },
+  "automatic_backend_change_if_below_100_percent": false,
+  "below_100_percent_blocks_test": false,
+  "one_shot_test_policy_retained_regardless_of_preflight_rate": true,
+  "development_gold_available": false,
+  "development_accuracy_computed": false,
+  "development_label_distribution_computed": false,
+  "development_transition_analysis_computed": false,
+  "test_generation_performed": false,
+  "next_action": "Freeze and review this determinism preflight. Then perform the separate prompt-render stability gate before any independently reviewed one-shot test runner is permitted."
+}

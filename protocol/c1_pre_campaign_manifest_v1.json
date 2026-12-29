@@ -1,0 +1,331 @@
+{
+  "artifacts": [
+    {
+      "kind": "reference",
+      "path": ".gitattributes",
+      "sha256": "459da880b2b9f93f8777b7be3453d807609e6bdc5fd2ac8dc0e4affbe7d7107e"
+    },
+    {
+      "kind": "analysis_verification_report",
+      "path": "audit/c1_analysis_pc3_synthetic_validation_v1.json",
+      "sha256": "9a8ed5c95743427c87b229c0897a8ec357bcad6c66e9453324ba7db07a259028"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_execution_environment_capture_validation_v2.json",
+      "sha256": "fc710b896a9c1335071748b13142979c32ba0e6bff29c8e4347b528a01885457"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_execution_environment_repeat_capture_v2.json",
+      "sha256": "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8"
+    },
+    {
+      "kind": "baseline_technical_report",
+      "path": "audit/c1_nli_baseline_technical_report_v1.json",
+      "sha256": "d3128cf78506cab4f8a196b3cc13df0bb1c6317ee78d2e1b32d2a50244595086"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_p0_existing_8dot3_validation_v1.json",
+      "sha256": "f042a459087d4a51a0a12c6e70798a9d8e5c1b0b50ce3c76a114488339f00b89"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_p0_pc1_synthetic_validation_candidate_v1.json",
+      "sha256": "751f600bb3d731e9b9b0204135dccf71270071c06aacd70a5e2fe013f9a9eeb1"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_p0_pc1_synthetic_validation_v2.json",
+      "sha256": "7a2f38165cd84ead295af939fb062b4e9b58a665730e3620b0625b6df97ad989"
+    },
+    {
+      "kind": "reference",
+      "path": "audit/c1_split_structure_recon_validation_v2.json",
+      "sha256": "9bec69974a3b892a74a62e5f8fc31ea11596e601ce81c7226843755e0030dfe7"
+    },
+    {
+      "kind": "runner_dry_run_report",
+      "path": "audit/c1_test_runner_check_report_v1.json",
+      "sha256": "73399debb1faeb49c33a9f43400242b38ca67ffd39ab8ec3357449ea4dea2850"
+    },
+    {
+      "kind": "runner_dry_run_report",
+      "path": "audit/c1_test_runner_synthetic_report_v1.json",
+      "sha256": "1d1f75030ffcfe60921d27a58bb080feb7411d2ce3c1f03f766f792296edcb53"
+    },
+    {
+      "kind": "code",
+      "path": "c1_analysis_io_v1.py",
+      "sha256": "80f7e4b043b756e0d34413e8624745b46f91ca874a053139a4bd46d9ef767b45"
+    },
+    {
+      "kind": "code",
+      "path": "c1_analysis_numeric_v1.py",
+      "sha256": "d3eb4d457e121bf17a226013b08767ea9f36083c65495e445049c30f27981100"
+    },
+    {
+      "kind": "code",
+      "path": "c1_analysis_synthetic_tests_v1.py",
+      "sha256": "59af765f05434c4fdd8628256199148609b6695c451a2db333a6f9ac56a83af1"
+    },
+    {
+      "kind": "code",
+      "path": "c1_analysis_v1.py",
+      "sha256": "8ea00359172e505b1cc3f828a47c24d3f7b3b0622e2544ae4c724eb34a3c36b4"
+    },
+    {
+      "kind": "code",
+      "path": "c1_build_pre_campaign_manifest_tests_v1.py",
+      "sha256": "5dfd2b72301ea2bfad8079c17fffc3c5cff1a04eb6c7ea0a1295557d1920547c"
+    },
+    {
+      "kind": "code",
+      "path": "c1_build_pre_campaign_manifest_v1.py",
+      "sha256": "fb763a0fce2cad4d7afc2ef5c0dc27578b2a384dc9400e99cc780f7307206588"
+    },
+    {
+      "kind": "code",
+      "path": "c1_capture_execution_environment_candidate_v1.py",
+      "sha256": "c12ed90d6890935a9957c73516e0cc22f58a3759b52959c6433df68a35bbe458"
+    },
+    {
+      "kind": "code",
+      "path": "c1_j13_runner_v4.py",
+      "sha256": "028cebdcef5378de0de7447d89346f832b58e524004dad87a1e0fbc12416133d"
+    },
+    {
+      "kind": "code",
+      "path": "c1_llm_load_check_v1.py",
+      "sha256": "5b1daf4e2936f0f510cf772dd1dc16cfc28dfb57f1d863b3972471b241f85999"
+    },
+    {
+      "kind": "code",
+      "path": "c1_nli_baseline_checks_tests_v1.py",
+      "sha256": "6c6e4fd65b9b7a766a6c35f52a94d3bf13109e0dc4326de38f2ec38254ae5cbe"
+    },
+    {
+      "kind": "code",
+      "path": "c1_nli_baseline_checks_v1.py",
+      "sha256": "3001e134129b2fb27488ef09bd8f8a84729d35712affa2a32fac38662171f429"
+    },
+    {
+      "kind": "code",
+      "path": "c1_p0_existing_8dot3_check_candidate_v1.py",
+      "sha256": "4b936425ddee16fbe1fbde9d7ac2576e58e5323a50db6ed42880b2e0aeb6495d"
+    },
+    {
+      "kind": "code",
+      "path": "c1_p0_materialize_test_inputs_v1.py",
+      "sha256": "5d71ed8005c2e43900a0f6cc642af4cfad60a0af4e3ee4cfd647ebfbe7a1cf85"
+    },
+    {
+      "kind": "code",
+      "path": "c1_p0_synthetic_tests_v1.py",
+      "sha256": "9982fc80f8f0769a584ee2f7014b415a736bf266bf788b48c8b657141a91be1e"
+    },
+    {
+      "kind": "code",
+      "path": "c1_test_runner_tests_v1.py",
+      "sha256": "fb0bae4d0c21d330f5b1d56b3edd294f1903776f95e708d10e8a2b7b90cf9a99"
+    },
+    {
+      "kind": "code",
+      "path": "c1_test_runner_v1.py",
+      "sha256": "68693111443f752a5066d7cd6b9dfad476c3aadd77eaa6086feeb9c104b5ab40"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_architecture_v7.md",
+      "sha256": "350f478c12158ec3ba876fb3b3e3d5fcf1d9b584c03522023e49b0354765fdca"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_completion_spec_v1.md",
+      "sha256": "00b2352cd8176b5da95373fd41b9d4cd7e12b76e1da8e445d0f59e75c87f2be8"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_external_artifact_contract_v6.md",
+      "sha256": "d8e0fe3d9442af5216c94c32013c0ee55dce7923b5716b1ef0adb1ca2f218ef6"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_implementation_spec_v4.txt",
+      "sha256": "4f20b797d8452e31f10f6adfb7c174616ccb5013458d8a6a549e86db38ce5077"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_numeric_fixture_contract_v2.json",
+      "sha256": "d27e45e583b9dca540ca32c0668ab7a9c58a2ef24b351ea5cd4482d921e47ca9"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_numeric_golden_payload_v1.json",
+      "sha256": "edb584c8f744f858d3be94beb2a6554fd961c0a346199a0f464273423edf481a"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_numeric_result_contract_v2.md",
+      "sha256": "5ed91bbb7bdae9da37e2a4e7e997e708dbb40bc4cc2e08790f47caeeb42b0e76"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_analysis_numeric_result_schema_v1.json",
+      "sha256": "51147b96fc081c51ca7a07bb2160b454b70e9794b9b2e6d0682760cd42bcf485"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_downstream_p0_reader_contract_v1.md",
+      "sha256": "023b72ecaf1f31764f33f9b6315dff9567fa62af6b9edec9afafb91aab982144"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_execution_amendment_v1.md",
+      "sha256": "a9eba56dde8f95e2f4bc7fa8dbe9b819c01162616d51c48242b7d2487494a0be"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_execution_environment_capture_method_v2.md",
+      "sha256": "fd3e3eb759d731e2580dc6801ce8d24f786382c056b22a659f31de4855329b50"
+    },
+    {
+      "kind": "reference",
+      "path": "protocol/c1_execution_environment_reference_schema_v1.json",
+      "sha256": "adc4d7708cf5df785bddd1a5120e9d3f04399289bbcf81b4ba117c2c60c2d2ac"
+    },
+    {
+      "kind": "reference",
+      "path": "protocol/c1_execution_environment_reference_v2.json",
+      "sha256": "d4d0538e591f95a818cf0f425498ba711dc2af9bf5e5127b591810a17c62bdc8"
+    },
+    {
+      "kind": "reference",
+      "path": "protocol/c1_j8_determinism_preflight_repeat_freeze_manifest_v1.json",
+      "sha256": "7b9bbf9774a8dd232f390a0701b686536a3071bd55ea84507c833f62da81e2ce"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_nli_baseline_checks_spec_v1.md",
+      "sha256": "18b43e2a9bb2db94cdbf4544cc8054b4feb23b9f7d170691132d2712daacb2a1"
+    },
+    {
+      "kind": "nli_encoding_reference",
+      "path": "protocol/c1_nli_encoding_reference_v1.json",
+      "sha256": "dfb5effd9bb7949cba4ebdb20e0d38207bac5449743ad393af86c21d45beb410"
+    },
+    {
+      "kind": "reference",
+      "path": "protocol/c1_p0_combined_validation_decision_candidate_v2.md",
+      "sha256": "e935f955cdb2f2b81e590b5ffbc7c2f92772e0f774cecc0f1c53f9e441d3c907"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_p0_existing_8dot3_method_candidate_v1.md",
+      "sha256": "ddda1c8462281ede2da5d50ac64ffbf409247644d91baf9e8fce98a95ed37324"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_p0_materialization_report_schema_v1.json",
+      "sha256": "6c8c386adceb5db89b25582df33fb1e1d9dcfea00c74b5a275e9260f6be10e50"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_p0_materialization_spec_v4.txt",
+      "sha256": "ba55f1c5413a10c1dbb6acb75c779c6acc4cf019dca3581bf3e1e47913b31e38"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_p0_synthetic_fixture_contract_v1.json",
+      "sha256": "a131b88e847ad0a7d14a5e8e8d4d6e7ddd8674cc4e42a24e94ae31348859b232"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_pc5_builder_completion_spec_v1.md",
+      "sha256": "0e14fdacaff212b3d869b1a38ae0ca7d39eb835f9c0d35483d5a0f28a4869723"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_pc5_builder_implementation_contract_v2.md",
+      "sha256": "62447705c0f0cb1e840b1d01fee0e612d4f18724369ee185d9a5e5bca6979338"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_completion_spec_v1.md",
+      "sha256": "963094a70fa69009327e4daed9740411854c70b54e1e7b03df4201e543e0b9d8"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_gate_payload_fixture_contract_candidate_v3.json",
+      "sha256": "1b905e8fa424e2ef1c499efaa69fe21800c1990a954f9855d52744d22309eb63"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_gate_payload_schema_candidate_v3.json",
+      "sha256": "28b3c9ef2f806e2184925ed7f1bd73561f5dd654028ed7b229efcde8da528135"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_implementation_contract_v4.md",
+      "sha256": "93a750230e26fba9196599cbf50e77478d97a8eebfbc33d788216bfdfa5a7a8e"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_ordering_fixture_contract_candidate_v3.json",
+      "sha256": "f431c49f76d5a2d7305a28e50fefe15c43db8c33d273dde608c35b00c24c2b98"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_post_load_configuration_schema_candidate_v3.json",
+      "sha256": "185c9dc719d2161903a097fefec302ec7f2359a1177982f1313dddf3ac6a005f"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_r1_binding_contract_v2.md",
+      "sha256": "b6f9d6101b3008e03c30e5f6fd4e559b372dd9f9bae7b704415c18accc80748b"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_r1_binding_table_candidate_v1.json",
+      "sha256": "bbe5f5527a1676856a885d053147298ce1268867cc1167bdd7241406b15c2c30"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_r1_binding_table_v2.json",
+      "sha256": "d441ffe7ce02b8c043355027a4a51f8fe1372d76bb559b126def0476fdef9c16"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/c1_test_runner_r1_type_correction_v1.md",
+      "sha256": "85120938a3a78227c4e408e2a13c83eee6b60c493b0e728df6fa804cf87d3e6d"
+    },
+    {
+      "kind": "specification",
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234"
+    },
+    {
+      "kind": "reference",
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/gemma2_9b_it/determinism_run_metadata.json",
+      "sha256": "5bd476485227b6c252ea596a282e019ca7e5c185050ab864ac2ba2e4f4b1a940"
+    },
+    {
+      "kind": "reference",
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/llama3.1_8b_instruct/determinism_run_metadata.json",
+      "sha256": "49a24342b2be65ed878d00a902806516f1262ed62e780ceb420bde916d7152f0"
+    },
+    {
+      "kind": "reference",
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/mistral_7b_instruct_v0.3/determinism_run_metadata.json",
+      "sha256": "83cf12484a503be5f5432b3504a7dfe304f02dcec17750aff13cb3e11e185f5e"
+    },
+    {
+      "kind": "reference",
+      "path": "results/c1_j8_determinism_preflight_v4_repeat_v1/qwen2.5_7b_instruct/determinism_run_metadata.json",
+      "sha256": "fda559eea21161c8a548f8d38e441ec6a3c2f0fd794b631900500c6f7e1199e9"
+    }
+  ],
+  "manifest_type": "c1_pre_campaign_manifest",
+  "schema_version": 1
+}

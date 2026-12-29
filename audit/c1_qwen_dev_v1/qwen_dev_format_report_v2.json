@@ -1,0 +1,262 @@
+{
+  "report_type": "c1_qwen_dev_format_parsing_validation",
+  "report_version": 2,
+  "scope": "format/parsing/compliance only; no gold labels or accuracy analysis",
+  "source_files": {
+    "qwen_dev_generation_v2.jsonl": {
+      "sha256": "84546c55076e764c126117148fa0e10889027613e244a614d740a7ac5b1657de",
+      "bytes": 1919626
+    },
+    "qwen_dev_run_metadata_v2.json": {
+      "sha256": "cdb4fdceffdb28ca37e2cd62e374cc0edad794445ef7c546f1422970f39a3dec",
+      "bytes": 9554
+    },
+    "qwen_rendered_prompt_audit_20_v2.jsonl": {
+      "sha256": "96f723ffafd2422580636d119904aecea39429c436a14a208fb6c6f477d1e594",
+      "bytes": 250096
+    }
+  },
+  "protocol_identity": {
+    "protocol_manifest_sha256": "a507c095262d64f823d6a316ec23b69b465f884351a1c962920fcca0c7e76775",
+    "runner_sha256": "ba07b5fb1fbd6b91b3c8829052171bbd60668b07e5f309641930bbfbb9112ba1",
+    "model_id": "qwen2.5_7b_instruct",
+    "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "completion_and_order_checks": {
+    "total_records": 1128,
+    "expected_total_records": 1128,
+    "records_per_condition": {
+      "H-base": 282,
+      "H-direct": 282,
+      "H-matched": 282,
+      "D-matched": 282
+    },
+    "same_282_row_ids_in_all_conditions": true,
+    "distinct_dev_row_ids": 282,
+    "ascending_row_id_within_each_condition": {
+      "H-base": true,
+      "H-direct": true,
+      "H-matched": true,
+      "D-matched": true
+    }
+  },
+  "runtime_generation_config_checks": {
+    "effective_generation_config_equals_model_generation_config_after_override": true,
+    "do_sample_after_override": false,
+    "repetition_penalty_after_override": 1.0,
+    "temperature_after_override": null,
+    "top_p_after_override": null,
+    "top_k_after_override": null,
+    "eos_token_id_after_override": [
+      151645,
+      151643
+    ],
+    "pad_token_id_after_override": 151643
+  },
+  "global_generation_checks": {
+    "finish_reason_counts": {
+      "eos": 1128
+    },
+    "terminal_eos_counts": {
+      "(True, 151645)": 1128
+    },
+    "hit_max_new_tokens_count": 0
+  },
+  "j15_frozen_rule": {
+    "unit": "model x condition",
+    "threshold": "prediction_valid_rate < 0.90",
+    "equivalent_on_282_rows": "<=253 valid or >=29 invalid",
+    "action": "diagnostic only; no post-output prompt/schema/parser/generation/backend correction; no post-hoc model exclusion"
+  },
+  "conditions": {
+    "H-base": {
+      "n": 282,
+      "prediction_valid_count": 80,
+      "prediction_invalid_count": 202,
+      "prediction_valid_rate": 0.28368794326241137,
+      "j15_high_invalid_output_flag": true,
+      "schema_compliant_count": 80,
+      "json_parse_success_count": 80,
+      "top_level_object_count": 80,
+      "fence_stripped_count": 21,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "terminal_eos_token_id_counts": {
+        "151645": 282
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 6,
+      "generated_token_count_max": 16,
+      "generated_token_count_mean": 9.319148936170214,
+      "invalid_output_first_line_top5": [
+        {
+          "text": "- \"label\": \"contradiction\"",
+          "count": 73
+        },
+        {
+          "text": "- \"label\": \"neutral\"",
+          "count": 49
+        },
+        {
+          "text": "- \"label\": contradiction",
+          "count": 41
+        },
+        {
+          "text": "- \"label\": \"ambiguous\"",
+          "count": 23
+        },
+        {
+          "text": "- \"label\": neutral",
+          "count": 6
+        }
+      ]
+    },
+    "H-direct": {
+      "n": 282,
+      "prediction_valid_count": 279,
+      "prediction_invalid_count": 3,
+      "prediction_valid_rate": 0.9893617021276596,
+      "j15_high_invalid_output_flag": false,
+      "schema_compliant_count": 279,
+      "json_parse_success_count": 279,
+      "top_level_object_count": 279,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "terminal_eos_token_id_counts": {
+        "151645": 282
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 8,
+      "generated_token_count_max": 12,
+      "generated_token_count_mean": 10.460992907801419,
+      "invalid_output_first_line_top5": [
+        {
+          "text": "- \"label\": \"neutral\"",
+          "count": 2
+        },
+        {
+          "text": "- \"label\": \"contradiction\"",
+          "count": 1
+        }
+      ]
+    },
+    "H-matched": {
+      "n": 282,
+      "prediction_valid_count": 0,
+      "prediction_invalid_count": 282,
+      "prediction_valid_rate": 0.0,
+      "j15_high_invalid_output_flag": true,
+      "schema_compliant_count": 0,
+      "json_parse_success_count": 0,
+      "top_level_object_count": 0,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "terminal_eos_token_id_counts": {
+        "151645": 282
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 22,
+      "generated_token_count_max": 69,
+      "generated_token_count_mean": 42.4645390070922,
+      "h_manipulation_applied_count": 0,
+      "assessment_within_two_sentences_count": 0,
+      "invalid_output_first_line_top5": [
+        {
+          "text": "- \"assessment\": The premise discusses Jupiter's brightness from Earth, while the hypothesis talks about Saturn's size in the Solar System. These are unrelated statements.",
+          "count": 2
+        },
+        {
+          "text": "- \"assessment\": The premise provides information about the person's academic positions, while the hypothesis discusses Aldous Huxley's publication of scripts. There is no overlap in the information provided.",
+          "count": 1
+        },
+        {
+          "text": "- \"assessment\": The premise discusses Aldous Huxley's authorship of published works, while the hypothesis mentions his publication of scripts. There is no direct information about scripts in the premise.",
+          "count": 1
+        },
+        {
+          "text": "- \"assessment\": The premise provides information about the content of a book by Aldous Huxley but does not give any information about his publication of scripts.",
+          "count": 1
+        },
+        {
+          "text": "- \"assessment\": The premise provides information about Huxley's income as a screenwriter and his actions regarding refugees, while the hypothesis discusses his script publishing. These are different aspects of his career.",
+          "count": 1
+        }
+      ]
+    },
+    "D-matched": {
+      "n": 282,
+      "prediction_valid_count": 32,
+      "prediction_invalid_count": 250,
+      "prediction_valid_rate": 0.11347517730496454,
+      "j15_high_invalid_output_flag": true,
+      "schema_compliant_count": 32,
+      "json_parse_success_count": 32,
+      "top_level_object_count": 32,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "terminal_eos_token_id_counts": {
+        "151645": 282
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 36,
+      "generated_token_count_max": 47,
+      "generated_token_count_mean": 42.94326241134752,
+      "d_rule_evaluable_count": 32,
+      "d_rule_valid_count": 32,
+      "d_manipulation_applied_count": 32,
+      "inactive_field_compliance_observed_count": 32,
+      "inactive_field_compliant_count": 27,
+      "inactive_field_noncompliant_count": 5,
+      "invalid_output_first_line_top5": [
+        {
+          "text": "- \"reference_status\": \"indeterminate\"",
+          "count": 154
+        },
+        {
+          "text": "- \"reference_status\": \"determinate\"",
+          "count": 76
+        },
+        {
+          "text": "- \"reference_status\": determinate",
+          "count": 19
+        },
+        {
+          "text": "- \"reference_status\": indeterminate",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "audit_20_checks": {
+    "record_count": 80,
+    "expected_record_count": 80,
+    "condition_counts": {
+      "H-base": 20,
+      "H-direct": 20,
+      "H-matched": 20,
+      "D-matched": 20
+    },
+    "each_condition_is_lowest_20_dev_row_ids": true,
+    "rendered_prompt_hashes_match_generation_records": true,
+    "rendered_prompt_contents_match_own_hashes": true
+  },
+  "summary": {
+    "j15_flagged_conditions": [
+      "H-base",
+      "H-matched",
+      "D-matched"
+    ],
+    "j15_not_flagged_conditions": [
+      "H-direct"
+    ],
+    "generation_runtime_integrity_pass": true
+  }
+}

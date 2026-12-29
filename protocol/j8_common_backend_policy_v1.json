@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "chat": {
+    "experiment_authored_system_message": false,
+    "single_user_message": true,
+    "use_native_chat_template": true,
+    "add_generation_prompt": true,
+    "tools": null,
+    "dynamic_template_values": "must_be_frozen_per_model_in_J11",
+    "rendered_prompt_sha256_per_row_condition": true,
+    "full_rendered_prompt_audit_sample": "20_lowest_dev_row_ids"
+  },
+  "tokenization": {
+    "render_first_with_apply_chat_template_tokenize_false": true,
+    "tokenize_rendered_text_with_add_special_tokens": false,
+    "double_special_token_insertion_forbidden": true
+  },
+  "generation": {
+    "construction": "new_GenerationConfig_from_scratch",
+    "do_sample": false,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "max_new_tokens": 256,
+    "min_new_tokens": null,
+    "temperature": "not_passed",
+    "top_p": "not_passed",
+    "top_k": "not_passed",
+    "repetition_penalty": 1.0,
+    "use_cache": true,
+    "eos_token_id": "copy_native_exactly",
+    "pad_token_id_resolution": [
+      "native_generation_config_pad_token_id",
+      "tokenizer_pad_token_id",
+      "first_native_eos_token_id"
+    ],
+    "automatic_rerun_on_truncation": false
+  },
+  "finish_reason": {
+    "priority": [
+      "eos",
+      "max_new_tokens",
+      "other"
+    ],
+    "eos_checked_before_length_limit": true
+  },
+  "runtime": {
+    "batch_size": 1,
+    "model_eval": true,
+    "torch_inference_mode": true,
+    "shared_conversation_state": false,
+    "padding_batching": false,
+    "row_order": "ascending_row_id_within_each_condition",
+    "seed": 20260928,
+    "torch_use_deterministic_algorithms": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "attention_implementation": "explicit_per_model_and_frozen_in_J11"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "torch.bfloat16",
+    "bnb_4bit_quant_storage": "torch.uint8",
+    "non_quantized_module_dtype": "torch.bfloat16",
+    "device_map": {
+      "": 0
+    },
+    "cpu_offload": false,
+    "silent_precision_fallback": false
+  },
+  "determinism_preflight": {
+    "run_only_after_J1_through_J12_frozen": true,
+    "dev_rows": "20_lowest_row_ids",
+    "conditions": [
+      "H-base",
+      "H-direct",
+      "H-matched",
+      "D-matched"
+    ],
+    "runs_per_case": 2,
+    "comparison": "raw_output_exact_character_match",
+    "report_identical_percentage_per_model": true,
+    "automatic_backend_change_if_below_100_percent": false
+  }
+}

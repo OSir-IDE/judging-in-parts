@@ -1,0 +1,60 @@
+D-rule v1 specification
+
+Evaluation order
+1. Parse and validate reference_status first.
+2. If reference_status is missing or outside its frozen vocabulary, D-rule is not evaluated. This is a J7 schema/parsing failure, not D_rule=invalid.
+3. Parse and validate the remaining required fields. Missing or out-of-vocabulary values are likewise J7 schema/parsing failures.
+4. Once all fields are parseable and in vocabulary, apply the branch selected by reference_status.
+
+Branch: reference_status = determinate
+Active field:
+- relation_if_reference_is_determinate
+
+Mapping:
+- supports -> entailment
+- contradicts -> contradiction
+- neither -> neutral
+- not_applicable -> invalid
+
+Inactive field:
+- relevant_under_some_plausible_resolution
+
+The inactive field is ignored by the D-rule regardless of its allowed enum value.
+Its use is nevertheless recorded separately as a compliance outcome.
+The compliant inactive value in this branch is not_applicable.
+
+Branch: reference_status = indeterminate
+Active field:
+- relevant_under_some_plausible_resolution
+
+Mapping:
+- yes -> ambiguous
+- no -> neutral
+- not_applicable -> invalid
+
+Inactive field:
+- relation_if_reference_is_determinate
+
+The inactive field is ignored by the D-rule regardless of its allowed enum value.
+Its use is nevertheless recorded separately as a compliance outcome.
+The compliant inactive value in this branch is not_applicable.
+
+Truth-table completeness
+Allowed-enum combinations: 24
+Valid D-rule combinations: 17
+D_rule=invalid combinations: 7
+
+Compliance reporting
+Report inactive-field compliance separately by branch/field:
+- when reference_status=determinate, report whether relevant_under_some_plausible_resolution is not_applicable;
+- when reference_status=indeterminate, report whether relation_if_reference_is_determinate is not_applicable.
+
+Inactive-field noncompliance does not alter, repair, invalidate, or discard the D-rule result.
+
+Guideline 5 caveat
+The D-rule implements the general label definitions and Guideline 6.
+It does not separately implement Guideline 5 (personal surnames).
+Disagreement between the model's final label and D-rule on surname cases may therefore partly reflect the already documented Guideline 5/6 tension rather than model self-inconsistency alone.
+
+Interpretation
+The intermediate fields are an operational decomposition of the final RefNLI judgment and are not treated as measurements independent of the final label.

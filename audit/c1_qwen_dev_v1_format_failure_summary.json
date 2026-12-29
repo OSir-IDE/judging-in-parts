@@ -1,0 +1,79 @@
+{
+  "artifact_type": "c1_qwen_dev_v1_format_validation_failure_summary",
+  "created_after_qwen_dev_generation": true,
+  "contains_gold_labels": false,
+  "contains_accuracy_metrics": false,
+  "contains_model_label_values": false,
+  "purpose": "format-only protocol audit",
+  "source_files": {
+    "results\\c1_j13_qwen_dev_v2\\qwen_dev_generation_v2.jsonl": {
+      "sha256": "84546c55076e764c126117148fa0e10889027613e244a614d740a7ac5b1657de",
+      "bytes": 1919626
+    },
+    "results\\c1_j13_qwen_dev_v2\\qwen_dev_run_metadata_v2.json": {
+      "sha256": "cdb4fdceffdb28ca37e2cd62e374cc0edad794445ef7c546f1422970f39a3dec",
+      "bytes": 9554
+    },
+    "results\\c1_j13_qwen_dev_v2\\qwen_rendered_prompt_audit_20_v2.jsonl": {
+      "sha256": "96f723ffafd2422580636d119904aecea39429c436a14a208fb6c6f477d1e594",
+      "bytes": 250096
+    }
+  },
+  "total_records": 1128,
+  "total_invalid": 737,
+  "total_valid": 391,
+  "all_invalid_outputs_start_dash_space": true,
+  "all_generations_finish_eos": true,
+  "max_new_tokens_hits": 0,
+  "conditions": {
+    "H-base": {
+      "n": 282,
+      "prediction_valid_count": 80,
+      "prediction_invalid_count": 202,
+      "prediction_valid_rate": 0.28368794326241137,
+      "invalid_outputs_starting_dash_space": 202,
+      "all_invalid_outputs_start_dash_space": true,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "hit_max_new_tokens_count": 0
+    },
+    "H-direct": {
+      "n": 282,
+      "prediction_valid_count": 279,
+      "prediction_invalid_count": 3,
+      "prediction_valid_rate": 0.9893617021276596,
+      "invalid_outputs_starting_dash_space": 3,
+      "all_invalid_outputs_start_dash_space": true,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "hit_max_new_tokens_count": 0
+    },
+    "H-matched": {
+      "n": 282,
+      "prediction_valid_count": 0,
+      "prediction_invalid_count": 282,
+      "prediction_valid_rate": 0.0,
+      "invalid_outputs_starting_dash_space": 282,
+      "all_invalid_outputs_start_dash_space": true,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "hit_max_new_tokens_count": 0
+    },
+    "D-matched": {
+      "n": 282,
+      "prediction_valid_count": 32,
+      "prediction_invalid_count": 250,
+      "prediction_valid_rate": 0.11347517730496454,
+      "invalid_outputs_starting_dash_space": 250,
+      "all_invalid_outputs_start_dash_space": true,
+      "finish_reason_counts": {
+        "eos": 282
+      },
+      "hit_max_new_tokens_count": 0
+    }
+  },
+  "diagnostic_interpretation": "All malformed outputs begin with '- '. This surface form is consistent with the bullet-list presentation used in the frozen output-schema instructions. This audit records output form only."
+}

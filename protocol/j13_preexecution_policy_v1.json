@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "status": "frozen_before_any_c1_model_output",
+  "parent_preoutput_checkpoint": "911cd1c",
+  "generated_tokens": {
+    "slice": "full_sequence[input_length:]",
+    "save_raw_generated_token_ids": true,
+    "terminal_eos": {
+      "remove_before_decode_only_if_final_token_is_native_eos": true,
+      "remove_exactly_one_terminal_token": true,
+      "remove_other_special_tokens": false
+    }
+  },
+  "decode": {
+    "skip_special_tokens": false,
+    "clean_up_tokenization_spaces": false,
+    "input_tokens_included": false
+  },
+  "finish_reason": {
+    "allowed": [
+      "eos",
+      "max_new_tokens",
+      "other"
+    ],
+    "precedence": [
+      "eos",
+      "max_new_tokens",
+      "other"
+    ],
+    "length_label_forbidden": true
+  },
+  "bos_guardrail": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "count": 0,
+      "must_be_at_start": false
+    },
+    "meta-llama/Llama-3.1-8B-Instruct": {
+      "count": 1,
+      "must_be_at_start": true
+    },
+    "google/gemma-2-9b-it": {
+      "count": 1,
+      "must_be_at_start": true
+    },
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+      "count": 1,
+      "must_be_at_start": true
+    },
+    "auto_repair": false
+  },
+  "turn_ending_eos_guardrail": {
+    "Qwen/Qwen2.5-7B-Instruct": "<|im_end|>",
+    "meta-llama/Llama-3.1-8B-Instruct": "<|eot_id|>",
+    "google/gemma-2-9b-it": "<end_of_turn>",
+    "mistralai/Mistral-7B-Instruct-v0.3": "</s>",
+    "resolved_id_must_be_in_native_eos_list": true,
+    "auto_add_to_eos_forbidden": true,
+    "failure_action": "stop_before_any_model_output"
+  },
+  "resume": {
+    "reuse_completed_rows": true,
+    "regenerate_completed_rows_automatically": false,
+    "rerender_and_verify_saved_prompt_sha256": true,
+    "hash_mismatch_action": "stop"
+  },
+  "dry_run": {
+    "model_weights_loaded": false,
+    "tokenizers_loaded": true,
+    "generation_performed": false,
+    "expected_dev_rows": 282,
+    "one_visual_prompt_per_model_condition": "lowest_dev_row_id",
+    "gold_metrics_forbidden": true,
+    "tokenization": {
+      "add_special_tokens": false,
+      "truncation": false
+    },
+    "context_window_check": "prompt_tokens + max_new_tokens <= model_context_limit",
+    "context_window_failure_action": "stop_before_any_model_output",
+    "parser_tests_required": true,
+    "decode_finish_reason_synthetic_tests_required": true
+  },
+  "test_isolation": {
+    "test_path_in_runner_source_forbidden": true,
+    "test_content_access": false,
+    "gold_access": false
+  },
+  "post_dev_change_policy": {
+    "parsing_only_bug": {
+      "regenerate_model_output": false,
+      "reanalyse_preserved_tokens": true,
+      "preserve_old_and_new_parsing": true
+    },
+    "format_prompt_change": {
+      "version_prompt_artifacts": true,
+      "new_manifest": true,
+      "preserve_old_dev_outputs": true,
+      "rerun_all_affected_condition_rows": true
+    },
+    "substantive_change_after_dev_observation": {
+      "classification": "protocol_deviation",
+      "document_in_decisions": true,
+      "report_in_paper": true,
+      "report_motivation_and_observation": true
+    }
+  },
+  "fail_closed": true,
+  "authority": {
+    "txt_is_authoritative": true,
+    "json_is_machine_readable_subset": true,
+    "divergence_action": "stop_until_reconciled"
+  }
+}

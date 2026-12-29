@@ -1,0 +1,3 @@
+Return exactly one JSON object and no other text.
+Use exactly this key:
+- "label": one of "ambiguous", "neutral", "contradiction", "entailment"

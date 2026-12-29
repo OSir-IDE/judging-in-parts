@@ -1,0 +1,6 @@
+Return exactly one JSON object and no other text.
+Use exactly these keys in this order:
+- "reference_status": one of "determinate", "indeterminate"
+- "relation_if_reference_is_determinate": one of "supports", "contradicts", "neither", "not_applicable"
+- "relevant_under_some_plausible_resolution": one of "yes", "no", "not_applicable"
+- "label": one of "ambiguous", "neutral", "contradiction", "entailment"

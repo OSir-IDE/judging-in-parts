@@ -1,0 +1,109 @@
+{
+  "environment": {
+    "numpy_version": "2.5.2",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "pointer_bits": 64,
+    "python_implementation": "CPython",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "finished_utc": "2026-12-26T19:40:38Z",
+  "generation_performed": false,
+  "gold_accessed": false,
+  "models": [
+    {
+      "equal": true,
+      "expected_sha256": "ea9955fc730c37d923004b12264285b4d7d6bd20163d7d59b7243706001c22b9",
+      "model_id": "qwen2.5_7b_instruct",
+      "observed_sha256": "ea9955fc730c37d923004b12264285b4d7d6bd20163d7d59b7243706001c22b9",
+      "unusual_types": [
+        {
+          "location": "/bitsandbytes_config/quant_method",
+          "type": "transformers.utils.quantization_config.QuantizationMethod"
+        },
+        {
+          "location": "/model_runtime/pytorch",
+          "type": "torch.torch_version.TorchVersion"
+        }
+      ],
+      "unusual_types_after_correction": []
+    },
+    {
+      "equal": true,
+      "expected_sha256": "b5ac197e6dc81a7ac2d7c44b4af651b700c46699be42583c5a750a9463184656",
+      "model_id": "llama3.1_8b_instruct",
+      "observed_sha256": "b5ac197e6dc81a7ac2d7c44b4af651b700c46699be42583c5a750a9463184656",
+      "unusual_types": [
+        {
+          "location": "/bitsandbytes_config/quant_method",
+          "type": "transformers.utils.quantization_config.QuantizationMethod"
+        },
+        {
+          "location": "/model_runtime/pytorch",
+          "type": "torch.torch_version.TorchVersion"
+        }
+      ],
+      "unusual_types_after_correction": []
+    },
+    {
+      "equal": true,
+      "expected_sha256": "582be1b9e996add8ea2468a30d75cb2312a1e083028f62a82894c7e97d4e10cd",
+      "model_id": "gemma2_9b_it",
+      "observed_sha256": "582be1b9e996add8ea2468a30d75cb2312a1e083028f62a82894c7e97d4e10cd",
+      "unusual_types": [
+        {
+          "location": "/bitsandbytes_config/quant_method",
+          "type": "transformers.utils.quantization_config.QuantizationMethod"
+        },
+        {
+          "location": "/model_runtime/pytorch",
+          "type": "torch.torch_version.TorchVersion"
+        }
+      ],
+      "unusual_types_after_correction": []
+    },
+    {
+      "equal": true,
+      "expected_sha256": "c4fff8be95253c6c42c110e9c4d8c560e9e2f283a70528e27f32d099d249e6ff",
+      "model_id": "mistral_7b_instruct_v0.3",
+      "observed_sha256": "c4fff8be95253c6c42c110e9c4d8c560e9e2f283a70528e27f32d099d249e6ff",
+      "unusual_types": [
+        {
+          "location": "/bitsandbytes_config/quant_method",
+          "type": "transformers.utils.quantization_config.QuantizationMethod"
+        },
+        {
+          "location": "/model_runtime/pytorch",
+          "type": "torch.torch_version.TorchVersion"
+        }
+      ],
+      "unusual_types_after_correction": []
+    }
+  ],
+  "report_type": "c1_llm_load_check",
+  "runner_sha256": "b7c904ce5664bd723a2b4a665d17a0ae8006aadd47d2129c6576ff2aec4288ff",
+  "runtime": {
+    "accelerate": "1.15.0",
+    "bf16_supported": true,
+    "bitsandbytes": "0.50.2",
+    "cuda_matmul_allow_tf32": false,
+    "cuda_runtime": "13.0",
+    "cudnn_allow_tf32": false,
+    "deterministic_algorithms": false,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "gpu_driver": "616.56",
+    "python": "3.14.4",
+    "pytorch": "2.14.0+cu130",
+    "seed": 20260928,
+    "tokenizers": "0.23.2",
+    "transformers": "5.17.0"
+  },
+  "schema_version": 1,
+  "script_sha256": "5b1daf4e2936f0f510cf772dd1dc16cfc28dfb57f1d863b3972471b241f85999",
+  "started_utc": "2026-12-26T19:39:13Z",
+  "status": "passed",
+  "test_input_read": false
+}

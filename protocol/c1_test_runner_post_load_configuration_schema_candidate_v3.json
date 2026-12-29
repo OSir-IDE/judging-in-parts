@@ -1,0 +1,106 @@
+{
+  "$id": "urn:c1:test-runner:post-load:3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "equal": {
+      "const": true,
+      "type": "boolean"
+    },
+    "expected_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "model_id": {
+      "minLength": 1,
+      "not": {
+        "anyOf": [
+          {
+            "pattern": "\\.\\."
+          },
+          {
+            "pattern": "\\.$"
+          },
+          {
+            "pattern": "[^a-z0-9_.]"
+          }
+        ]
+      },
+      "pattern": "^[a-z0-9][a-z0-9_.]*$",
+      "type": "string"
+    },
+    "observed_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "pc5_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "P4",
+        "P5"
+      ]
+    },
+    "report_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "runner_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "segment": {
+      "maximum": 9999,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "json_pointer"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "report_version",
+    "segment",
+    "phase",
+    "model_id",
+    "runner_sha256",
+    "pc5_sha256",
+    "source",
+    "expected_sha256",
+    "observed_sha256",
+    "equal"
+  ],
+  "title": "C1 post-load effective configuration report v3 CANDIDATE",
+  "type": "object"
+}

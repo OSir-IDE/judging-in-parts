@@ -1,0 +1,104 @@
+{
+  "alias_pairs_tested": 3,
+  "baseline_report_sha256": "751f600bb3d731e9b9b0204135dccf71270071c06aacd70a5e2fe013f9a9eeb1",
+  "campaign_authorized": false,
+  "candidate_directories_enumerated": false,
+  "candidate_slots": 6,
+  "content_reads": [
+    "verified_tool",
+    "baseline_report",
+    "gitattributes",
+    "script_self"
+  ],
+  "coverage": "verified tool pathname functions only",
+  "end_to_end_short_name_materialization_tested": false,
+  "gitattributes_sha256": "459da880b2b9f93f8777b7be3453d807609e6bdc5fd2ac8dc0e4affbe7d7107e",
+  "os_name": "nt",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_isolated": true,
+  "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "real_sources_accessed": false,
+  "report_type": "c1_p0_existing_8dot3_complementary_validation",
+  "report_version": 1,
+  "results": [
+    {
+      "checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      },
+      "environment_value_was_short_form": false,
+      "passed": true,
+      "slot": "program_files",
+      "state": "ALIAS_FOUND",
+      "swapcase_checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      }
+    },
+    {
+      "checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      },
+      "environment_value_was_short_form": false,
+      "passed": true,
+      "slot": "program_files_x86",
+      "state": "ALIAS_FOUND",
+      "swapcase_checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      }
+    },
+    {
+      "environment_value_was_short_form": false,
+      "slot": "user_profile",
+      "state": "NO_DISTINCT_SHORT_FORM"
+    },
+    {
+      "environment_value_was_short_form": false,
+      "slot": "temp",
+      "state": "NO_DISTINCT_SHORT_FORM"
+    },
+    {
+      "environment_value_was_short_form": false,
+      "slot": "local_appdata",
+      "state": "NO_DISTINCT_SHORT_FORM"
+    },
+    {
+      "checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      },
+      "environment_value_was_short_form": false,
+      "passed": true,
+      "slot": "project_root",
+      "state": "ALIAS_FOUND",
+      "swapcase_checks": {
+        "canonical_equal": true,
+        "long_child_within_short": true,
+        "negative_sibling_outside": true,
+        "same_path": true,
+        "short_child_within_long": true
+      }
+    }
+  ],
+  "script_sha256": "4b936425ddee16fbe1fbde9d7ac2576e58e5323a50db6ed42880b2e0aeb6495d",
+  "status": "ALIAS_CASE_VERIFIED",
+  "tool_sha256": "5d71ed8005c2e43900a0f6cc642af4cfad60a0af4e3ee4cfd647ebfbe7a1cf85",
+  "volume_configuration_changed": false
+}

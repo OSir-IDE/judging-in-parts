@@ -1,0 +1,61 @@
+{
+  "report_type": "c1_split_structure_reconnaissance_operator_evidence",
+  "report_version": 1,
+  "status": "EVIDENCE_PENDING_FREEZE",
+  "creation_date": "2026-10-08",
+  "provenance": {
+    "basis": "Operator console output previously supplied in this conversation",
+    "transcription_only": true,
+    "check_rerun_to_prepare_report": false,
+    "locked_sources_read_to_prepare_report": false,
+    "independent_recalculation_by_report_writer": false,
+    "script_identity_verified_on_available_script_copy": true,
+    "limitation": "Transcript establishes structural key paths/types, not their unseen scalar values; group_id correspondence is separately established by frozen D2 evidence."
+  },
+  "script": {
+    "path": "c1_split_structure_recon_candidate_v2.py",
+    "sha256": "f529359c17ac9a22e06701276c6fcb30fac824124f11062fa8a268e378694f73"
+  },
+  "source_hash_references": {
+    "split": "06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2",
+    "split_manifest": "4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d"
+  },
+  "operator_console_output": [
+    "hash_check: PASS",
+    "split.headers: ['row_id', 'group_id', 'split', 'label', 'source', 'exact_record_hash'] (verified)",
+    "split.total_rows: 1143",
+    "split.distinct_split_values: 2",
+    "split.value dev: rows=282 distinct_group_ids=38 empty_group_id_rows=0",
+    "split.value test: rows=861 distinct_group_ids=114 empty_group_id_rows=0",
+    "split.group_ids_in_more_than_one_split: 0",
+    "split.distinct_group_ids_total: 152",
+    "manifest.path $: objectx1",
+    "manifest.path $.dataset: objectx1",
+    "manifest.path $.dataset.rows: intx1",
+    "manifest.path $.dev: objectx1",
+    "manifest.path $.dev.groups: intx1",
+    "manifest.path $.dev.label_counts: objectx1",
+    "manifest.path $.dev.label_counts.ambiguous: intx1",
+    "manifest.path $.dev.label_counts.contradiction: intx1",
+    "manifest.path $.dev.label_counts.entailment: intx1",
+    "manifest.path $.dev.label_counts.neutral: intx1",
+    "manifest.path $.dev.rows: intx1",
+    "manifest.path $.grouping: objectx1",
+    "manifest.path $.grouping.components: intx1",
+    "manifest.path $.test: objectx1",
+    "manifest.path $.test.groups: intx1",
+    "manifest.path $.test.label_counts: objectx1",
+    "manifest.path $.test.label_counts.ambiguous: intx1",
+    "manifest.path $.test.label_counts.contradiction: intx1",
+    "manifest.path $.test.label_counts.entailment: intx1",
+    "manifest.path $.test.label_counts.neutral: intx1",
+    "manifest.path $.test.rows: intx1",
+    "manifest.unknown $.<unknown_key>: keys_obscured=3 descendant_types=boolx5, intx6, objectx3, strx2 | object_keys min=2 max=6",
+    "manifest.unknown $.dataset.<unknown_key>: keys_obscured=2 descendant_types=strx2",
+    "manifest.unknown $.dev.<unknown_key>: keys_obscured=3 descendant_types=floatx5, intx7, objectx2 | object_keys min=4 max=7",
+    "manifest.unknown $.grouping.<unknown_key>: keys_obscured=8 descendant_types=floatx1, intx6, strx1",
+    "manifest.unknown $.test.<unknown_key>: keys_obscured=3 descendant_types=floatx5, intx7, objectx2 | object_keys min=4 max=7",
+    "RESULT: COMPLETED (structure only; group_id correspondence not assessed)",
+    "Exit code: 0"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "report_type": "c1_group_id_correspondence_validation",
+  "report_version": 1,
+  "status": "PASS_PENDING_FREEZE",
+  "execution_date": "2026-10-05",
+  "evidence_source": "operator_console_output",
+  "independent_source_recalculation_by_report_writer": false,
+  "script_path": "c1_group_id_correspondence_check_candidate_v2.py",
+  "script_sha256": "bd4e251435a609e89a6132bc605dc060f5c1e8b4c54d6a83e4ffa325697f03c4",
+  "source_head_commit": "c2f0138a419502f4fb13db527a92ee511d4d6c5c",
+  "locked_source_hash_checks_passed": true,
+  "locked_source_sha256": {
+    "dataset": "7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4",
+    "split": "06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2",
+    "split_manifest": "4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d"
+  },
+  "normalization": {
+    "unicode": "NFKC",
+    "whitespace": "split_then_join_single_space",
+    "strip_leading_trailing": true,
+    "lowercase": false
+  },
+  "split": {
+    "dev": {
+      "rows": 282,
+      "group_ids": 38,
+      "matches_expected": true
+    },
+    "test": {
+      "rows": 861,
+      "group_ids": 114,
+      "matches_expected": true
+    },
+    "rows_with_other_split_values": 0,
+    "group_ids_in_more_than_one_split": 0,
+    "integrity_ok": true
+  },
+  "primary_normalized": {
+    "components": 152,
+    "group_ids": 152,
+    "components_mapping_to_more_than_one_group_id": 0,
+    "group_ids_mapping_to_more_than_one_component": 0,
+    "equivalent": true,
+    "components_spanning_more_than_one_split": 0,
+    "component_size_median": 7.0,
+    "component_size_max": 15,
+    "components_with_more_than_one_hypothesis": 3
+  },
+  "diagnostic_raw": {
+    "components": 152,
+    "group_ids": 152,
+    "components_mapping_to_more_than_one_group_id": 0,
+    "group_ids_mapping_to_more_than_one_component": 0,
+    "equivalent": true,
+    "determines_pass": false
+  },
+  "result": "PASS",
+  "exit_code": 0,
+  "group_id_meaning": "frozen_connected_component_identifier",
+  "safety": {
+    "operator_execution": true,
+    "locked_sources_technically_read": true,
+    "gold_used_or_exported": false,
+    "predictions_performed": false,
+    "split_modified": false,
+    "row_level_information_exported": false,
+    "check_rerun_for_report_creation": false
+  }
+}

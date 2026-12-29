@@ -1,0 +1,213 @@
+J12 prompt and protocol cryptographic manifest v1
+
+Protocol parent Git checkpoint: fe8b3aac6d96bff02085090c1fcde3d8443ec6be
+
+Hash algorithm: SHA-256
+
+No test content or gold labels are opened by J12.
+
+1. Prompt derivation integrity
+
+The frozen prompt-body file was verified byte-for-byte to equal the frozen RefNLI model instructions after removing only the title line and the single following blank line.
+
+The Premise/Hypothesis block embedded at the end of H-base was verified byte-for-byte to equal protocol/input_block_v1.txt.
+
+2. Exact assembled user-prompt templates
+
+H-base
+Path: protocol/j12_assembled_h_base_template_v1.txt
+SHA-256: 7c59116a8422879eec805d8f6bf523f13d9a382b44f748fd37027c1c7a2ee3a6
+Bytes: 451
+
+H-direct
+Path: protocol/j12_assembled_h_direct_template_v1.txt
+SHA-256: 15244849e2062e091957f3d43bada2cde5d33e7c16ef5841a8afef3d4b7f47a2
+Bytes: 2763
+
+H-matched
+Path: protocol/j12_assembled_h_matched_template_v1.txt
+SHA-256: 524de3078d7033f04b91b6e79f6aaeda30349b67e8577f0bd3da6f31257475ab
+Bytes: 2940
+
+D-matched
+Path: protocol/j12_assembled_d_matched_template_v1.txt
+SHA-256: 345abc4636b3febd439f2c86fdc08d2f114a7600bf4511b1828aacb0ad591fc4
+Bytes: 3800
+
+D-rule has no independent model prompt; it is a deterministic derivation from D-matched intermediate fields.
+
+The four assembled files are exact USER-message contents before row substitution and before application of each model's native chat template.
+
+Assembly uses exactly one blank line between frozen components.
+
+Each assembled prompt contains exactly one {premise} and exactly one {hypothesis} placeholder.
+
+Runtime row substitution uses literal str.replace and is fail-closed under the J7 rules.
+
+3. Frozen protocol/input file hashes
+
+.gitattributes
+SHA-256: 459da880b2b9f93f8777b7be3453d807609e6bdc5fd2ac8dc0e4affbe7d7107e
+Bytes: 290
+
+data/refnli_c1/refnli_dev_inputs.jsonl
+SHA-256: cd2dbc669cf3da4ae3d53cd9d4f4fb6420e3c81cc6953d3f8cfdefae0c02b551
+Bytes: 82801
+
+protocol/d_matched_instruction_v1.txt
+SHA-256: 6a84da82674ef6bd3c14381965214c93e92c482f3e4dc841cc19399171fda422
+Bytes: 802
+
+protocol/d_rule_spec_v1.txt
+SHA-256: b6e4bc84599a6045ff6699ef5780c80d701da336c3cfdcfe743de4d52dd285e5
+Bytes: 2427
+
+protocol/d_rule_truth_table_v1.csv
+SHA-256: c98d69d7a542e9c77c5a5dcc34193ef1c612837d21a86723e7569694d8a72000
+Bytes: 3283
+
+protocol/h_base_semantic_v1.txt
+SHA-256: 9a82968b61a8969d831d91a69d4953e4e4a76d9f9183a6ea5f316ae3790a38ef
+Bytes: 306
+
+protocol/h_direct_instruction_v1.txt
+SHA-256: 709426fd7f3ed0be56077fd230e5b3ea36537bcfd9e7aa6b4e142fec07cbcb66
+Bytes: 28
+
+protocol/h_matched_instruction_v1.txt
+SHA-256: 378ee39d884e5c6bf3aab23f307af88f7c3ddc756cf972879fb39081190d575c
+Bytes: 166
+
+protocol/input_block_v1.txt
+SHA-256: f1b905d0a88deb42b1dc11340830a4f33e1cfa022e5de7b22db17c62601b5007
+Bytes: 45
+
+protocol/j10_bootstrap_component_indices_v1.npy
+SHA-256: ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918
+Bytes: 11400128
+
+protocol/j10_cluster_bootstrap_spec_v1.txt
+SHA-256: 397cb9aa85b2ce30eb32d1717eb65b984ebdf804b58b36928b41030e9b3c073d
+Bytes: 11227
+
+protocol/j10_inference_policy_v1.json
+SHA-256: 3dc5dfc733b4218a10604fff9aef0cfefdb22353aa29de2c9f567c2e4e16a022
+Bytes: 3202
+
+protocol/j11_primary_model_set_backend_policy_v2.json
+SHA-256: 26e45a6a1746aca0f4d21aa0040d83f9f687d1b7778d29a5bf68f315b18f02fe
+Bytes: 12185
+
+protocol/j11_primary_model_set_backend_spec_v2.txt
+SHA-256: 21419166f26461bc1a5761c288b6588745b4d4debff13ca8686386c81694d4c4
+Bytes: 7701
+
+protocol/j7_output_parsing_assembly_spec_v1.txt
+SHA-256: b740e6dbf0ab4ea1f9a826b6ede474e47d558712d1440effd327aaf8ef9d4e01
+Bytes: 9552
+
+protocol/j8_common_backend_policy_v1.json
+SHA-256: e639f76e60c3cb67b846c4c93db37664b95955d7a1237d1de7a8fb62c5e0b146
+Bytes: 2555
+
+protocol/j8_execution_backend_spec_v1.txt
+SHA-256: 2f7b12f6dec89bff7e87f534e9b8ccb13598c6f2ea28a7691a71d22d8ef2dc27
+Bytes: 11999
+
+protocol/j9_endpoint_policy_v1.json
+SHA-256: a396dda4487c5b9c058545024c42c0afbb1aa00a3768a8b40e187e6a21eba983
+Bytes: 4344
+
+protocol/j9_primary_endpoint_spec_v1.txt
+SHA-256: a3b97d2f0e6ed84c1fb1014170f65820c0cece3ec76909a00cb19b403beb93d8
+Bytes: 10202
+
+protocol/output_schema_d_matched_v1.txt
+SHA-256: 32730b5b63332fbc0726add678637a7fc823574f1ce5f28b64f29d923addb99f
+Bytes: 407
+
+protocol/output_schema_direct_v1.txt
+SHA-256: c0425faa407e848dd07205a5f5f6bb994439283a942647c11660616f665cd061
+Bytes: 144
+
+protocol/output_schema_h_matched_v1.txt
+SHA-256: f42ead1e1e0c045f7551b28d8fa3079bbe497e7b3e9d0a567c08d552af05636a
+Bytes: 183
+
+protocol/refnli_model_instructions_prompt_body_v1.txt
+SHA-256: b5a215892cbd34bf14b1c65142632166919eddba3d65cd7d0218ee50a81c5a46
+Bytes: 2543
+
+protocol/refnli_model_instructions_v1.txt
+SHA-256: 1751dedbcfc07f9178bd372323aec6cfeb66c95b25db70b8dfdf7a7e88c43205
+Bytes: 2581
+
+4. Native chat-template identities
+
+qwen2.5_7b_instruct
+Repository: Qwen/Qwen2.5-7B-Instruct
+Revision: a09a35458c702b33eeacc393d103063234e8bc28
+Chat-template SHA-256: cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+Characters: 2507
+
+llama3.1_8b_instruct
+Repository: meta-llama/Llama-3.1-8B-Instruct
+Revision: 0e9e39f249a16976918f6564b8830bc894c89659
+Chat-template SHA-256: e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65
+Characters: 4614
+date_string runtime override: forbidden
+native default date_string: 26 Jul 2024
+
+gemma2_9b_it
+Repository: google/gemma-2-9b-it
+Revision: 11c9b309abf73637e4b6f9a3fa1e92e615547819
+Chat-template SHA-256: ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6
+Characters: 591
+attention implementation: eager
+
+mistral_7b_instruct_v0.3
+Repository: mistralai/Mistral-7B-Instruct-v0.3
+Revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+Chat-template SHA-256: e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826
+Characters: 3959
+
+5. Line-ending and binary integrity
+
+.gitattributes is included in the J12 manifest.
+
+Frozen protocol text formats are explicitly checked out with LF where specified by repository attributes.
+
+Binary model/analysis artifacts including .npy are explicitly marked binary and are excluded from Git line-ending conversion.
+
+The J6 d_rule_truth_table_v1.csv authoritative frozen hash is c98d69d7a542e9c77c5a5dcc34193ef1c612837d21a86723e7569694d8a72000.
+
+The historical 8cf0e5a071a568f94fe7e534e5374bed6ea0820c9965618de6694c1134080a9c hash was demonstrated before the J12 parent checkpoint to differ only by CRLF serialization.
+
+6. External locked hash references
+
+The following values are recorded only as previously frozen hashes. J12 does not open the locked dataset, split, gold labels, or source files.
+
+refnli_dataset_sha256: 7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4
+refnli_split_sha256: 06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2
+refnli_split_manifest_sha256: 4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d
+annotation_guidelines_raw_sha256: 3a08a9ffed7324f0734b30c290b58ae7a3018a0a95616d10cd08a6c195945185
+annotation_guidelines_raw_to_model_diff_sha256: dee556593fd6bc3e1720520903b2912d6fb142db5f72ec0ee752bacf88ede449
+annotation_guidelines_transformation_notes_sha256: d9c84416234d15bb2dc0d1a5cb6d9111a7b4e5ef1c798e483d624ba8148c3f2a
+
+7. Runtime rendered-prompt boundary
+
+At execution, each substituted user prompt is wrapped with the frozen model-native chat template using one user message and add_generation_prompt=True.
+
+The rendered string is then tokenized with add_special_tokens=False.
+
+The exact rendered prompt string for every row x condition must be SHA-256 hashed and logged under J8.
+
+J12 hashes the pre-chat-template user-content templates; J11 hashes the native model chat templates; J8 requires final per-row rendered prompt hashes.
+
+8. Superseded/excluded artifacts
+
+J11 v1 files are intermediate pre-freeze artifacts and are excluded.
+
+DECISIONS.md is not included in the manifest because registering J12 necessarily changes DECISIONS.md.
+
+Backup files are not part of the frozen protocol.

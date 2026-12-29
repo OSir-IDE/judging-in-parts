@@ -1,0 +1,59 @@
+{
+  "manifest_version": 1,
+  "status": "FROZEN",
+  "freeze_effective_when": "Specification, evidence, manifest and decision committed together",
+  "source_head_commit": "af151d66e17b389dbc210c3387f8cb40ce842800",
+  "artifact_count": 2,
+  "artifacts": [
+    {
+      "path": "protocol/c1_p0_materialization_spec_v4.txt",
+      "sha256": "ba55f1c5413a10c1dbb6acb75c779c6acc4cf019dca3581bf3e1e47913b31e38",
+      "bytes": 28721,
+      "lines": 482
+    },
+    {
+      "path": "audit/c1_split_structure_recon_validation_v2.json",
+      "sha256": "9bec69974a3b892a74a62e5f8fc31ea11596e601ce81c7226843755e0030dfe7",
+      "bytes": 3235,
+      "lines": 61
+    }
+  ],
+  "previously_frozen_references": [
+    {
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234",
+      "bytes": 56468,
+      "lines": 1057
+    },
+    {
+      "path": "protocol/c1_analysis_implementation_spec_v4.txt",
+      "sha256": "4f20b797d8452e31f10f6adfb7c174616ccb5013458d8a6a549e86db38ce5077",
+      "bytes": 28817,
+      "lines": 505
+    }
+  ],
+  "review": {
+    "specification": "Claude PASS on v4 without conditions",
+    "structural_report": "Claude PASS as transcribed operator evidence"
+  },
+  "historical_status_note": "The specification retains its CANDIDATE header and the report retains EVIDENCE_PENDING_FREEZE. This manifest, DECISIONS.md and their commit establish the subsequent freeze.",
+  "shared_interface": "P0 specification section 2a defines the shared PC5 schema",
+  "limitations": [
+    "Reconnaissance evidence is transcribed, not independently recalculated.",
+    "Manifest field paths and types were observed; scalar values were not.",
+    "Windows, Git and isolated-Python behavior remain to be tested in PC1."
+  ],
+  "protocol_state": {
+    "schema_version": 2,
+    "eligible_llm_count": 4,
+    "bonferroni_M": 4,
+    "J9_J10_and_J17_frozen_bytes_unchanged": true,
+    "PC1_PC5_required_before_campaign": true,
+    "test_execution_authorized_by_this_freeze": false
+  },
+  "freeze_preparation": {
+    "locked_sources_read": false,
+    "checks_rerun": false,
+    "predictions_or_gold_analysis_performed": false
+  }
+}

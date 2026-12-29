@@ -1,0 +1,125 @@
+{
+  "completion": "A report file alone is insufficient. Operator successful completion, read-back and applicable identity checks remain required; exit nonzero is never usable completion.",
+  "consumers": "Freeze this additive PC1 contract before implementing runner P1 report parsing. No J17/P0 frozen bytes changed.",
+  "contract_type": "c1_p0_materialization_report_schema",
+  "contract_version": 1,
+  "encoding": "UTF-8 without BOM, LF, indent=2, sorted keys, ensure_ascii=False, allow_nan=False, final LF",
+  "exact_top_level_keys": [
+    "dataset_lines",
+    "dev_groups",
+    "dev_rows",
+    "empty_group_id_rows",
+    "empty_string_counts",
+    "git_version",
+    "gold_values_exported",
+    "gold_values_used",
+    "j17_sha256",
+    "manifest_count_checks_passed",
+    "output",
+    "output_schema",
+    "p0_specification_sha256",
+    "pc5_sha256",
+    "predictions_performed",
+    "projection_verified",
+    "python_isolated",
+    "python_version",
+    "report_type",
+    "report_version",
+    "repository_commit",
+    "row_index_coverage_passed",
+    "selection",
+    "shared_groups",
+    "source_hashes",
+    "split_rows",
+    "status",
+    "test_groups",
+    "test_rows",
+    "tool_sha256",
+    "total_groups"
+  ],
+  "fixed_values": {
+    "dataset_lines": 1143,
+    "dev_groups": 38,
+    "dev_rows": 282,
+    "empty_group_id_rows": 0,
+    "gold_values_exported": false,
+    "gold_values_used": false,
+    "manifest_count_checks_passed": true,
+    "output_schema": [
+      "row_id",
+      "hypothesis",
+      "premise",
+      "source"
+    ],
+    "predictions_performed": false,
+    "projection_verified": true,
+    "python_isolated": true,
+    "report_type": "c1_p0_test_input_materialization",
+    "report_version": 1,
+    "row_index_coverage_passed": true,
+    "selection": "split == test",
+    "shared_groups": 0,
+    "split_rows": 1143,
+    "status": "COMPLETE",
+    "test_groups": 114,
+    "test_rows": 861,
+    "total_groups": 152
+  },
+  "identity_expectations": {
+    "j17_sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234",
+    "p0_specification_sha256": "ba55f1c5413a10c1dbb6acb75c779c6acc4cf019dca3581bf3e1e47913b31e38",
+    "production_source_sha256": {
+      "dataset": "7f66bb0a9036b74ef01cd17919ccfec732077aa77d28f2056dca8d026a9c63c4",
+      "split": "06eaf1493e42f2fa9ff5dd36959ef30842cd3426ccd82e21b633edd9289cbfb2",
+      "split_manifest": "4231440e45866c165bbc2a47e5e174901634e46373b0f866efb0f1a1fa9c6e3d"
+    }
+  },
+  "nested_shapes": {
+    "empty_string_counts": {
+      "each": "integer 0..861, not bool",
+      "exact_keys": [
+        "hypothesis",
+        "premise",
+        "source"
+      ]
+    },
+    "output": {
+      "bytes": "nonnegative integer, not bool",
+      "exact_keys": [
+        "path",
+        "sha256",
+        "bytes",
+        "lines"
+      ],
+      "lines": 861,
+      "path": "inputs/refnli_test_inputs.jsonl",
+      "sha256": "64 lowercase hexadecimal digits"
+    },
+    "source_hashes": {
+      "entry_exact_keys": [
+        "sha256",
+        "verified"
+      ],
+      "exact_keys": [
+        "dataset",
+        "split",
+        "split_manifest"
+      ],
+      "sha256": "64 lowercase hexadecimal digits",
+      "verified": true
+    }
+  },
+  "status": "CANDIDATE_REVIEW_REQUIRED",
+  "variable_fields": {
+    "empty_string_counts": "Exactly hypothesis, premise, source; nonnegative integer counts <=861",
+    "git_version": "Validated git version string",
+    "j17_sha256": "Frozen J17 SHA-256",
+    "output": "Exactly path, sha256, bytes, lines; fixed relative path inputs/refnli_test_inputs.jsonl; 861 lines",
+    "p0_specification_sha256": "Frozen P0 v4 SHA-256",
+    "pc5_sha256": "SHA-256 of committed PC5 bytes",
+    "python_version": "Actual sys.version",
+    "repository_commit": "40 or 64 lowercase hexadecimal digits from verified HEAD",
+    "source_hashes": "Exactly dataset, split, split_manifest; each sha256 and verified=true",
+    "tool_sha256": "SHA-256 of actual P0 tool"
+  }
+}

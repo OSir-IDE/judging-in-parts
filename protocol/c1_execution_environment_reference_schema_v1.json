@@ -1,0 +1,118 @@
+{
+  "$id": "urn:c1:execution-environment-reference:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capture": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "capture_script_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "dont_write_bytecode": {
+          "const": true,
+          "type": "boolean"
+        },
+        "isolated": {
+          "const": true,
+          "type": "boolean"
+        },
+        "numpy_import_succeeded": {
+          "const": true,
+          "type": "boolean"
+        },
+        "schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "wire_contract_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "isolated",
+        "dont_write_bytecode",
+        "numpy_import_succeeded",
+        "capture_script_sha256",
+        "schema_sha256",
+        "wire_contract_sha256",
+        "architecture_sha256"
+      ],
+      "type": "object"
+    },
+    "runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "numpy_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "os_name": {
+          "const": "nt",
+          "type": "string"
+        },
+        "platform_machine": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform_release": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform_system": {
+          "const": "Windows",
+          "type": "string"
+        },
+        "platform_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pointer_bits": {
+          "const": 64,
+          "type": "integer"
+        },
+        "python_implementation": {
+          "const": "CPython",
+          "type": "string"
+        },
+        "python_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "python_implementation",
+        "python_version",
+        "numpy_version",
+        "os_name",
+        "platform_system",
+        "platform_release",
+        "platform_version",
+        "platform_machine",
+        "pointer_bits"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "status": {
+      "const": "ENVIRONMENT_REFERENCE_CANDIDATE",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "runtime",
+    "capture"
+  ],
+  "type": "object"
+}

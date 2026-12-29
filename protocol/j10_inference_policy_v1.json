@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "bootstrap": {
+    "unit": "frozen_test_connected_component",
+    "number_of_components": 114,
+    "replicates": 50000,
+    "rng": "numpy.random.PCG64",
+    "seed": 20260928,
+    "index_dtype": "uint16",
+    "shared_resample_matrix_across_models_and_estimands": true,
+    "matrix_file": "protocol/j10_bootstrap_component_indices_v1.npy",
+    "matrix_sha256": "ed81d1d4b2a55055ac7d44c978a241deb9f1f38cbc846fba745c31b293bd6918",
+    "canonical_component_order": "scan frozen test rows in ascending row_id order and append each component_id at first occurrence; must yield exactly 114 unique components",
+    "sampling": "for each replicate sample 114 component-position indices uniformly with replacement",
+    "cluster_multiplicity": "all rows in a sampled component enter with that component's bootstrap multiplicity",
+    "paired_rows": "H-matched and D-matched values for the same row always enter together",
+    "row_level_bootstrap_forbidden": true,
+    "stratified_bootstrap": false
+  },
+  "point_estimates": {
+    "source": "original_frozen_test_data",
+    "bootstrap_mean_used_as_point_estimate": false
+  },
+  "intervals": {
+    "method": "percentile_cluster_bootstrap",
+    "quantile_method": "linear",
+    "nominal_confidence_level": 0.95,
+    "nominal_lower_quantile": 0.025,
+    "nominal_upper_quantile": 0.975,
+    "finite_replicate_threshold": 0.95
+  },
+  "primary_multiplicity": {
+    "family": "one primary Delta_valid endpoint for each primary model frozen in J11",
+    "family_size": "M_from_J11",
+    "familywise_alpha": 0.05,
+    "bonferroni_confidence_level": "1 - 0.05/M",
+    "bonferroni_lower_quantile": "0.05/(2*M)",
+    "bonferroni_upper_quantile": "1 - 0.05/(2*M)",
+    "M_not_reduced_post_hoc": true
+  },
+  "primary_inference_language": {
+    "nominal_evidence": "unadjusted 95% cluster-bootstrap CI excludes zero",
+    "familywise_confirmed": "Bonferroni simultaneous cluster-bootstrap CI excludes zero",
+    "inferentially_established": "reserved for familywise-confirmed primary effects",
+    "touching_zero": "not inferentially established"
+  },
+  "secondary_and_sensitivity_intervals": {
+    "Delta_all": "unadjusted_95_percent",
+    "Delta_PP": "unadjusted_95_percent",
+    "Delta_MacroRecall": "unadjusted_95_percent",
+    "multiplicity_adjustment": false,
+    "confirmatory_status": "secondary_or_sensitivity"
+  },
+  "undefined_replicates": {
+    "Delta_valid": "undefined if replicate contains zero paired-valid rows",
+    "Delta_PP": "undefined if replicate contains zero per-protocol rows",
+    "Delta_MacroRecall": "undefined if any of the four gold classes has zero support in the relevant replicate",
+    "imputation": false,
+    "report_finite_bootstrap_fraction": true,
+    "CI_requires_finite_fraction_at_least": 0.95,
+    "primary_below_threshold": "no inferential interpretation for that model"
+  },
+  "macro_recall_if_CI_undefined": {
+    "report_original_test_point_estimate": true,
+    "report_original_test_class_recalls": true,
+    "report_CI": false,
+    "status": "descriptive_only"
+  },
+  "transition_analysis": {
+    "inferential_status": "descriptive",
+    "confirmatory_CIs_required": false
+  },
+  "no_model_pooling": true
+}

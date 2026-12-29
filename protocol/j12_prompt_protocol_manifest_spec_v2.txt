@@ -1,0 +1,96 @@
+J12 prompt and protocol cryptographic manifest v2
+
+Status: FROZEN BEFORE ANY C1 MODEL OUTPUT
+
+Protocol parent Git checkpoint: 009682637d07093e87dfaab4b8b4c8c2f1fde4fd
+
+Hash algorithm: SHA-256
+
+1. Purpose of v2
+
+J12 v2 incorporates the J13 pre-execution semantics addendum that was frozen after J12 v1 but before any C1 model output.
+
+No prompt semantics or prompt-template bytes are changed by v2.
+
+2. J12 v1 lineage
+
+protocol/j12_prompt_protocol_manifest_v1.json
+SHA-256: d401af7d27ee249156f97722f46dbf619e474b914c14d9ca6d3a727c0bb92a0c
+Bytes: 10071
+
+protocol/j12_prompt_protocol_manifest_spec_v1.txt
+SHA-256: 8573c816d905729a1987d6206b6c914c0df1065e067a9a1c254e6f52b186d2ee
+Bytes: 7938
+
+3. Prompt-template invariance
+
+H-base
+Path: protocol/j12_assembled_h_base_template_v1.txt
+SHA-256: 7c59116a8422879eec805d8f6bf523f13d9a382b44f748fd37027c1c7a2ee3a6
+Bytes: 451
+
+H-direct
+Path: protocol/j12_assembled_h_direct_template_v1.txt
+SHA-256: 15244849e2062e091957f3d43bada2cde5d33e7c16ef5841a8afef3d4b7f47a2
+Bytes: 2763
+
+H-matched
+Path: protocol/j12_assembled_h_matched_template_v1.txt
+SHA-256: 524de3078d7033f04b91b6e79f6aaeda30349b67e8577f0bd3da6f31257475ab
+Bytes: 2940
+
+D-matched
+Path: protocol/j12_assembled_d_matched_template_v1.txt
+SHA-256: 345abc4636b3febd439f2c86fdc08d2f114a7600bf4511b1828aacb0ad591fc4
+Bytes: 3800
+
+All four hashes are identical to J12 v1.
+
+4. J13 pre-execution addendum
+
+Authoritative TXT: protocol/j13_preexecution_policy_v1.txt
+SHA-256: 20e70e046cfc5337af2d0d1a1862f250d7ca85885169f24fbdb1b6efd0803e4a
+Bytes: 12804
+
+Machine-readable JSON subset: protocol/j13_preexecution_policy_v1.json
+SHA-256: 9eb1a57e59866d05e6d4ca5ff5f4dbe516a4d80dd20738fde8d0c1b9aeccdc8f
+Bytes: 3264
+
+The TXT is authoritative. The JSON is a machine-readable subset. Divergence causes STOP until reconciliation.
+
+5. Newly frozen execution boundary
+
+Generated output tokens are full_sequence[input_length:].
+
+Exactly one final token is removed before decoding iff that token belongs to the frozen native EOS list.
+
+Decoding uses skip_special_tokens=False and clean_up_tokenization_spaces=False.
+
+Allowed finish_reason values are eos, max_new_tokens, other, with EOS precedence.
+
+Prompt tokenization uses add_special_tokens=False and truncation=False.
+
+Every row must satisfy prompt_tokens + 256 <= model_context_limit. Failure causes STOP; input truncation is forbidden.
+
+6. Pre-test gate
+
+Before any test execution, all four frozen primary models must complete label-free development format/parsing validation.
+
+The frozen J8 empirical determinism preflight must also complete before the one-shot test run.
+
+The determinism preflight uses the 20 lowest development row_ids x 4 conditions x 2 executions per model. The exact-match rate must be recorded for every model before the one-shot test. A rate below 100% is reported as a limitation; it does not block the test and does not trigger any configuration change, as frozen in J8.
+
+7. Test isolation
+
+J12 v2 does not open locked test content or gold labels.
+
+J12 v2 loads no model weights and performs no generation.
+
+8. Consequence
+
+J12 v2 supersedes J12 v1 only as the complete pre-execution cryptographic manifest.
+
+J12 v1 remains immutable historical lineage.
+
+The four exact assembled prompt-template artifacts remain the unchanged J12 v1 files.
+

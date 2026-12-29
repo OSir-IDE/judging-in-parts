@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "primary_contrast": {
+    "condition_H": "H-matched",
+    "condition_D": "D-matched",
+    "per_model": true,
+    "inferential_pooling_across_models": false
+  },
+  "primary_population": {
+    "name": "paired_valid",
+    "requires_H_prediction_valid": true,
+    "requires_D_prediction_valid": true
+  },
+  "primary_endpoint": {
+    "name": "delta_valid_exact_gold_agreement",
+    "row_score": "I(D_label == gold) - I(H_label == gold)",
+    "estimand": "mean(row_score over paired-valid rows)",
+    "equivalent_numerator": "corrective_switches - harmful_switches",
+    "denominator": "number_of_paired_valid_rows",
+    "positive_interpretation": "D-matched has higher exact four-way gold agreement than H-matched",
+    "negative_interpretation": "D-matched has lower exact four-way gold agreement than H-matched"
+  },
+  "mandatory_validity_reporting": {
+    "H_prediction_valid_rate": true,
+    "D_prediction_valid_rate": true,
+    "paired_valid_coverage": true,
+    "paired_valid_low_coverage_threshold": 0.95
+  },
+  "invalid_as_incorrect_sensitivity": {
+    "population": "all_assigned_test_rows",
+    "test_row_count": 861,
+    "H_correct": "1 iff H prediction is valid and H label equals gold; else 0",
+    "D_correct": "1 iff D prediction is valid and D label equals gold; else 0",
+    "delta_all": "mean(D_correct - H_correct over all assigned rows)",
+    "same_prominence_if_paired_valid_coverage_below": 0.95,
+    "direction_robust_to_invalid_handling": "delta_valid and delta_all have the same strict sign",
+    "zero_or_sign_disagreement": "direction_not_robust_to_invalid_handling"
+  },
+  "per_protocol_sensitivity": {
+    "requires_H_prediction_valid": true,
+    "requires_D_prediction_valid": true,
+    "requires_h_manipulation_applied": true,
+    "requires_d_manipulation_applied": true,
+    "estimand": "same exact-gold-agreement delta on the restricted population"
+  },
+  "key_secondary": {
+    "name": "delta_macro_recall",
+    "classes": [
+      "ambiguous",
+      "neutral",
+      "contradiction",
+      "entailment"
+    ],
+    "population": "same paired-valid rows as primary",
+    "macro_recall": "unweighted mean of the four class-specific recalls",
+    "delta": "macro_recall_D - macro_recall_H",
+    "zero_gold_support_rule": "if any of the four gold classes has zero support in the analysis population, delta_macro_recall is undefined"
+  },
+  "interpretation": {
+    "delta_positive_macro_recall_positive": "overall item-weighted and class-balanced agreement both improve",
+    "delta_positive_macro_recall_negative": "overall exact agreement improves but class-balanced performance worsens; do not describe as unqualified improvement",
+    "neutral_causal_attribution": "attribute a pattern to neutral only if the prespecified transition analysis supports that attribution",
+    "dataset_composition_dependence": "delta depends on the RefNLI gold-label composition"
+  },
+  "transition_mechanism": {
+    "population": "paired_valid",
+    "rate_denominator": "number_of_paired_valid_rows",
+    "groups": {
+      "into_neutral": "H != neutral AND D == neutral",
+      "out_of_neutral": "H == neutral AND D != neutral",
+      "non_neutral_switch": "H != neutral AND D != neutral AND H != D"
+    },
+    "within_each_group": {
+      "corrective": "D == gold AND H != gold; contribution +1",
+      "harmful": "H == gold AND D != gold; contribution -1",
+      "accuracy_neutral": "H != gold AND D != gold; contribution 0"
+    },
+    "exact_decomposition": "delta_valid equals the sum over the three transition groups of (corrective_count - harmful_count) divided by paired_valid_N",
+    "over_neutralization_descriptive": {
+      "definition": "into_neutral AND gold != neutral",
+      "identity": "harmful_into_neutral + accuracy_neutral_into_neutral",
+      "warning": "not every over-neutralization contributes -1 to delta"
+    },
+    "full_H_to_D_4x4_transition_matrix": true
+  },
+  "cross_model_reporting": {
+    "directional_consistency": "all frozen evaluated models have the same strict sign of delta_valid",
+    "forbidden_interpretation": "do not call this generalization to LLMs"
+  },
+  "deferred_to_J10": [
+    "cluster bootstrap algorithm",
+    "confidence interval construction",
+    "criterion for an effect being inferentially established",
+    "multiple-comparison policy across models"
+  ]
+}

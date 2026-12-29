@@ -1,0 +1,4 @@
+Return exactly one JSON object and no other text.
+Use exactly these keys in this order:
+- "assessment": string
+- "label": one of "ambiguous", "neutral", "contradiction", "entailment"

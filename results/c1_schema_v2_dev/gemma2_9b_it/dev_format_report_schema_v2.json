@@ -1,0 +1,142 @@
+{
+  "report_type": "c1_j16_schema_v2_dev_format_validation",
+  "report_version": 3,
+  "scope": "format/parsing/compliance only; no development gold labels and no accuracy analysis",
+  "schema_version": 2,
+  "protocol_manifest_sha256": "cb1ab9cd3523ccd5ba532d65a3740d85f9e1213ac902f26247a175af361becd8",
+  "runner_sha256": "d206c2013454eed24e60500d18cb5d60abd1f78b21273f1740c08fba023eb1bf",
+  "model_id": "gemma2_9b_it",
+  "repo_id": "google/gemma-2-9b-it",
+  "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "j16_gate": {
+    "unit": "model x condition",
+    "prediction_valid_rate_minimum": 0.95,
+    "equivalent_on_282_rows": ">=268 valid and <=14 invalid"
+  },
+  "conditions": {
+    "H-base": {
+      "n": 282,
+      "prediction_valid_count": 282,
+      "prediction_invalid_count": 0,
+      "prediction_valid_rate": 1.0,
+      "j16_threshold": 0.95,
+      "j16_minimum_valid_count": 268,
+      "j16_maximum_invalid_count": 14,
+      "j16_cell_pass": true,
+      "schema_compliant_count": 282,
+      "json_parse_success_count": 282,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282,
+        "max_new_tokens": 0,
+        "other": 0
+      },
+      "terminal_eos_token_id_counts": {
+        "1": 0,
+        "107": 282,
+        "null": 0
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 6,
+      "generated_token_count_max": 9,
+      "generated_token_count_mean": 7.528368794326241,
+      "invalid_output_redacted_syntax_top5": []
+    },
+    "H-direct": {
+      "n": 282,
+      "prediction_valid_count": 282,
+      "prediction_invalid_count": 0,
+      "prediction_valid_rate": 1.0,
+      "j16_threshold": 0.95,
+      "j16_minimum_valid_count": 268,
+      "j16_maximum_invalid_count": 14,
+      "j16_cell_pass": true,
+      "schema_compliant_count": 282,
+      "json_parse_success_count": 282,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282,
+        "max_new_tokens": 0,
+        "other": 0
+      },
+      "terminal_eos_token_id_counts": {
+        "1": 0,
+        "107": 282,
+        "null": 0
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 6,
+      "generated_token_count_max": 9,
+      "generated_token_count_mean": 7.620567375886525,
+      "invalid_output_redacted_syntax_top5": []
+    },
+    "H-matched": {
+      "n": 282,
+      "prediction_valid_count": 282,
+      "prediction_invalid_count": 0,
+      "prediction_valid_rate": 1.0,
+      "j16_threshold": 0.95,
+      "j16_minimum_valid_count": 268,
+      "j16_maximum_invalid_count": 14,
+      "j16_cell_pass": true,
+      "schema_compliant_count": 282,
+      "json_parse_success_count": 282,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282,
+        "max_new_tokens": 0,
+        "other": 0
+      },
+      "terminal_eos_token_id_counts": {
+        "1": 0,
+        "107": 282,
+        "null": 0
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 25,
+      "generated_token_count_max": 78,
+      "generated_token_count_mean": 39.10283687943262,
+      "invalid_output_redacted_syntax_top5": [],
+      "h_manipulation_applied_count": 282,
+      "assessment_within_two_sentences_count": 282
+    },
+    "D-matched": {
+      "n": 282,
+      "prediction_valid_count": 282,
+      "prediction_invalid_count": 0,
+      "prediction_valid_rate": 1.0,
+      "j16_threshold": 0.95,
+      "j16_minimum_valid_count": 268,
+      "j16_maximum_invalid_count": 14,
+      "j16_cell_pass": true,
+      "schema_compliant_count": 282,
+      "json_parse_success_count": 282,
+      "fence_stripped_count": 0,
+      "finish_reason_counts": {
+        "eos": 282,
+        "max_new_tokens": 0,
+        "other": 0
+      },
+      "terminal_eos_token_id_counts": {
+        "1": 0,
+        "107": 282,
+        "null": 0
+      },
+      "hit_max_new_tokens_count": 0,
+      "generated_token_count_min": 40,
+      "generated_token_count_max": 47,
+      "generated_token_count_mean": 43.0177304964539,
+      "invalid_output_redacted_syntax_top5": [],
+      "d_rule_evaluable_count": 282,
+      "d_rule_valid_count": 282,
+      "d_manipulation_applied_count": 282,
+      "inactive_field_compliance_observed_count": 282,
+      "inactive_field_compliant_count": 131,
+      "inactive_field_noncompliant_count": 151
+    }
+  },
+  "model_pass_all_four_conditions_on_v2": true,
+  "development_gold_available": false,
+  "development_accuracy_computed": false,
+  "human_review_rule": "For any schema-v3 decision, use only the redacted syntax diagnostics in this report; do not use model-produced value strings."
+}

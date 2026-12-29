@@ -1,0 +1,5 @@
+Return exactly one JSON object and no other text.
+Use exactly this JSON object shape:
+{"label":"..."}
+The "..." string is a placeholder and must be replaced with your value.
+The value of "label" must be exactly one of "ambiguous", "neutral", "contradiction", "entailment".

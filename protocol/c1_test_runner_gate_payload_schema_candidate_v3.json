@@ -1,0 +1,1471 @@
+{
+  "$defs": {
+    "configuration_check": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "model_id",
+        "role",
+        "source",
+        "expected_sha256",
+        "observed_sha256",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "configuration_check_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "model_id",
+        "role",
+        "source",
+        "expected_sha256",
+        "observed_sha256",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "e3": {
+      "additionalProperties": false,
+      "properties": {
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/encoding_comparison"
+          },
+          "type": "array"
+        },
+        "comparisons_completed": {
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "comparisons_expected": {
+          "const": 20,
+          "type": "integer"
+        },
+        "development_input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matched": {
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "const": 20,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "development_input_sha256",
+        "rows",
+        "comparisons_expected",
+        "comparisons_completed",
+        "matched",
+        "comparisons"
+      ],
+      "type": "object"
+    },
+    "e3_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/encoding_comparison_passed"
+          },
+          "maxItems": 20,
+          "minItems": 20,
+          "type": "array"
+        },
+        "comparisons_completed": {
+          "const": 20,
+          "type": "integer"
+        },
+        "comparisons_expected": {
+          "const": 20,
+          "type": "integer"
+        },
+        "development_input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matched": {
+          "const": 20,
+          "type": "integer"
+        },
+        "rows": {
+          "const": 20,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "development_input_sha256",
+        "rows",
+        "comparisons_expected",
+        "comparisons_completed",
+        "matched",
+        "comparisons"
+      ],
+      "type": "object"
+    },
+    "empty_strings": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis": {
+          "maximum": 861,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "premise": {
+          "maximum": 861,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source": {
+          "maximum": 861,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hypothesis",
+        "premise",
+        "source"
+      ],
+      "type": "object"
+    },
+    "encoding_comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reference_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reference_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "row_id": {
+          "maximum": 1142,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row_id",
+        "reference_path",
+        "reference_sha256",
+        "expected_sha256",
+        "observed_sha256",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "encoding_comparison_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reference_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reference_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "row_id": {
+          "maximum": 1142,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row_id",
+        "reference_path",
+        "reference_sha256",
+        "expected_sha256",
+        "observed_sha256",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "environment_check": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "type": "boolean"
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "field": {
+          "enum": [
+            "python_implementation",
+            "python_version",
+            "numpy_version",
+            "os_name",
+            "platform_system",
+            "platform_release",
+            "platform_version",
+            "platform_machine",
+            "pointer_bits"
+          ]
+        },
+        "observed": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "expected",
+        "observed",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "environment_check_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "field": {
+          "enum": [
+            "python_implementation",
+            "python_version",
+            "numpy_version",
+            "os_name",
+            "platform_system",
+            "platform_release",
+            "platform_version",
+            "platform_machine",
+            "pointer_bits"
+          ]
+        },
+        "observed": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "expected",
+        "observed",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "head_blob_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tracked_clean": {
+          "type": "boolean"
+        },
+        "working_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "expected_sha256",
+        "working_sha256",
+        "head_blob_sha256",
+        "tracked_clean"
+      ],
+      "type": "object"
+    },
+    "identity_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "head_blob_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tracked_clean": {
+          "const": true,
+          "type": "boolean"
+        },
+        "working_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "expected_sha256",
+        "working_sha256",
+        "head_blob_sha256",
+        "tracked_clean"
+      ],
+      "type": "object"
+    },
+    "p1": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_checks": {
+          "items": {
+            "$ref": "#/$defs/configuration_check"
+          },
+          "type": "array"
+        },
+        "development_runtime_checks": {
+          "items": {
+            "$ref": "#/$defs/runtime_check"
+          },
+          "type": "array"
+        },
+        "environment_checks": {
+          "items": {
+            "$ref": "#/$defs/environment_check"
+          },
+          "type": "array"
+        },
+        "environment_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "identities": {
+          "items": {
+            "$ref": "#/$defs/identity"
+          },
+          "type": "array"
+        },
+        "locked_sources_opened": {
+          "const": 0,
+          "type": "integer"
+        },
+        "p0_report_contract_passed": {
+          "type": "boolean"
+        },
+        "p0_report_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "pc5_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc5_sha256",
+        "environment_sha256",
+        "p0_report_sha256",
+        "identities",
+        "environment_checks",
+        "development_runtime_checks",
+        "configuration_checks",
+        "p0_report_contract_passed",
+        "locked_sources_opened"
+      ],
+      "type": "object"
+    },
+    "p1_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_checks": {
+          "items": {
+            "$ref": "#/$defs/configuration_check_passed"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "development_runtime_checks": {
+          "items": {
+            "$ref": "#/$defs/runtime_check_passed"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "environment_checks": {
+          "items": {
+            "$ref": "#/$defs/environment_check_passed"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "environment_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "identities": {
+          "items": {
+            "$ref": "#/$defs/identity_passed"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "locked_sources_opened": {
+          "const": 0,
+          "type": "integer"
+        },
+        "p0_report_contract_passed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "p0_report_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "pc5_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc5_sha256",
+        "environment_sha256",
+        "p0_report_sha256",
+        "identities",
+        "environment_checks",
+        "development_runtime_checks",
+        "configuration_checks",
+        "p0_report_contract_passed",
+        "locked_sources_opened"
+      ],
+      "type": "object"
+    },
+    "p2": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "empty_string_counts": {
+          "$ref": "#/$defs/empty_strings"
+        },
+        "exact_fields_passed": {
+          "type": "boolean"
+        },
+        "expected_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "final_lf_passed": {
+          "type": "boolean"
+        },
+        "gold_fields_present": {
+          "type": "boolean"
+        },
+        "input_path": {
+          "const": "inputs/refnli_test_inputs.jsonl"
+        },
+        "input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "lf_records": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parsed_records": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "row_id_contract_passed": {
+          "type": "boolean"
+        },
+        "strict_utf8_passed": {
+          "type": "boolean"
+        },
+        "unique_row_ids": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_path",
+        "input_sha256",
+        "expected_sha256",
+        "bytes",
+        "expected_bytes",
+        "lf_records",
+        "parsed_records",
+        "unique_row_ids",
+        "exact_fields_passed",
+        "row_id_contract_passed",
+        "strict_utf8_passed",
+        "final_lf_passed",
+        "empty_string_counts",
+        "gold_fields_present"
+      ],
+      "type": "object"
+    },
+    "p2_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "empty_string_counts": {
+          "$ref": "#/$defs/empty_strings"
+        },
+        "exact_fields_passed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "final_lf_passed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "gold_fields_present": {
+          "const": false,
+          "type": "boolean"
+        },
+        "input_path": {
+          "const": "inputs/refnli_test_inputs.jsonl"
+        },
+        "input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "lf_records": {
+          "const": 861,
+          "type": "integer"
+        },
+        "parsed_records": {
+          "const": 861,
+          "type": "integer"
+        },
+        "row_id_contract_passed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "strict_utf8_passed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "unique_row_ids": {
+          "const": 861,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_path",
+        "input_sha256",
+        "expected_sha256",
+        "bytes",
+        "expected_bytes",
+        "lf_records",
+        "parsed_records",
+        "unique_row_ids",
+        "exact_fields_passed",
+        "row_id_contract_passed",
+        "strict_utf8_passed",
+        "final_lf_passed",
+        "empty_string_counts",
+        "gold_fields_present"
+      ],
+      "type": "object"
+    },
+    "p3": {
+      "additionalProperties": false,
+      "properties": {
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/rendering_comparison"
+          },
+          "type": "array"
+        },
+        "comparisons_completed": {
+          "maximum": 320,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "comparisons_expected": {
+          "const": 320,
+          "type": "integer"
+        },
+        "conditions": {
+          "const": 4,
+          "type": "integer"
+        },
+        "development_input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matched": {
+          "maximum": 320,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "models": {
+          "const": 4,
+          "type": "integer"
+        },
+        "rows": {
+          "const": 20,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "development_input_sha256",
+        "rows",
+        "conditions",
+        "models",
+        "comparisons_expected",
+        "comparisons_completed",
+        "matched",
+        "comparisons"
+      ],
+      "type": "object"
+    },
+    "p3_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/rendering_comparison_passed"
+          },
+          "maxItems": 320,
+          "minItems": 320,
+          "type": "array"
+        },
+        "comparisons_completed": {
+          "const": 320,
+          "type": "integer"
+        },
+        "comparisons_expected": {
+          "const": 320,
+          "type": "integer"
+        },
+        "conditions": {
+          "const": 4,
+          "type": "integer"
+        },
+        "development_input_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matched": {
+          "const": 320,
+          "type": "integer"
+        },
+        "models": {
+          "const": 4,
+          "type": "integer"
+        },
+        "rows": {
+          "const": 20,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "development_input_sha256",
+        "rows",
+        "conditions",
+        "models",
+        "comparisons_expected",
+        "comparisons_completed",
+        "matched",
+        "comparisons"
+      ],
+      "type": "object"
+    },
+    "rendering_comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "enum": [
+            "H-base",
+            "H-direct",
+            "H-matched",
+            "D-matched"
+          ]
+        },
+        "equal": {
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reference_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reference_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "row_id": {
+          "maximum": 1142,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row_id",
+        "reference_path",
+        "reference_sha256",
+        "expected_sha256",
+        "observed_sha256",
+        "equal",
+        "model_id",
+        "condition"
+      ],
+      "type": "object"
+    },
+    "rendering_comparison_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "enum": [
+            "H-base",
+            "H-direct",
+            "H-matched",
+            "D-matched"
+          ]
+        },
+        "equal": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reference_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reference_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "row_id": {
+          "maximum": 1142,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row_id",
+        "reference_path",
+        "reference_sha256",
+        "expected_sha256",
+        "observed_sha256",
+        "equal",
+        "model_id",
+        "condition"
+      ],
+      "type": "object"
+    },
+    "runtime_check": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "type": "boolean"
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "field",
+        "source",
+        "expected",
+        "observed",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "runtime_check_passed": {
+      "additionalProperties": false,
+      "properties": {
+        "equal": {
+          "const": true,
+          "type": "boolean"
+        },
+        "expected": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observed": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "field",
+        "source",
+        "expected",
+        "observed",
+        "equal"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "json_pointer"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:c1:test-runner:gate-payload:3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Closed Draft 2020-12 proposal. Passed branches enforce success flags/cardinalities; source bindings, true integers, set completeness and cross-field equality remain semantic checks.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/p1_passed"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "details": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/p1"
+            }
+          ]
+        },
+        "gate": {
+          "const": "P1"
+        },
+        "phase": {
+          "enum": [
+            "P4",
+            "P5"
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ]
+        },
+        "report_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "segment": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "report_version",
+        "gate",
+        "segment",
+        "phase",
+        "status",
+        "reason",
+        "details"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/p2_passed"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "details": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/p2"
+            }
+          ]
+        },
+        "gate": {
+          "const": "P2"
+        },
+        "phase": {
+          "enum": [
+            "P4",
+            "P5"
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ]
+        },
+        "report_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "segment": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "report_version",
+        "gate",
+        "segment",
+        "phase",
+        "status",
+        "reason",
+        "details"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/p3_passed"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "details": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/p3"
+            }
+          ]
+        },
+        "gate": {
+          "const": "P3"
+        },
+        "phase": {
+          "const": "P4"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ]
+        },
+        "report_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "segment": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "report_version",
+        "gate",
+        "segment",
+        "phase",
+        "status",
+        "reason",
+        "details"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "reason": {
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/e3_passed"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "details": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/e3"
+            }
+          ]
+        },
+        "gate": {
+          "const": "E3"
+        },
+        "phase": {
+          "const": "P5"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          ]
+        },
+        "report_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "segment": {
+          "maximum": 9999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "report_version",
+        "gate",
+        "segment",
+        "phase",
+        "status",
+        "reason",
+        "details"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "C1 runner gate payloads v3 CANDIDATE"
+}

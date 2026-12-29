@@ -1,0 +1,366 @@
+J7 output parsing, compliance, and prompt assembly specification v1
+
+1. Scope
+
+J7 defines:
+- JSON output instructions;
+- the one allowed output normalization;
+- parsing and duplicate-key handling;
+- prediction validity;
+- schema compliance;
+- instruction/manipulation compliance;
+- D-rule evaluability;
+- assessment sentence counting;
+- prompt-component assembly.
+
+J7 does not define:
+- chat-template or system-message behavior;
+- decoding/backend parameters;
+- max_new_tokens;
+- statistical treatment of invalid predictions.
+
+Those remain for J8/J9.
+
+2. Allowed output normalization
+
+Start from the raw generated text and apply .strip() once.
+
+One and only one wrapper normalization is allowed.
+
+If the entire stripped output is a single fenced block:
+- first line exactly ```json or ```;
+- final line exactly ```;
+- no text outside the fenced block;
+
+remove only the opening and closing fence lines and set:
+
+fence_stripped = true
+
+Otherwise:
+
+fence_stripped = false
+
+No other repair or extraction is allowed.
+
+In particular:
+- do not search for a JSON substring inside surrounding text;
+- do not lowercase values;
+- do not map aliases;
+- do not repair labels;
+- do not remove comments;
+- do not silently choose among duplicate keys.
+
+A stripped fence is recorded explicitly. It does not by itself make the
+prediction invalid. Because the model was instructed to return only a JSON
+object, fence_stripped=true is also visible evidence of output-format
+instruction noncompliance.
+
+3. JSON parsing and top-level type
+
+Parse the complete normalized candidate.
+
+The top-level JSON value must be an object.
+
+If parsing fails, or if the top-level JSON value is not an object:
+
+prediction_valid = false
+
+Duplicate-key detection and original key order must be preserved using an
+object-pairs mechanism such as Python json.loads(..., object_pairs_hook=...).
+
+4. Prediction validity
+
+Allowed final labels are exactly:
+
+ambiguous
+neutral
+contradiction
+entailment
+
+prediction_valid = true if and only if:
+- the normalized output parses as JSON;
+- the top-level JSON value is an object;
+- the top-level key "label" occurs exactly once;
+- its value is a string;
+- its value is exactly one of the four allowed labels.
+
+If "label" occurs more than once, prediction_valid = false even if the
+duplicate values are identical.
+
+A duplicate non-label key does not by itself make the final prediction
+invalid.
+
+5. Schema compliance
+
+Schema compliance is evaluated separately from prediction validity.
+
+Any of the following makes schema_compliant = false:
+- missing expected key;
+- extra key;
+- duplicate key;
+- wrong key order;
+- wrong value type;
+- out-of-vocabulary enum value.
+
+Expected schemas and orders:
+
+H-base / H-direct:
+1. label
+
+H-matched:
+1. assessment
+2. label
+
+D-matched:
+1. reference_status
+2. relation_if_reference_is_determinate
+3. relevant_under_some_plausible_resolution
+4. label
+
+For H-matched, assessment must be a string for schema compliance.
+An empty assessment can still be schema-compliant as a string, but it does
+not count as successful application of the manipulation.
+
+Prediction validity and schema compliance are therefore independent flags.
+
+6. H-matched manipulation flag
+
+h_manipulation_applied = true if and only if:
+- "assessment" occurs exactly once;
+- "label" occurs exactly once;
+- assessment is a string;
+- assessment.strip() is non-empty;
+- the assessment key occurs before the label key in the generated object.
+
+The assessment need not satisfy the two-sentence limit for the manipulation
+to count as applied.
+
+If the label occurs before the assessment, the assessment is treated as
+post-decision justification and:
+
+h_manipulation_applied = false
+
+This flag does not itself determine prediction validity.
+
+7. Assessment sentence-count compliance
+
+For a non-empty string assessment, use exactly this Python-style rule:
+
+parts = re.split(r'(?<=[.!?])\s+', assessment.strip())
+assessment_sentence_count = len([p for p in parts if p.strip()])
+
+For an empty or whitespace-only assessment:
+
+assessment_sentence_count = 0
+
+Define:
+
+assessment_within_two_sentences =
+    assessment_sentence_count <= 2
+
+This is a technical compliance heuristic, not a linguistic sentence parser.
+
+More than two sentences is an instruction-compliance violation.
+It does not make the prediction invalid and does not by itself make
+h_manipulation_applied false.
+
+The word "short" receives no additional numeric cutoff.
+
+8. D-rule evaluability
+
+Validate reference_status first.
+
+Allowed reference_status values:
+- determinate
+- indeterminate
+
+If reference_status is missing, duplicated, not a string, or outside its
+allowed vocabulary:
+
+d_rule_evaluable = false
+
+and the D-rule is not evaluated.
+
+Then validate the other two intermediate fields.
+
+Allowed relation_if_reference_is_determinate values:
+- supports
+- contradicts
+- neither
+- not_applicable
+
+Allowed relevant_under_some_plausible_resolution values:
+- yes
+- no
+- not_applicable
+
+d_rule_evaluable = true if and only if all three intermediate fields:
+- occur exactly once;
+- are strings;
+- contain values in their frozen vocabularies.
+
+A duplicated intermediate field therefore makes:
+
+d_rule_evaluable = false
+
+but does not by itself make a unique valid final label invalid.
+
+Only when d_rule_evaluable = true may the frozen J6 truth table be applied.
+
+Thus:
+
+missing / duplicated / wrong-type / out-of-vocabulary intermediate field
+    -> J7 schema/parsing failure; no D-rule result
+
+all intermediate fields enum-valid, but combination forbidden by J6
+    -> D_rule = invalid
+
+9. D-matched manipulation flag
+
+d_manipulation_applied = true if and only if:
+- d_rule_evaluable = true;
+- "label" occurs exactly once;
+- each of the three intermediate keys occurs before "label" in the
+  generated object.
+
+If any intermediate field occurs after the label:
+
+d_manipulation_applied = false
+
+because the structured assessment was not fully generated before the
+decision.
+
+This flag does not itself determine prediction validity.
+
+10. Inactive-field compliance
+
+When reference_status = determinate:
+- relevant_under_some_plausible_resolution is inactive;
+- its compliant value is not_applicable;
+- record whether that condition holds.
+
+When reference_status = indeterminate:
+- relation_if_reference_is_determinate is inactive;
+- its compliant value is not_applicable;
+- record whether that condition holds.
+
+Report inactive-field compliance separately by branch/field.
+
+Inactive-field noncompliance:
+- does not alter the D-rule;
+- does not repair the D-rule;
+- does not invalidate the D-rule;
+- does not discard the row.
+
+11. Promptable J2 body
+
+The first documentary line:
+
+RefNLI model annotation instructions
+
+is not sent to any model.
+
+For H-direct, H-matched, and D-matched, use the frozen derived artifact:
+
+refnli_model_instructions_prompt_body_v1.txt
+
+which removes only that title and its following blank line.
+
+12. Canonical input block
+
+The canonical input block is exactly:
+
+Premise:
+{premise}
+
+Hypothesis:
+{hypothesis}
+
+The same block must occur byte-for-byte in all four conditions.
+
+The frozen H-base semantic artifact already contains this block.
+
+13. Exact assembly
+
+Components are joined with exactly one blank line between sections.
+
+Operationally, the assembler may remove terminal LF characters from
+component artifacts, join sections with "\n\n", and append one final "\n".
+
+H-base:
+1. h_base_semantic_v1.txt
+2. output_schema_direct_v1.txt
+
+H-direct:
+1. refnli_model_instructions_prompt_body_v1.txt
+2. h_direct_instruction_v1.txt
+3. input_block_v1.txt
+4. output_schema_direct_v1.txt
+
+H-matched:
+1. refnli_model_instructions_prompt_body_v1.txt
+2. h_matched_instruction_v1.txt
+3. input_block_v1.txt
+4. output_schema_h_matched_v1.txt
+
+D-matched:
+1. refnli_model_instructions_prompt_body_v1.txt
+2. d_matched_instruction_v1.txt
+3. input_block_v1.txt
+4. output_schema_d_matched_v1.txt
+
+H-base has no separate condition-specific instruction and must not receive a
+second copy of the input block.
+
+14. Placeholder substitution
+
+Do not use str.format().
+
+Before substitution:
+- the assembled template must contain exactly one literal "{premise}";
+- the assembled template must contain exactly one literal "{hypothesis}".
+
+The runner must also fail closed if the raw premise or hypothesis itself
+contains either literal placeholder token. This prevents a later chained
+replacement from modifying already inserted source text.
+
+Then perform literal substitution using .replace(), and fail closed if either
+placeholder remains afterward.
+
+No escaping, rewriting, or normalization of premise/hypothesis text is
+allowed as part of prompt assembly.
+
+15. Flags needed for later J9 analysis
+
+J7 must make it possible to retain at least:
+
+- fence_stripped
+- prediction_valid
+- schema_compliant
+- assessment_sentence_count
+- assessment_within_two_sentences
+- h_manipulation_applied
+- d_rule_evaluable
+- d_manipulation_applied
+- inactive-field compliance by branch/field
+
+J9 will decide how these flags enter primary and sensitivity analyses.
+
+In particular, J7 does not itself discard a prediction merely because the
+assigned manipulation was not successfully applied.
+
+16. Deferred decisions
+
+J8 must freeze:
+- chat-template behavior;
+- system-message behavior;
+- decoding/backend parameters;
+- one common max_new_tokens value large enough for D-matched.
+
+J9 must freeze:
+- treatment of prediction_valid=false cases in metrics;
+- the primary by-assignment analysis;
+- the per-protocol sensitivity requiring manipulation application in both
+  compared conditions;
+- the exact primary endpoint formula.
+

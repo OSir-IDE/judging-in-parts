@@ -1,0 +1,12 @@
+You are given an example consisting of a premise and a hypothesis.
+
+Output labels: ambiguous, neutral, contradiction, entailment.
+You must assign exactly one of these four output labels.
+Do not skip the example.
+Do not use external search, browsing, or tools.
+
+Premise:
+{premise}
+
+Hypothesis:
+{hypothesis}

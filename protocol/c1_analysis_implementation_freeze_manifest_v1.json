@@ -1,0 +1,56 @@
+{
+  "manifest_version": 1,
+  "status": "FROZEN",
+  "freeze_effective_when": "Manifest, specification and decision entry committed together",
+  "source_head_commit": "5e24f5352b97a7c55edfd59dcd01f6ac2b2802b2",
+  "artifact_count": 1,
+  "artifacts": [
+    {
+      "path": "protocol/c1_analysis_implementation_spec_v4.txt",
+      "sha256": "4f20b797d8452e31f10f6adfb7c174616ccb5013458d8a6a549e86db38ce5077",
+      "bytes": 28817,
+      "lines": 505
+    }
+  ],
+  "previously_frozen_references": [
+    {
+      "path": "protocol/j17_test_execution_spec_v12.txt",
+      "sha256": "9117c5e8c448c551918057b422ca6293e20baa5e3b88f031bfa93d1b63682234",
+      "bytes": 56468,
+      "lines": 1057
+    },
+    {
+      "path": "protocol/c1_j17_test_execution_freeze_manifest_v1.json",
+      "sha256": "ae14874c20f74d640e2190d511dc4ed02df2d082773bc16099f95c94a7a8e216",
+      "bytes": 3522,
+      "lines": 92
+    }
+  ],
+  "review": {
+    "v3": "Claude PASS as candidate",
+    "v3_sha256": "ae5bed60ea323e781138e2636b60a8b1347b8d8718fab0cc7896c569b2f2da12",
+    "v4": "Editorial history correction; operational sections 1-10 unchanged from v3"
+  },
+  "header_note": "The approved file retains its CANDIDATE header. Frozen status is established by this manifest, DECISIONS.md and their commit.",
+  "protocol_state": {
+    "output_schema_version": 2,
+    "eligible_llm_count": 4,
+    "bonferroni_M": 4,
+    "J9_and_J10_unchanged": true,
+    "baseline_and_secondary_comparisons_descriptive_only": true,
+    "gold_provenance_crosscheck_required_in_P8": true,
+    "synthetic_transition_dataset_count": 1000,
+    "synthetic_transition_seeds": {
+      "first": 0,
+      "last": 999
+    },
+    "test_execution_authorized_by_this_freeze": false,
+    "next_work": "P0 materialization specification, then J17 PC1-PC5"
+  },
+  "freeze_preparation": {
+    "locked_sources_read": false,
+    "model_inference_performed": false,
+    "analysis_performed": false,
+    "checks_rerun_on_real_data": false
+  }
+}

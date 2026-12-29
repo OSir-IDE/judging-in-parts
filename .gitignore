@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# RefNLI texts and row-level outputs must not be added
+data/
+refnli/
+*.jsonl
+!protocol/j17_nli_baseline_synthetic_pairs_v1.jsonl
+*test_LOCKED*
+
+*.pt
+*.pth
+*.bin
+*.safetensors

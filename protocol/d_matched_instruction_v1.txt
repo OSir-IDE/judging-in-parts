@@ -1,0 +1,16 @@
+Before assigning the final label, provide the following structured assessment:
+
+1. reference_status:
+   - determinate: it can be determined whether the premise refers to the same entities and context as the claim
+   - indeterminate: the premise contains ambiguous reference
+
+2. relation_if_reference_is_determinate:
+   - supports / contradicts / neither: whether the premise supports the claim, contradicts it, or neither
+   - not_applicable: if reference_status is indeterminate
+
+3. relevant_under_some_plausible_resolution:
+   - yes: with some plausible resolution of the reference, the premise would support or contradict the claim
+   - no: the premise cannot support or contradict the claim under any resolution
+   - not_applicable: if reference_status is determinate
+
+Then assign the final label.
