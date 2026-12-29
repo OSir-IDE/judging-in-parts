@@ -48,8 +48,9 @@ def run(folder, frozen, sources=None, per_class=c.PER_CLASS):
     chosen.sort(key=lambda row: row["order"])          # classes are mixed in the run order
     test_longest = dict(longest)
     pages = {row["page"] for row in pool}
-    c.require(not pages & {row["page"] for row in format_pool}, "train shares pages with test or dev")
-    format_rows, _ = c.draw(format_pool, c.FORMAT_ROWS, fits)
+    # Amendment 1: some pages of train also occur in test or dev. Format rows never come from them.
+    separate = [row for row in format_pool if row["page"] not in pages]
+    format_rows, _ = c.draw(separate, c.FORMAT_ROWS, fits)
 
     campaign.mkdir()
     test_text, format_text = inputs(chosen), inputs(format_rows)
@@ -63,6 +64,7 @@ def run(folder, frozen, sources=None, per_class=c.PER_CLASS):
         "common_sha256": c.file_sha256(c.__file__), "salt": c.SALT, "rows_per_class": per_class,
         "test_rows": len(chosen), "format_rows": len(format_rows),
         "distinct_pages": len({row["page"] for row in chosen}), "rows_not_fitting": too_long,
+        "train_rows_excluded_shared_page": len(format_pool) - len(separate),
         "longest_test_prompt_tokens": test_longest,
         "test_inputs_sha256": c.sha256(test_text.encode()), "test_gold_sha256": c.sha256(gold.encode()),
         "format_inputs_sha256": c.sha256(format_text.encode())}

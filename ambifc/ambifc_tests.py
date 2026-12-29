@@ -153,6 +153,20 @@ class Case(unittest.TestCase):
         with self.assertRaises(c.Stop):                      # drawn only once
             ambifc_sample.run(self.folder, self.frozen, {}, 10)
 
+    def test_format_rows_avoid_test_and_dev_pages(self):
+        sources = self.files()
+        path = self.folder / c.FORMAT_SOURCE
+        shared = [row(5000 + n, "neutral", n % 8) for n in range(200)]      # pages 0-7 are in the test file
+        path.write_bytes(path.read_bytes() + ("\n".join(map(json.dumps, shared)) + "\n").encode())
+        with contextlib.redirect_stdout(io.StringIO()):
+            ambifc_sample.run(self.folder, self.frozen, sources, 10)
+        rows = c.read_jsonl((self.campaign / "format_inputs.jsonl").read_bytes())
+        self.assertEqual(len(rows), c.FORMAT_ROWS)
+        for value in rows:
+            self.assertGreaterEqual(int(value["premise"].split("Page ")[1].split(".")[0]), 1000)
+        manifest = json.loads((self.campaign / "sample_manifest.json").read_text())
+        self.assertEqual(manifest["train_rows_excluded_shared_page"], 200)
+
     def test_changed_source_stops(self):
         sources = self.files()
         (self.folder / "dev.certain.jsonl").write_bytes(b"{}\n")

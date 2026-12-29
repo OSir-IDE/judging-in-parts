@@ -102,3 +102,10 @@ assistant sees only aggregate output.
 - Only pairs that no annotator marked as uncertain are used, so they may be easier than average.
 - Claims derive from BoolQ and passages from Wikipedia. The models may have seen both.
 - Accuracy on a balanced sample does not estimate accuracy at natural class frequencies.
+
+## 7. Amendments
+
+**Amendment 1, 2026-12-29, before sampling and before any model output.** The sampling script stopped without drawing the sample, because some
+Wikipedia pages in `train.certain.jsonl` also occur in the test or dev file. We had assumed, from the AmbiFC paper, that the splits share no page.
+The 20 rows of the format check are now taken only from pages that occur in neither file. The rule for the test sample does not change:
+at most one row per page within a class, whichever file the row comes from.
