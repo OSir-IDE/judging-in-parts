@@ -1,0 +1,9 @@
+Before assigning the final label, provide an assessment of the premise-hypothesis pair in no more than two short sentences. In your own words, answer the questions that apply:
+
+1. Can it be determined whether the premise refers to the same entities and context as the claim, or does the premise contain ambiguous reference?
+
+2. If it can be determined: does the premise support the claim, contradict it, or neither?
+
+3. If it cannot be determined: with some plausible resolution of the reference, would the premise support or contradict the claim, or can it do neither under any resolution?
+
+Then assign the final label.

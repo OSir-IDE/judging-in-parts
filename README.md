@@ -34,6 +34,7 @@ published here before sampling, with one amendment.
 | `audit/`, `results/` | Validation, format and determinism reports |
 | `ambifc/` | Protocol and code of the second test, on AmbiFC, fixed before sampling and before any model output |
 | `ambifc/results/` | Aggregate results, sample manifest and run reports of the AmbiFC test |
+| `ambifc_fields/` | Protocol, new prompt and code of a last experiment, on unused AmbiFC pages: do the questions or the closed fields go with the loss of neutral answers? Fixed before sampling; no results yet |
 | `FILES_SHA256.txt` | SHA-256 of each file copied from the original study repository |
 | `EXCLUDED_FILES.csv` | Files left out of this copy, with their SHA-256 and the reason |
 
