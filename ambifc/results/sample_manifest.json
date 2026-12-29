@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "test.certain.jsonl": "673223e0f99f20572965ab737dd255a84cf4244dd94f01f524601a063888c992",
+    "dev.certain.jsonl": "a99d904610557396ab393bab2ec49d1722511be59b75f40c0b5cd331628e3b05",
+    "train.certain.jsonl": "8c12dba3a8ddb332cbfbce3e0e31a2296e44bbab09ab1c8ec3214c08c686a078"
+  },
+  "script_sha256": "090cd1d76e4d733bccf81150ec1e1670446b580e22b6a738077d7595b073ef96",
+  "common_sha256": "46272022da3920282a4f1ade99b0c53f8d1d142a23cc80da59318de53d727c24",
+  "salt": "judging-in-parts-ambifc-v1",
+  "rows_per_class": 300,
+  "test_rows": 900,
+  "format_rows": 20,
+  "distinct_pages": 793,
+  "rows_not_fitting": {
+    "entailment": 0,
+    "contradiction": 0,
+    "neutral": 0
+  },
+  "train_rows_excluded_shared_page": 9673,
+  "longest_test_prompt_tokens": {
+    "qwen2.5_7b_instruct": 1666,
+    "llama3.1_8b_instruct": 1642,
+    "gemma2_9b_it": 1670,
+    "mistral_7b_instruct_v0.3": 1930
+  },
+  "test_inputs_sha256": "1e5450610f50a18f4b06af5436a7c45213b3e59dfd725fd10bf1e6d3503be6da",
+  "test_gold_sha256": "dce3ecfe5ec88629277b58d19e355da2138042948431484133879be347f13582",
+  "format_inputs_sha256": "7784f0ad533b6f0d3ccc65a09ddc6766564a37be6268bc5a637a69fc5effb564"
+}

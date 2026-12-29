@@ -1,0 +1,94 @@
+{
+  "header": {
+    "mode": "test",
+    "inputs_sha256": "1e5450610f50a18f4b06af5436a7c45213b3e59dfd725fd10bf1e6d3503be6da",
+    "manifest_sha256": "5eb195617dce2fff29f895d66c41fa5b59765d3eb47a8b0c3deedf5adb10ac9b",
+    "run_sha256": "83f30e885118e0fe559a3040d5b095678445ef53fa2c74c9acdfcd61c734a8e8",
+    "common_sha256": "46272022da3920282a4f1ade99b0c53f8d1d142a23cc80da59318de53d727c24",
+    "runner_sha256": "d206c2013454eed24e60500d18cb5d60abd1f78b21273f1740c08fba023eb1bf"
+  },
+  "outputs_sha256": "e0f523252b4bfed64c0afe4730862e051fc50adc0bb919d18689a9936be2215b",
+  "outputs": 7200,
+  "table": [
+    {
+      "model": "qwen2.5_7b_instruct",
+      "condition": "H-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 83,
+      "max_prompt_tokens": 1449,
+      "passed": true
+    },
+    {
+      "model": "qwen2.5_7b_instruct",
+      "condition": "D-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 47,
+      "max_prompt_tokens": 1666,
+      "passed": true
+    },
+    {
+      "model": "llama3.1_8b_instruct",
+      "condition": "H-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 75,
+      "max_prompt_tokens": 1425,
+      "passed": true
+    },
+    {
+      "model": "llama3.1_8b_instruct",
+      "condition": "D-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 47,
+      "max_prompt_tokens": 1642,
+      "passed": true
+    },
+    {
+      "model": "gemma2_9b_it",
+      "condition": "H-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 68,
+      "max_prompt_tokens": 1424,
+      "passed": true
+    },
+    {
+      "model": "gemma2_9b_it",
+      "condition": "D-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 47,
+      "max_prompt_tokens": 1670,
+      "passed": true
+    },
+    {
+      "model": "mistral_7b_instruct_v0.3",
+      "condition": "H-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 128,
+      "max_prompt_tokens": 1644,
+      "passed": true
+    },
+    {
+      "model": "mistral_7b_instruct_v0.3",
+      "condition": "D-matched",
+      "rows": 900,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 68,
+      "max_prompt_tokens": 1930,
+      "passed": true
+    }
+  ]
+}

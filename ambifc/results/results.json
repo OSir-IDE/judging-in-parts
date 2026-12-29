@@ -1,0 +1,386 @@
+{
+  "rows": 900,
+  "rows_per_class": {
+    "entailment": 300,
+    "contradiction": 300,
+    "neutral": 300
+  },
+  "pages": 793,
+  "replicates": 50000,
+  "seed": 20260928,
+  "interval_level": 0.9875,
+  "always_one_label_accuracy": 0.3333333333333333,
+  "models": {
+    "qwen2.5_7b_instruct": {
+      "primary": {
+        "accuracy_H": 0.7188888888888889,
+        "accuracy_D": 0.7677777777777778,
+        "difference": 0.04888888888888887,
+        "interval": [
+          0.013438905550470396,
+          0.08439403422189702
+        ],
+        "reading": "D-matched more accurate"
+      },
+      "sensitivity": {
+        "accuracy_H": 0.7255555555555555,
+        "accuracy_D": 0.7833333333333333,
+        "difference": 0.05777777777777782,
+        "interval": [
+          0.024519618228896346,
+          0.09124019068388295
+        ],
+        "reading": "D-matched more accurate"
+      },
+      "same_reading": true,
+      "descriptive": {
+        "correct_in_both": 579,
+        "correct_only_H": 68,
+        "correct_only_D": 112,
+        "wrong_in_both": 141,
+        "label_changed": 209,
+        "d_rule_accuracy": 0.7777777777777778,
+        "d_rule_invalid": 5,
+        "H-matched": {
+          "recall": {
+            "entailment": 0.72,
+            "contradiction": 0.49666666666666665,
+            "neutral": 0.94
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 216,
+              "contradiction": 12,
+              "neutral": 68,
+              "ambiguous": 4,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 24,
+              "contradiction": 149,
+              "neutral": 122,
+              "ambiguous": 5,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 8,
+              "contradiction": 4,
+              "neutral": 282,
+              "ambiguous": 6,
+              "invalid": 0
+            }
+          }
+        },
+        "D-matched": {
+          "recall": {
+            "entailment": 0.6766666666666666,
+            "contradiction": 0.7333333333333333,
+            "neutral": 0.8933333333333333
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 203,
+              "contradiction": 37,
+              "neutral": 55,
+              "ambiguous": 5,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 11,
+              "contradiction": 220,
+              "neutral": 62,
+              "ambiguous": 7,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 6,
+              "contradiction": 12,
+              "neutral": 268,
+              "ambiguous": 14,
+              "invalid": 0
+            }
+          }
+        }
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "primary": {
+        "accuracy_H": 0.61,
+        "accuracy_D": 0.6011111111111112,
+        "difference": -0.008888888888888835,
+        "interval": [
+          -0.043033400696068244,
+          0.025358614746028255
+        ],
+        "reading": "no difference established"
+      },
+      "sensitivity": {
+        "accuracy_H": 0.6122222222222222,
+        "accuracy_D": 0.6022222222222222,
+        "difference": -0.010000000000000009,
+        "interval": [
+          -0.04393552639015439,
+          0.024145599567906507
+        ],
+        "reading": "no difference established"
+      },
+      "same_reading": true,
+      "descriptive": {
+        "correct_in_both": 461,
+        "correct_only_H": 88,
+        "correct_only_D": 80,
+        "wrong_in_both": 271,
+        "label_changed": 201,
+        "d_rule_accuracy": 0.5988888888888889,
+        "d_rule_invalid": 0,
+        "H-matched": {
+          "recall": {
+            "entailment": 0.69,
+            "contradiction": 0.25666666666666665,
+            "neutral": 0.8833333333333333
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 207,
+              "contradiction": 5,
+              "neutral": 88,
+              "ambiguous": 0,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 19,
+              "contradiction": 77,
+              "neutral": 202,
+              "ambiguous": 2,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 26,
+              "contradiction": 7,
+              "neutral": 265,
+              "ambiguous": 2,
+              "invalid": 0
+            }
+          }
+        },
+        "D-matched": {
+          "recall": {
+            "entailment": 0.85,
+            "contradiction": 0.17666666666666667,
+            "neutral": 0.7766666666666666
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 255,
+              "contradiction": 3,
+              "neutral": 42,
+              "ambiguous": 0,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 38,
+              "contradiction": 53,
+              "neutral": 205,
+              "ambiguous": 4,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 64,
+              "contradiction": 2,
+              "neutral": 233,
+              "ambiguous": 1,
+              "invalid": 0
+            }
+          }
+        }
+      }
+    },
+    "gemma2_9b_it": {
+      "primary": {
+        "accuracy_H": 0.8088888888888889,
+        "accuracy_D": 0.7933333333333333,
+        "difference": -0.015555555555555545,
+        "interval": [
+          -0.04592039825671404,
+          0.01441233536642992
+        ],
+        "reading": "no difference established"
+      },
+      "sensitivity": {
+        "accuracy_H": 0.8244444444444444,
+        "accuracy_D": 0.8211111111111111,
+        "difference": -0.0033333333333332993,
+        "interval": [
+          -0.02999549945380469,
+          0.023385421742445248
+        ],
+        "reading": "no difference established"
+      },
+      "same_reading": true,
+      "descriptive": {
+        "correct_in_both": 657,
+        "correct_only_H": 71,
+        "correct_only_D": 57,
+        "wrong_in_both": 115,
+        "label_changed": 164,
+        "d_rule_accuracy": 0.8111111111111111,
+        "d_rule_invalid": 0,
+        "H-matched": {
+          "recall": {
+            "entailment": 0.86,
+            "contradiction": 0.75,
+            "neutral": 0.8166666666666667
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 258,
+              "contradiction": 12,
+              "neutral": 16,
+              "ambiguous": 14,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 13,
+              "contradiction": 225,
+              "neutral": 45,
+              "ambiguous": 17,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 23,
+              "contradiction": 18,
+              "neutral": 245,
+              "ambiguous": 14,
+              "invalid": 0
+            }
+          }
+        },
+        "D-matched": {
+          "recall": {
+            "entailment": 0.8633333333333333,
+            "contradiction": 0.7966666666666666,
+            "neutral": 0.72
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 259,
+              "contradiction": 18,
+              "neutral": 22,
+              "ambiguous": 1,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 20,
+              "contradiction": 239,
+              "neutral": 40,
+              "ambiguous": 1,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 27,
+              "contradiction": 32,
+              "neutral": 216,
+              "ambiguous": 25,
+              "invalid": 0
+            }
+          }
+        }
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "primary": {
+        "accuracy_H": 0.5433333333333333,
+        "accuracy_D": 0.4488888888888889,
+        "difference": -0.09444444444444444,
+        "interval": [
+          -0.14245292481097802,
+          -0.04675619281484208
+        ],
+        "reading": "D-matched less accurate"
+      },
+      "sensitivity": {
+        "accuracy_H": 0.6166666666666667,
+        "accuracy_D": 0.6,
+        "difference": -0.01666666666666672,
+        "interval": [
+          -0.05571026095654193,
+          0.02181611312681463
+        ],
+        "reading": "no difference established"
+      },
+      "same_reading": false,
+      "descriptive": {
+        "correct_in_both": 292,
+        "correct_only_H": 197,
+        "correct_only_D": 112,
+        "wrong_in_both": 299,
+        "label_changed": 436,
+        "d_rule_accuracy": 0.4033333333333333,
+        "d_rule_invalid": 34,
+        "H-matched": {
+          "recall": {
+            "entailment": 0.49333333333333335,
+            "contradiction": 0.37666666666666665,
+            "neutral": 0.76
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 148,
+              "contradiction": 5,
+              "neutral": 77,
+              "ambiguous": 70,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 8,
+              "contradiction": 113,
+              "neutral": 82,
+              "ambiguous": 97,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 2,
+              "contradiction": 4,
+              "neutral": 228,
+              "ambiguous": 66,
+              "invalid": 0
+            }
+          }
+        },
+        "D-matched": {
+          "recall": {
+            "entailment": 0.5333333333333333,
+            "contradiction": 0.3,
+            "neutral": 0.5133333333333333
+          },
+          "answers_by_class": {
+            "entailment": {
+              "entailment": 160,
+              "contradiction": 14,
+              "neutral": 107,
+              "ambiguous": 19,
+              "invalid": 0
+            },
+            "contradiction": {
+              "entailment": 11,
+              "contradiction": 90,
+              "neutral": 93,
+              "ambiguous": 106,
+              "invalid": 0
+            },
+            "neutral": {
+              "entailment": 4,
+              "contradiction": 6,
+              "neutral": 154,
+              "ambiguous": 136,
+              "invalid": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs_sha256": "e0f523252b4bfed64c0afe4730862e051fc50adc0bb919d18689a9936be2215b",
+  "manifest_sha256": "5eb195617dce2fff29f895d66c41fa5b59765d3eb47a8b0c3deedf5adb10ac9b",
+  "analysis_sha256": "f7154b4744eab5e61f6b73c171cc5236316483c94d483a176968e44640989602"
+}
