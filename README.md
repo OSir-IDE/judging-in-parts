@@ -16,6 +16,7 @@ answering *neutral* would score 79.2%, above every condition, so accuracy must b
 | `c1_*.py` | Runner, analysis and test code |
 | `audit/c1_test_aggregate_results_v1.json` | Aggregate test results, the source of every reported result |
 | `audit/`, `results/` | Validation, format and determinism reports |
+| `ambifc/` | Protocol and code of a second test, on AmbiFC, fixed before sampling and before any model output |
 | `FILES_SHA256.txt` | SHA-256 of each file copied from the original study repository |
 | `EXCLUDED_FILES.csv` | Files left out of this copy, with their SHA-256 and the reason |
 
