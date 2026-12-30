@@ -1,0 +1,314 @@
+{
+  "post_hoc": true,
+  "contrast": "D-matched minus H-matched",
+  "interval_level": 0.95,
+  "replicates": 50000,
+  "refnli": {
+    "qwen2.5_7b_instruct": {
+      "neutral": {
+        "difference": -0.22727272727272727,
+        "interval": [
+          -0.28662571829133204,
+          -0.16995447647951442
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": 0.19501466275659823,
+        "interval": [
+          0.1367246549884121,
+          0.2563338301043219
+        ],
+        "reading": "higher"
+      },
+      "relation": {
+        "difference": 0.03225806451612903,
+        "interval": [
+          0.0015455950540958269,
+          0.06451612903225806
+        ],
+        "reading": "higher"
+      },
+      "ambiguous_minus_relation": {
+        "difference": 0.1627565982404692,
+        "interval": [
+          0.08753709198813056,
+          0.2389130154289129
+        ],
+        "reading": "higher"
+      },
+      "merged_accuracy": {
+        "difference": -0.012775842044134728,
+        "interval": [
+          -0.045614140392999304,
+          0.018912990254150306
+        ],
+        "reading": "not established"
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "neutral": {
+        "difference": -0.09237536656891496,
+        "interval": [
+          -0.13382409502262443,
+          -0.05177452874370679
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": -0.002932551319648094,
+        "interval": [
+          -0.017784365143476474,
+          0.011869436201780416
+        ],
+        "reading": "not established"
+      },
+      "relation": {
+        "difference": 0.09530791788856305,
+        "interval": [
+          0.05515212439895397,
+          0.13585434173669467
+        ],
+        "reading": "higher"
+      },
+      "ambiguous_minus_relation": {
+        "difference": -0.09824046920821114,
+        "interval": [
+          -0.1430679015602126,
+          -0.05325401217487546
+        ],
+        "reading": "lower"
+      },
+      "merged_accuracy": {
+        "difference": -0.07781649245063879,
+        "interval": [
+          -0.11737089201877934,
+          -0.038975139559772054
+        ],
+        "reading": "lower"
+      }
+    },
+    "gemma2_9b_it": {
+      "neutral": {
+        "difference": -0.34457478005865105,
+        "interval": [
+          -0.41167451127128546,
+          -0.27871091059374564
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": 0.29765395894428154,
+        "interval": [
+          0.23237179487179488,
+          0.3651452282157676
+        ],
+        "reading": "higher"
+      },
+      "relation": {
+        "difference": 0.0469208211143695,
+        "interval": [
+          0.022068965517241378,
+          0.07379518072289157
+        ],
+        "reading": "higher"
+      },
+      "ambiguous_minus_relation": {
+        "difference": 0.250733137829912,
+        "interval": [
+          0.17592555907730234,
+          0.32732732732732733
+        ],
+        "reading": "higher"
+      },
+      "merged_accuracy": {
+        "difference": -0.04413472706155633,
+        "interval": [
+          -0.06842737094837935,
+          -0.020809248554913295
+        ],
+        "reading": "lower"
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "neutral": {
+        "difference": -0.20821114369501467,
+        "interval": [
+          -0.26340816882780316,
+          -0.15450643776824036
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": 0.23020527859237536,
+        "interval": [
+          0.1727668436507806,
+          0.28926933678631056
+        ],
+        "reading": "higher"
+      },
+      "relation": {
+        "difference": -0.021994134897360705,
+        "interval": [
+          -0.040238450074515646,
+          -0.005763688760806916
+        ],
+        "reading": "lower"
+      },
+      "ambiguous_minus_relation": {
+        "difference": 0.25219941348973607,
+        "interval": [
+          0.18715063846767757,
+          0.31989355357328086
+        ],
+        "reading": "higher"
+      },
+      "merged_accuracy": {
+        "difference": 0.008130081300813009,
+        "interval": [
+          -0.009512485136741973,
+          0.026667053364269167
+        ],
+        "reading": "not established"
+      }
+    }
+  },
+  "ambifc_second_test": {
+    "qwen2.5_7b_instruct": {
+      "neutral": {
+        "difference": -0.04666666666666667,
+        "interval": [
+          -0.085988117252243,
+          -0.007168458781362007
+        ],
+        "reading": "lower"
+      },
+      "neutral_or_ambiguous": {
+        "difference": -0.02,
+        "interval": [
+          -0.04966887417218543,
+          0.00967741935483871
+        ],
+        "reading": "not established"
+      },
+      "ambiguous": {
+        "difference": 0.02666666666666667,
+        "interval": [
+          0.0,
+          0.05333333333333334
+        ],
+        "reading": "not established"
+      },
+      "relation": {
+        "difference": 0.02,
+        "interval": [
+          -0.00967741935483871,
+          0.04966887417218543
+        ],
+        "reading": "not established"
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "neutral": {
+        "difference": -0.10666666666666667,
+        "interval": [
+          -0.15483870967741936,
+          -0.059602649006622516
+        ],
+        "reading": "lower"
+      },
+      "neutral_or_ambiguous": {
+        "difference": -0.11,
+        "interval": [
+          -0.15771812080536912,
+          -0.06349206349206349
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": -0.0033333333333333335,
+        "interval": [
+          -0.01529051987767584,
+          0.006968641114982578
+        ],
+        "reading": "not established"
+      },
+      "relation": {
+        "difference": 0.11,
+        "interval": [
+          0.06349206349206349,
+          0.15771812080536912
+        ],
+        "reading": "higher"
+      }
+    },
+    "gemma2_9b_it": {
+      "neutral": {
+        "difference": -0.09666666666666666,
+        "interval": [
+          -0.15112733560955124,
+          -0.04332129963898917
+        ],
+        "reading": "lower"
+      },
+      "neutral_or_ambiguous": {
+        "difference": -0.06,
+        "interval": [
+          -0.10247349823321555,
+          -0.01908306070519806
+        ],
+        "reading": "lower"
+      },
+      "ambiguous": {
+        "difference": 0.03666666666666667,
+        "interval": [
+          -0.0034129692832764505,
+          0.0778816199376947
+        ],
+        "reading": "not established"
+      },
+      "relation": {
+        "difference": 0.06,
+        "interval": [
+          0.019083060705198114,
+          0.10247349823321555
+        ],
+        "reading": "higher"
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "neutral": {
+        "difference": -0.24666666666666667,
+        "interval": [
+          -0.31333333333333335,
+          -0.1794871794871795
+        ],
+        "reading": "lower"
+      },
+      "neutral_or_ambiguous": {
+        "difference": -0.013333333333333334,
+        "interval": [
+          -0.034482758620689655,
+          0.006734575484575517
+        ],
+        "reading": "not established"
+      },
+      "ambiguous": {
+        "difference": 0.23333333333333334,
+        "interval": [
+          0.16666666666666666,
+          0.2993891228773904
+        ],
+        "reading": "higher"
+      },
+      "relation": {
+        "difference": 0.013333333333333334,
+        "interval": [
+          -0.006734575484575481,
+          0.034482758620689655
+        ],
+        "reading": "not established"
+      }
+    }
+  }
+}

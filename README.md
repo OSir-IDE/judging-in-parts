@@ -7,7 +7,8 @@ under the same task definitions. The internal name of the study is **C1**, and f
 ## Results in brief
 
 **RefNLI (main study, 861 test pairs).** D-matched was less accurate in all four models. No difference was established in macro recall. Always
-answering *neutral* would score 79.2%, above every condition, so accuracy must be read together with class recall.
+answering *neutral* would score 79.2%, above every condition, so accuracy must be read together with class recall. A post hoc analysis shows where the lost *neutral*
+answers went: mostly to *ambiguous* in Qwen, Gemma and Mistral, and to a relation in Llama.
 
 **AmbiFC (second test, 900 pairs, equal classes).** The loss did not recur in every model. The table gives the accuracy of D-matched minus H-matched, in
 percentage points, with simultaneous 98.75% intervals. AmbiFC has no *ambiguous* class, so that answer counts as an error in the primary analysis.
@@ -55,6 +56,7 @@ data, not a confirmed result.
 | `ambifc_fields/` | Protocol, prompt and code of the third test, on unused AmbiFC pages, fixed before sampling |
 | `ambifc_fields/results/` | Aggregate results, sample manifest and run reports of the third test |
 | `ambifc_threshold/` | Exploratory analysis of the saved AmbiFC outputs, with its checks and aggregate results |
+| `neutral_intervals/` | Post hoc intervals for how answers to neutral pairs changed on RefNLI and in the second test, with tests and aggregate results |
 | `FILES_SHA256.txt` | SHA-256 of each file copied from the original study repository |
 | `EXCLUDED_FILES.csv` | Files left out of this copy, with their SHA-256 and the reason |
 
@@ -71,6 +73,9 @@ AmbiFC texts, the sampled rows and their model outputs are not included either. 
 
 `ambifc_threshold/threshold.py` is an English translation of the script that was run. `results/results.json` holds the values of that run with translated field names. On invented data the two versions
 give identical values. With the saved outputs of both tests, the script recomputes the results and compares them with that file.
+
+`neutral_intervals/intervals.py` is also an English translation of the script that was run, and its `results/results.json` holds the values of that run with translated field names. On invented data the two
+versions give identical values. The script needs the saved outputs of both tests and the RefNLI split file, which are not included.
 
 `DECISIONS.md` also mentions earlier, separate experiments (Exp11 to Exp15). They are not part of this study.
 
