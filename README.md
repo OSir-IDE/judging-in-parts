@@ -1,6 +1,6 @@
 # Judging in Parts: Structured versus Holistic LLM Judgments in Natural Language Inference
 
-Code, frozen protocol, decision log and aggregate results for a study of four open language models on RefNLI.
+Code, frozen protocol, decision log and aggregate results for a study of four open language models on RefNLI and AmbiFC.
 The study compares a structured, reference-aware decomposition (D-matched) with a brief holistic assessment (H-matched),
 under the same task definitions. The internal name of the study is **C1**, and files keep that prefix.
 
