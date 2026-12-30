@@ -37,6 +37,10 @@ The step to closed fields lowered neutral recall in three of the four models, wh
 not met when *ambiguous* is read as *neutral*: the loss then remains for Llama and Gemma only. The two prompts also differ in wording and length, so the loss cannot be
 attributed to the fields alone. This test was designed after the first two, and its protocol, prompt and code were published here before sampling. It is the last test of the study.
 
+**Threshold or discrimination? (exploratory).** This analysis of the saved AmbiFC outputs was decided after all results were known, and its 95% intervals are not adjusted. With D-matched, Qwen, Llama and
+Gemma asserted a relation more readily in both AmbiFC tests, while Mistral moved from *neutral* to *ambiguous*. A loss in the ability to tell related from neutral pairs was not common to all models. This is a hypothesis for new
+data, not a confirmed result.
+
 ## Contents
 
 | Path | Content |
@@ -50,6 +54,7 @@ attributed to the fields alone. This test was designed after the first two, and 
 | `ambifc/results/` | Aggregate results, sample manifest and run reports of the AmbiFC test |
 | `ambifc_fields/` | Protocol, prompt and code of the third test, on unused AmbiFC pages, fixed before sampling |
 | `ambifc_fields/results/` | Aggregate results, sample manifest and run reports of the third test |
+| `ambifc_threshold/` | Exploratory analysis of the saved AmbiFC outputs, with its checks and aggregate results |
 | `FILES_SHA256.txt` | SHA-256 of each file copied from the original study repository |
 | `EXCLUDED_FILES.csv` | Files left out of this copy, with their SHA-256 and the reason |
 
@@ -63,6 +68,9 @@ its full history, is not public.
 AmbiFC texts, the sampled rows and their model outputs are not included either. The dataset is available from
 <https://github.com/CambridgeNLIP/verification-real-world-info-needs>; `ambifc/ambifc_sample.py` draws the same sample from the files whose hashes are in
 `ambifc/results/sample_manifest.json`.
+
+`ambifc_threshold/threshold.py` is an English translation of the script that was run. `results/results.json` holds the values of that run with translated field names. On invented data the two versions
+give identical values. With the saved outputs of both tests, the script recomputes the results and compares them with that file.
 
 `DECISIONS.md` also mentions earlier, separate experiments (Exp11 to Exp15). They are not part of this study.
 

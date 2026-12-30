@@ -1,0 +1,1891 @@
+{
+  "exploratory": true,
+  "replicates": 20000,
+  "seed": 20261230,
+  "second_test": {
+    "asserts_relation": {
+      "qwen2.5_7b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.6683333333333333,
+            "false_alarms": 0.04,
+            "d_prime": 2.1677644523968183,
+            "c": 0.6493383092512455,
+            "right_relation": 0.9102244389027432
+          },
+          "D-matched": {
+            "hits": 0.785,
+            "false_alarms": 0.06,
+            "d_prime": 2.3301873301695304,
+            "c": 0.37752392310007976,
+            "right_relation": 0.8980891719745223
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.16242287777271214,
+              "interval": [
+                -0.15881855352990681,
+                0.45685530935066987
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.2718143861511657,
+              "interval": [
+                -0.4379509500898398,
+                -0.11972780658375397
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.21007361458891438,
+              "interval": [
+                -0.03845448714691895,
+                0.44134612993362615
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.09952390517532539,
+              "interval": [
+                -0.3185991774804012,
+                0.4835884534153899
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.09666666666666679,
+              "interval": [
+                0.05121380595882828,
+                0.14172636307752584
+              ],
+              "reading": "higher"
+            },
+            "robust": false
+          }
+        }
+      },
+      "llama3.1_8b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.5133333333333333,
+            "false_alarms": 0.11,
+            "d_prime": 1.2530386981199106,
+            "c": 0.5931470554237465,
+            "right_relation": 0.922077922077922
+          },
+          "D-matched": {
+            "hits": 0.5816666666666667,
+            "false_alarms": 0.22,
+            "d_prime": 0.9748664734013355,
+            "c": 0.281622092750612,
+            "right_relation": 0.8825214899713467
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.27817222471857517,
+              "interval": [
+                -0.5033831300204783,
+                -0.06681092722876363
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.31152496267313445,
+              "interval": [
+                -0.4254436471905339,
+                -0.20534338139019678
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.1655194559604698,
+              "interval": [
+                -0.34548211336049045,
+                0.005690811558955023
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.4268738794792746,
+              "interval": [
+                -0.7133937748572581,
+                -0.16062741549600928
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.04166666666666663,
+              "interval": [
+                -0.10158863582914421,
+                0.01799443320783375
+              ],
+              "reading": "not established"
+            },
+            "robust": false
+          }
+        }
+      },
+      "gemma2_9b_it": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.8466666666666667,
+            "false_alarms": 0.13666666666666666,
+            "d_prime": 2.109728365974494,
+            "c": 0.035057808701657645,
+            "right_relation": 0.9507874015748031
+          },
+          "D-matched": {
+            "hits": 0.8933333333333333,
+            "false_alarms": 0.19666666666666666,
+            "d_prime": 2.09085844440972,
+            "c": -0.19547194131280216,
+            "right_relation": 0.9291044776119403
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.01886992156477385,
+              "interval": [
+                -0.22866062322978697,
+                0.18531076187500523
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.2305297500144598,
+              "interval": [
+                -0.33880475105077484,
+                -0.12672363196075265
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.04112125613443762,
+              "interval": [
+                -0.1339670131457505,
+                0.21420555505779634
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.09805827612773399,
+              "interval": [
+                -0.3554730901845223,
+                0.1520447735726441
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.013333333333333308,
+              "interval": [
+                -0.06269690320820359,
+                0.0346833181643462
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          }
+        }
+      },
+      "mistral_7b_instruct_v0.3": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.45666666666666667,
+            "false_alarms": 0.02,
+            "d_prime": 1.9132207837329949,
+            "c": 1.0652636240858153,
+            "right_relation": 0.9525547445255474
+          },
+          "D-matched": {
+            "hits": 0.4583333333333333,
+            "false_alarms": 0.03333333333333333,
+            "d_prime": 1.7089588471389932,
+            "c": 0.9589381451045378,
+            "right_relation": 0.9090909090909091
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.20426193659400171,
+              "interval": [
+                -0.611733813835722,
+                0.14237631589704708
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.10632547898127753,
+              "interval": [
+                -0.30756905958395464,
+                0.06300736898977104
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": -0.15214782477443234,
+              "interval": [
+                -0.4696334926911769,
+                0.12099990324024075
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.2730525641958339,
+              "interval": [
+                -0.8039745133270612,
+                0.1747428128790047
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.011666666666666659,
+              "interval": [
+                -0.06287631498357042,
+                0.03972996690341883
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          }
+        }
+      }
+    },
+    "leaves_neutral": {
+      "qwen2.5_7b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.6833333333333333,
+            "false_alarms": 0.06,
+            "d_prime": 2.018801405209959,
+            "c": 0.5332168855798654,
+            "right_relation": 0.9102244389027432
+          },
+          "D-matched": {
+            "hits": 0.805,
+            "false_alarms": 0.10666666666666667,
+            "d_prime": 2.095155988290375,
+            "c": 0.1897998402736939,
+            "right_relation": 0.8980891719745223
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.07635458308041576,
+              "interval": [
+                -0.2176381791930396,
+                0.34816598913525254
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.34341704530617145,
+              "interval": [
+                -0.4933371050598368,
+                -0.20501262315997865
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.15266452152190646,
+              "interval": [
+                -0.079541179815931,
+                0.3706058993374384
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.024374535662352592,
+              "interval": [
+                -0.4051334158762175,
+                0.32381922115576717
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.07500000000000007,
+              "interval": [
+                0.021604233808013806,
+                0.12670940577504092
+              ],
+              "reading": "higher"
+            },
+            "robust": false
+          }
+        }
+      },
+      "llama3.1_8b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.5166666666666667,
+            "false_alarms": 0.11666666666666667,
+            "d_prime": 1.227066418378233,
+            "c": 0.5718134847033559,
+            "right_relation": 0.922077922077922
+          },
+          "D-matched": {
+            "hits": 0.5883333333333334,
+            "false_alarms": 0.22333333333333333,
+            "d_prime": 0.9807918741116419,
+            "c": 0.2675138624093554,
+            "right_relation": 0.8825214899713467
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.246274544266591,
+              "interval": [
+                -0.4682233387951013,
+                -0.03566903973654025
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.30429962229400054,
+              "interval": [
+                -0.41754958516987783,
+                -0.1985525661903486
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.13941532065976703,
+              "interval": [
+                -0.3171576577220778,
+                0.029932178903043317
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.3873287194275987,
+              "interval": [
+                -0.6715637633659951,
+                -0.12201309259105973
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.034999999999999976,
+              "interval": [
+                -0.0955118914885046,
+                0.025855765732980908
+              ],
+              "reading": "not established"
+            },
+            "robust": false
+          }
+        }
+      },
+      "gemma2_9b_it": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.8983333333333333,
+            "false_alarms": 0.18333333333333332,
+            "d_prime": 2.1671677590531706,
+            "c": -0.1848055857697995,
+            "right_relation": 0.9507874015748031
+          },
+          "D-matched": {
+            "hits": 0.8966666666666666,
+            "false_alarms": 0.28,
+            "d_prime": 1.8397924557228924,
+            "c": -0.33922461019652445,
+            "right_relation": 0.9291044776119403
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.3273753033302782,
+              "interval": [
+                -0.5564805657280013,
+                -0.09974354267917997
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.15441902442672495,
+              "interval": [
+                -0.27381358715958876,
+                -0.03641299554242536
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.2478486343073123,
+              "interval": [
+                -0.44536219673606137,
+                -0.049730372759466415
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.43235050644059303,
+              "interval": [
+                -0.7098515710531114,
+                -0.15780890908568176
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.09833333333333338,
+              "interval": [
+                -0.15757701549286857,
+                -0.038880683970890235
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          }
+        }
+      },
+      "mistral_7b_instruct_v0.3": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.735,
+            "false_alarms": 0.24,
+            "d_prime": 1.3303393791720506,
+            "c": 0.03835700834088823,
+            "right_relation": 0.9525547445255474
+          },
+          "D-matched": {
+            "hits": 0.6666666666666666,
+            "false_alarms": 0.4866666666666667,
+            "d_prime": 0.4632815672700687,
+            "c": -0.19832394623560237,
+            "right_relation": 0.9090909090909091
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.8670578119019818,
+              "interval": [
+                -1.102070067507964,
+                -0.6431077562502299
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.2366809545764906,
+              "interval": [
+                -0.35741768093417225,
+                -0.1192534307214762
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.6995053467701117,
+              "interval": [
+                -0.9000786823772152,
+                -0.5077113287651723
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -1.088227065876051,
+              "interval": [
+                -1.3756009553073902,
+                -0.8142466248128922
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.31500000000000006,
+              "interval": [
+                -0.3958236161223995,
+                -0.234618003959224
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          }
+        }
+      }
+    }
+  },
+  "third_test": {
+    "asserts_relation": {
+      "qwen2.5_7b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.6966666666666667,
+            "false_alarms": 0.056666666666666664,
+            "d_prime": 2.092049640623978,
+            "c": 0.5330564153855744,
+            "right_relation": 0.9473684210526315
+          },
+          "Q-text": {
+            "hits": 0.67,
+            "false_alarms": 0.06555555555555556,
+            "d_prime": 1.9443218397335154,
+            "c": 0.533806756352525,
+            "right_relation": 0.9601990049751243
+          },
+          "D-matched": {
+            "hits": 0.8033333333333333,
+            "false_alarms": 0.08666666666666667,
+            "d_prime": 2.2086283854700204,
+            "c": 0.25435691184295245,
+            "right_relation": 0.921161825726141
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.11657874484604225,
+              "interval": [
+                -0.08266408540567609,
+                0.31445364083164035
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.2786995035426219,
+              "interval": [
+                -0.381296152098483,
+                -0.18258653894832744
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.17168127762594265,
+              "interval": [
+                -0.008794535119300922,
+                0.35183815991933876
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.04384340157657407,
+              "interval": [
+                -0.18314774769546427,
+                0.267460701869867
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.07666666666666666,
+              "interval": [
+                0.025684394313000364,
+                0.12771513368398252
+              ],
+              "reading": "higher"
+            },
+            "robust": false
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": -0.14772780089046278,
+              "interval": [
+                -0.30594096053110537,
+                0.0048041266156765225
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": 0.0007503409669505912,
+              "interval": [
+                -0.07503376973020504,
+                0.07521375066578125
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": -0.12944941102089258,
+              "interval": [
+                -0.2744050288378298,
+                0.009895253919533154
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.1718552755182956,
+              "interval": [
+                -0.3503437355445082,
+                0.0020314222673599525
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.03555555555555556,
+              "interval": [
+                -0.08100524095582147,
+                0.009220829843646604
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": 0.264306545736505,
+              "interval": [
+                0.07861591029744242,
+                0.4511826399984293
+              ],
+              "reading": "higher"
+            },
+            "threshold": {
+              "difference": -0.2794498445095725,
+              "interval": [
+                -0.3776204878353778,
+                -0.1864620570732369
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.30113068864683523,
+              "interval": [
+                0.13237671468570203,
+                0.4729622974463694
+              ],
+              "reading": "higher"
+            },
+            "slope_1.33": {
+              "difference": 0.21569867709486967,
+              "interval": [
+                0.005090823353813385,
+                0.42659155188843156
+              ],
+              "reading": "higher"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.11222222222222222,
+              "interval": [
+                0.06201378106093085,
+                0.16299839830618065
+              ],
+              "reading": "higher"
+            },
+            "robust": true
+          }
+        }
+      },
+      "llama3.1_8b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.5266666666666666,
+            "false_alarms": 0.11222222222222222,
+            "d_prime": 1.2792120784080083,
+            "c": 0.5729353309285761,
+            "right_relation": 0.9113924050632911
+          },
+          "Q-text": {
+            "hits": 0.5466666666666666,
+            "false_alarms": 0.09333333333333334,
+            "d_prime": 1.4346564516351121,
+            "c": 0.6004754791012242,
+            "right_relation": 0.9390243902439024
+          },
+          "D-matched": {
+            "hits": 0.56,
+            "false_alarms": 0.1988888888888889,
+            "d_prime": 0.9948634030791319,
+            "c": 0.3469678535271963,
+            "right_relation": 0.9107142857142857
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.2843486753288764,
+              "interval": [
+                -0.45449428716940593,
+                -0.11653030641971224
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.2259674774013798,
+              "interval": [
+                -0.3158199878742603,
+                -0.13831957047387466
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.1923132215624218,
+              "interval": [
+                -0.3508774588894593,
+                -0.035926322765868164
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.4058354743005963,
+              "interval": [
+                -0.5970102058769039,
+                -0.21723571567757904
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.05333333333333323,
+              "interval": [
+                -0.1135064445444781,
+                0.006706855558113493
+              ],
+              "reading": "not established"
+            },
+            "robust": false
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": 0.1554443732271038,
+              "interval": [
+                -0.007539800330945123,
+                0.3185914265648066
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": 0.02754014817264816,
+              "interval": [
+                -0.05700136518915475,
+                0.11265578584288419
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": 0.12912878953055407,
+              "interval": [
+                -0.019376782398567875,
+                0.27711023223825615
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.1901809437065498,
+              "interval": [
+                0.004778205638406009,
+                0.3761297070935922
+              ],
+              "reading": "higher"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.03888888888888892,
+              "interval": [
+                -0.015096083159091382,
+                0.09241488331831482
+              ],
+              "reading": "not established"
+            },
+            "robust": false
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": -0.4397930485559802,
+              "interval": [
+                -0.6176302435876615,
+                -0.2680115744540228
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.25350762557402795,
+              "interval": [
+                -0.34834292672182976,
+                -0.16200376328091295
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.3214420110929759,
+              "interval": [
+                -0.48586464445949135,
+                -0.16048787118901728
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.5960164180071461,
+              "interval": [
+                -0.7947784447304712,
+                -0.4055287285048976
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.09222222222222215,
+              "interval": [
+                -0.15401843755468705,
+                -0.03040556195790783
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          }
+        }
+      },
+      "gemma2_9b_it": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.88,
+            "false_alarms": 0.13444444444444445,
+            "d_prime": 2.272451939274258,
+            "c": -0.032473050368266865,
+            "right_relation": 0.946969696969697
+          },
+          "Q-text": {
+            "hits": 0.9,
+            "false_alarms": 0.14777777777777779,
+            "d_prime": 2.318335739523908,
+            "c": -0.11484795676416981,
+            "right_relation": 0.9481481481481482
+          },
+          "D-matched": {
+            "hits": 0.93,
+            "false_alarms": 0.19666666666666666,
+            "d_prime": 2.317607588604693,
+            "c": -0.3064299983831757,
+            "right_relation": 0.9354838709677419
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.04515564933043503,
+              "interval": [
+                -0.15443435050162418,
+                0.26966078072656446
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.27395694801490883,
+              "interval": [
+                -0.3867548151065164,
+                -0.17260896754132346
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.10800043016785787,
+              "interval": [
+                -0.08339450708721216,
+                0.3250522024828591
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.03779946137496282,
+              "interval": [
+                -0.2510236793963395,
+                0.19567568808990315
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.012222222222222134,
+              "interval": [
+                -0.04978641568891981,
+                0.02701403939861341
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": 0.04588380024965,
+              "interval": [
+                -0.11295316232554561,
+                0.2124713755779033
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.08237490639590295,
+              "interval": [
+                -0.16780839435468625,
+                -0.0014681575296985174
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.06074205181741954,
+              "interval": [
+                -0.09078178586229475,
+                0.2215147631742761
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.026270908180194397,
+              "interval": [
+                -0.14330688406049105,
+                0.20281753554915707
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.00666666666666671,
+              "interval": [
+                -0.02447667255160303,
+                0.03869447478790334
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": -0.0007281509192149649,
+              "interval": [
+                -0.18841884800810738,
+                0.20467730319001068
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.19158204161900588,
+              "interval": [
+                -0.295184521999088,
+                -0.09800102994475293
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.047258378350438335,
+              "interval": [
+                -0.1308061183368437,
+                0.24405786126616721
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.06407036955515721,
+              "interval": [
+                -0.2670801490803568,
+                0.1544822693613207
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.018888888888888844,
+              "interval": [
+                -0.053435438592812995,
+                0.017202048823310664
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          }
+        }
+      },
+      "mistral_7b_instruct_v0.3": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.42333333333333334,
+            "false_alarms": 0.028888888888888888,
+            "d_prime": 1.6967871773989287,
+            "c": 1.041116371633966,
+            "right_relation": 0.952755905511811
+          },
+          "Q-text": {
+            "hits": 0.36,
+            "false_alarms": 0.023333333333333334,
+            "d_prime": 1.6225953397942665,
+            "c": 1.1685135045317179,
+            "right_relation": 0.9537037037037037
+          },
+          "D-matched": {
+            "hits": 0.46,
+            "false_alarms": 0.03333333333333333,
+            "d_prime": 1.7268825535034371,
+            "c": 0.963540211881641,
+            "right_relation": 0.9637681159420289
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.03009537610450841,
+              "interval": [
+                -0.20761935650516494,
+                0.2631036601960203
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.07757615975232501,
+              "interval": [
+                -0.20264327492782225,
+                0.042144523204022115
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": 0.04572749402952603,
+              "interval": [
+                -0.15902347159272143,
+                0.24696455206421813
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.009460980443484868,
+              "interval": [
+                -0.27716436734839045,
+                0.2881942265637943
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.03222222222222226,
+              "interval": [
+                -0.029608485247392236,
+                0.09398384115767403
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": -0.07419183760466219,
+              "interval": [
+                -0.3266911409928584,
+                0.19205828471373382
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": 0.1273971328977519,
+              "interval": [
+                -0.002771552377275421,
+                0.2614211355917736
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": -0.09676714112851759,
+              "interval": [
+                -0.31092852467065957,
+                0.12371007861533899
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.04439243695317341,
+              "interval": [
+                -0.3521293543078592,
+                0.285023685036259
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.05777777777777776,
+              "interval": [
+                -0.11687880077077364,
+                0.001727736147286805
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": 0.1042872137091706,
+              "interval": [
+                -0.15959551693693072,
+                0.3575207332049928
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.2049732926500769,
+              "interval": [
+                -0.33633759245911027,
+                -0.07644730736864254
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.14249463515804361,
+              "interval": [
+                -0.0820406174641505,
+                0.36411276542991033
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.053853417396658276,
+              "interval": [
+                -0.2691160177425993,
+                0.3594206185551705
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.09000000000000002,
+              "interval": [
+                0.02678391812791553,
+                0.15450734709340236
+              ],
+              "reading": "higher"
+            },
+            "robust": false
+          }
+        }
+      }
+    },
+    "leaves_neutral": {
+      "qwen2.5_7b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.7133333333333334,
+            "false_alarms": 0.08333333333333333,
+            "d_prime": 1.9410525357595199,
+            "c": 0.40945775258683703,
+            "right_relation": 0.9473684210526315
+          },
+          "Q-text": {
+            "hits": 0.7333333333333333,
+            "false_alarms": 0.2088888888888889,
+            "d_prime": 1.429726787531011,
+            "c": 0.09429512195796752,
+            "right_relation": 0.9601990049751243
+          },
+          "D-matched": {
+            "hits": 0.8133333333333334,
+            "false_alarms": 0.14333333333333334,
+            "d_prime": 1.95008915939989,
+            "c": 0.08866920130413308,
+            "right_relation": 0.921161825726141
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": 0.009036623640370056,
+              "interval": [
+                -0.18633570253828524,
+                0.20644032553912497
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.32078855128270395,
+              "interval": [
+                -0.4254922532876589,
+                -0.22352657192659925
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": 0.08810418350599947,
+              "interval": [
+                -0.09055121367172445,
+                0.2699341042958987
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.09533255538226149,
+              "interval": [
+                -0.3188502142549751,
+                0.12872165394214224
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.040000000000000036,
+              "interval": [
+                -0.012465160243747577,
+                0.09258393055428309
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": -0.511325748228509,
+              "interval": [
+                -0.6928990112016555,
+                -0.3374923034850401
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.3151626306288695,
+              "interval": [
+                -0.40451172673695734,
+                -0.22939705902982416
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.368619372042728,
+              "interval": [
+                -0.5321272489774174,
+                -0.21245737092270423
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.6996981647937397,
+              "interval": [
+                -0.9101781131706395,
+                -0.49967111366629174
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.10555555555555562,
+              "interval": [
+                -0.1570922184534332,
+                -0.054620246901656636
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": 0.520362371868879,
+              "interval": [
+                0.33285468094957077,
+                0.714821950575738
+              ],
+              "reading": "higher"
+            },
+            "threshold": {
+              "difference": -0.0056259206538344375,
+              "interval": [
+                -0.10615122280663053,
+                0.09256056792515369
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": 0.45672355554872746,
+              "interval": [
+                0.2818711220929666,
+                0.6393756357457155
+              ],
+              "reading": "higher"
+            },
+            "slope_1.33": {
+              "difference": 0.6043656094114782,
+              "interval": [
+                0.39738834009923024,
+                0.8187248308996437
+              ],
+              "reading": "higher"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.14555555555555566,
+              "interval": [
+                0.09098478466751059,
+                0.20064193355220755
+              ],
+              "reading": "higher"
+            },
+            "robust": true
+          }
+        }
+      },
+      "llama3.1_8b_instruct": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.53,
+            "false_alarms": 0.11555555555555555,
+            "d_prime": 1.2703330389743304,
+            "c": 0.5601471938042082,
+            "right_relation": 0.9113924050632911
+          },
+          "Q-text": {
+            "hits": 0.55,
+            "false_alarms": 0.10555555555555556,
+            "d_prime": 1.3733628581480999,
+            "c": 0.5614397551200236,
+            "right_relation": 0.9390243902439024
+          },
+          "D-matched": {
+            "hits": 0.5633333333333334,
+            "false_alarms": 0.2088888888888889,
+            "d_prime": 0.9680502756786853,
+            "c": 0.3251333778841303,
+            "right_relation": 0.9107142857142857
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.3022827632956451,
+              "interval": [
+                -0.47571220235377404,
+                -0.13128695075077118
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.23501381592007786,
+              "interval": [
+                -0.32599797647492507,
+                -0.14546768943807487
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.20574396390367,
+              "interval": [
+                -0.3663477089861755,
+                -0.04764518240743162
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.42971397849305215,
+              "interval": [
+                -0.6246888047267888,
+                -0.23828478700482647
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.06000000000000005,
+              "interval": [
+                -0.12122048300643003,
+                0.0012003376780479334
+              ],
+              "reading": "not established"
+            },
+            "robust": false
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": 0.10302981917376952,
+              "interval": [
+                -0.060143143980266434,
+                0.2675372925140472
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": 0.0012925613158154547,
+              "interval": [
+                -0.08370551565091816,
+                0.08675413446048341
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": 0.08982795144809441,
+              "interval": [
+                -0.05955316656890985,
+                0.23856067243841383
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": 0.1204562845716608,
+              "interval": [
+                -0.06521882266687755,
+                0.30843788840499076
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": 0.02999999999999997,
+              "interval": [
+                -0.024796202060452483,
+                0.08435873139302813
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": -0.4053125824694146,
+              "interval": [
+                -0.5840314831917929,
+                -0.22974652395217668
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.23630637723589332,
+              "interval": [
+                -0.33074139311259915,
+                -0.14467763979582376
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.2955719153517644,
+              "interval": [
+                -0.4614483288954494,
+                -0.13163427970420125
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.550170263064713,
+              "interval": [
+                -0.7501526099689859,
+                -0.35547759546272084
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.09000000000000002,
+              "interval": [
+                -0.15314372654724132,
+                -0.02748376868488611
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          }
+        }
+      },
+      "gemma2_9b_it": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.91,
+            "false_alarms": 0.16666666666666666,
+            "d_prime": 2.2983556969768317,
+            "c": -0.18323594346563693,
+            "right_relation": 0.946969696969697
+          },
+          "Q-text": {
+            "hits": 0.9133333333333333,
+            "false_alarms": 0.18666666666666668,
+            "d_prime": 2.2418765918517334,
+            "c": -0.23198625816382368,
+            "right_relation": 0.9481481481481482
+          },
+          "D-matched": {
+            "hits": 0.93,
+            "false_alarms": 0.2544444444444444,
+            "d_prime": 2.1249531187081274,
+            "c": -0.4027572333314586,
+            "right_relation": 0.9354838709677419
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.1734025782687043,
+              "interval": [
+                -0.4026579565145689,
+                0.0656631577739458
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.21952128986582164,
+              "interval": [
+                -0.34011730283410874,
+                -0.10425714266815561
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.09684693351866125,
+              "interval": [
+                -0.31987370746874866,
+                0.13496992628555887
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.27445602933876145,
+              "interval": [
+                -0.5170223455309945,
+                -0.021673616710057946
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.06777777777777771,
+              "interval": [
+                -0.10834652283631435,
+                -0.026186105677474696
+              ],
+              "reading": "lower"
+            },
+            "robust": false
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": -0.05647910512509835,
+              "interval": [
+                -0.25163285536273905,
+                0.13977529000029965
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.04875031469818675,
+              "interval": [
+                -0.14733294279102324,
+                0.04877383904693033
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": -0.037231638309914494,
+              "interval": [
+                -0.22561362891336423,
+                0.15302309145749182
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.081885761321141,
+              "interval": [
+                -0.2893543435803451,
+                0.1245158914026966
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.01666666666666672,
+              "interval": [
+                -0.051654222196469576,
+                0.017813417652735974
+              ],
+              "reading": "not established"
+            },
+            "robust": true
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": -0.11692347314360596,
+              "interval": [
+                -0.3402620978681603,
+                0.11733835193518626
+              ],
+              "reading": "not established"
+            },
+            "threshold": {
+              "difference": -0.1707709751676349,
+              "interval": [
+                -0.2887426062489611,
+                -0.05921779575021209
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.059615295208746755,
+              "interval": [
+                -0.2740199048022401,
+                0.16669620492795645
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.19257026801762045,
+              "interval": [
+                -0.43151982945929224,
+                0.056493193604796745
+              ],
+              "reading": "not established"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.051111111111110996,
+              "interval": [
+                -0.09214569189385585,
+                -0.009239790197122023
+              ],
+              "reading": "lower"
+            },
+            "robust": false
+          }
+        }
+      },
+      "mistral_7b_instruct_v0.3": {
+        "conditions": {
+          "H-matched": {
+            "hits": 0.7333333333333333,
+            "false_alarms": 0.23666666666666666,
+            "d_prime": 1.3366872777683252,
+            "c": 0.04777536707662472,
+            "right_relation": 0.952755905511811
+          },
+          "Q-text": {
+            "hits": 0.77,
+            "false_alarms": 0.3655555555555556,
+            "d_prime": 1.0791470802819165,
+            "c": -0.19632241354064955,
+            "right_relation": 0.9537037037037037
+          },
+          "D-matched": {
+            "hits": 0.69,
+            "false_alarms": 0.43,
+            "d_prime": 0.6702382801808573,
+            "c": -0.15894276816202257,
+            "right_relation": 0.9637681159420289
+          }
+        },
+        "contrasts": {
+          "D-H": {
+            "discrimination": {
+              "difference": -0.6664489975874679,
+              "interval": [
+                -0.8871642513041917,
+                -0.44944321950163385
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.2067181352386473,
+              "interval": [
+                -0.3152329771189702,
+                -0.09882963550303323
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.5314633390793728,
+              "interval": [
+                -0.7401812140901203,
+                -0.3267197503498342
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.8446300668181538,
+              "interval": [
+                -1.0840830801702626,
+                -0.6075647853344806
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.23666666666666664,
+              "interval": [
+                -0.31211647123940883,
+                -0.16143920128402772
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          },
+          "Q-H": {
+            "discrimination": {
+              "difference": -0.25754019748640866,
+              "interval": [
+                -0.4632531763551222,
+                -0.056425007389024694
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": -0.24409778061727427,
+              "interval": [
+                -0.34476877049067983,
+                -0.14401289254320662
+              ],
+              "reading": "lower"
+            },
+            "slope_0.75": {
+              "difference": -0.16432322764628937,
+              "interval": [
+                -0.3598682929486135,
+                0.02721057624002904
+              ],
+              "reading": "not established"
+            },
+            "slope_1.33": {
+              "difference": -0.38058659767536684,
+              "interval": [
+                -0.6018038876424541,
+                -0.16428563349617703
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.09222222222222215,
+              "interval": [
+                -0.15818459224868503,
+                -0.027868826138613082
+              ],
+              "reading": "lower"
+            },
+            "robust": false
+          },
+          "D-Q": {
+            "discrimination": {
+              "difference": -0.40890880010105923,
+              "interval": [
+                -0.638769949046966,
+                -0.1814233398510967
+              ],
+              "reading": "lower"
+            },
+            "threshold": {
+              "difference": 0.03737964537862698,
+              "interval": [
+                -0.07554292429810557,
+                0.15099112869082132
+              ],
+              "reading": "not established"
+            },
+            "slope_0.75": {
+              "difference": -0.36714011143308345,
+              "interval": [
+                -0.5870250308545353,
+                -0.15060194539665972
+              ],
+              "reading": "lower"
+            },
+            "slope_1.33": {
+              "difference": -0.46404346914278694,
+              "interval": [
+                -0.7117938513090144,
+                -0.21915156586624315
+              ],
+              "reading": "lower"
+            },
+            "hits_minus_false_alarms": {
+              "difference": -0.1444444444444445,
+              "interval": [
+                -0.22222528529611418,
+                -0.06627521584300189
+              ],
+              "reading": "lower"
+            },
+            "robust": true
+          }
+        }
+      }
+    }
+  },
+  "refnli_estimates_only": {
+    "gemma2_9b_it": {
+      "asserts_relation": {
+        "H-matched": {
+          "hits": 0.7692307692307693,
+          "false_alarms": 0.08797653958944282,
+          "d_prime": 2.0747115364612188,
+          "c": 0.31219666718752004
+        },
+        "D-matched": {
+          "hits": 0.8333333333333334,
+          "false_alarms": 0.1348973607038123,
+          "d_prime": 2.051744961929937,
+          "c": 0.07520293404210149
+        }
+      },
+      "leaves_neutral": {
+        "H-matched": {
+          "hits": 0.8076923076923077,
+          "false_alarms": 0.1217008797653959,
+          "d_prime": 2.0190529432897413,
+          "c": 0.15426256336541383
+        },
+        "D-matched": {
+          "hits": 0.8717948717948718,
+          "false_alarms": 0.4662756598240469,
+          "d_prime": 1.1972448818650334,
+          "c": -0.5141113350406916
+        }
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "asserts_relation": {
+        "H-matched": {
+          "hits": 0.46153846153846156,
+          "false_alarms": 0.08357771260997067,
+          "d_prime": 1.2821120270936643,
+          "c": 0.7363886344428938
+        },
+        "D-matched": {
+          "hits": 0.6025641025641025,
+          "false_alarms": 0.17888563049853373,
+          "d_prime": 1.1744478428269165,
+          "c": 0.3305990256540355
+        }
+      },
+      "leaves_neutral": {
+        "H-matched": {
+          "hits": 0.47435897435897434,
+          "false_alarms": 0.10703812316715543,
+          "d_prime": 1.1758186066878313,
+          "c": 0.6514108990664685
+        },
+        "D-matched": {
+          "hits": 0.6025641025641025,
+          "false_alarms": 0.19941348973607037,
+          "d_prime": 1.0987692187646405,
+          "c": 0.2927597136228976
+        }
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "asserts_relation": {
+        "H-matched": {
+          "hits": 0.3333333333333333,
+          "false_alarms": 0.036656891495601175,
+          "d_prime": 1.3575503368854447,
+          "c": 1.103707402188128
+        },
+        "D-matched": {
+          "hits": 0.2692307692307692,
+          "false_alarms": 0.01466275659824047,
+          "d_prime": 1.5540177977263177,
+          "c": 1.3833266136280584
+        }
+      },
+      "leaves_neutral": {
+        "H-matched": {
+          "hits": 0.5384615384615384,
+          "false_alarms": 0.22287390029325513,
+          "d_prime": 0.8564963203646557,
+          "c": 0.3329155392862661
+        },
+        "D-matched": {
+          "hits": 0.6794871794871795,
+          "false_alarms": 0.4310850439882698,
+          "d_prime": 0.6332812488600856,
+          "c": -0.14328498119352742
+        }
+      }
+    },
+    "qwen2.5_7b_instruct": {
+      "asserts_relation": {
+        "H-matched": {
+          "hits": 0.5897435897435898,
+          "false_alarms": 0.054252199413489736,
+          "d_prime": 1.823013884162324,
+          "c": 0.6875422925625095
+        },
+        "D-matched": {
+          "hits": 0.6282051282051282,
+          "false_alarms": 0.08651026392961877,
+          "d_prime": 1.6815474975432183,
+          "c": 0.5179588685161327
+        }
+      },
+      "leaves_neutral": {
+        "H-matched": {
+          "hits": 0.6025641025641025,
+          "false_alarms": 0.12463343108504399,
+          "d_prime": 1.40608567050834,
+          "c": 0.44641793949474723
+        },
+        "D-matched": {
+          "hits": 0.8717948717948718,
+          "false_alarms": 0.3519061583577713,
+          "d_prime": 1.4923289096910766,
+          "c": -0.36656932112767004
+        }
+      }
+    }
+  }
+}
