@@ -1,0 +1,738 @@
+{
+  "rows": 1200,
+  "rows_per_class": {
+    "neutral": 900,
+    "contradiction": 150,
+    "entailment": 150
+  },
+  "replicates": 50000,
+  "seed": 20260928,
+  "neutral_recall": {
+    "qwen2.5_7b_instruct": {
+      "recall": {
+        "H-matched": 0.9166666666666666,
+        "Q-text": 0.7911111111111111,
+        "D-matched": 0.8566666666666667
+      },
+      "questions": {
+        "difference": -0.12555555555555553,
+        "level": 0.99375,
+        "interval": [
+          -0.1611111111111111,
+          -0.09111111111111103
+        ],
+        "reading": "below zero"
+      },
+      "fields": {
+        "difference": 0.06555555555555559,
+        "level": 0.99375,
+        "interval": [
+          0.02777777777777779,
+          0.10333333333333339
+        ],
+        "reading": "above zero"
+      },
+      "full": {
+        "difference": -0.05999999999999994,
+        "level": 0.95,
+        "interval": [
+          -0.08333333333333337,
+          -0.036666666666666625
+        ],
+        "reading": "below zero"
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "recall": {
+        "H-matched": 0.8844444444444445,
+        "Q-text": 0.8944444444444445,
+        "D-matched": 0.7911111111111111
+      },
+      "questions": {
+        "difference": 0.010000000000000009,
+        "level": 0.99375,
+        "interval": [
+          -0.01777777777777778,
+          0.0377777777777778
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.10333333333333339,
+        "level": 0.99375,
+        "interval": [
+          -0.13777777777777778,
+          -0.07000000000000006
+        ],
+        "reading": "below zero"
+      },
+      "full": {
+        "difference": -0.09333333333333338,
+        "level": 0.95,
+        "interval": [
+          -0.11777777777777776,
+          -0.06888888888888889
+        ],
+        "reading": "below zero"
+      }
+    },
+    "gemma2_9b_it": {
+      "recall": {
+        "H-matched": 0.8333333333333334,
+        "Q-text": 0.8133333333333334,
+        "D-matched": 0.7455555555555555
+      },
+      "questions": {
+        "difference": -0.020000000000000018,
+        "level": 0.99375,
+        "interval": [
+          -0.04777777777777781,
+          0.00666666666666671
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.06777777777777783,
+        "level": 0.99375,
+        "interval": [
+          -0.10777777777777775,
+          -0.028888888888888853
+        ],
+        "reading": "below zero"
+      },
+      "full": {
+        "difference": -0.08777777777777784,
+        "level": 0.95,
+        "interval": [
+          -0.1133333333333334,
+          -0.06222222222222218
+        ],
+        "reading": "below zero"
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "recall": {
+        "H-matched": 0.7633333333333333,
+        "Q-text": 0.6344444444444445,
+        "D-matched": 0.57
+      },
+      "questions": {
+        "difference": -0.12888888888888883,
+        "level": 0.99375,
+        "interval": [
+          -0.17333333333333334,
+          -0.0855555555555555
+        ],
+        "reading": "below zero"
+      },
+      "fields": {
+        "difference": -0.06444444444444453,
+        "level": 0.99375,
+        "interval": [
+          -0.12111111111111106,
+          -0.007777777777777772
+        ],
+        "reading": "below zero"
+      },
+      "full": {
+        "difference": -0.19333333333333336,
+        "level": 0.95,
+        "interval": [
+          -0.23222222222222222,
+          -0.15555555555555556
+        ],
+        "reading": "below zero"
+      }
+    }
+  },
+  "neutral_recall_ambiguous_as_neutral": {
+    "qwen2.5_7b_instruct": {
+      "recall": {
+        "H-matched": 0.9433333333333334,
+        "Q-text": 0.9344444444444444,
+        "D-matched": 0.9133333333333333
+      },
+      "questions": {
+        "difference": -0.008888888888888946,
+        "level": 0.99375,
+        "interval": [
+          -0.02444444444444449,
+          0.006666666666666599
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.02111111111111108,
+        "level": 0.99375,
+        "interval": [
+          -0.043333333333333335,
+          0.0011111111111110628
+        ],
+        "reading": "not established"
+      },
+      "full": {
+        "difference": -0.030000000000000027,
+        "level": 0.95,
+        "interval": [
+          -0.046666666666666745,
+          -0.013333333333333308
+        ],
+        "reading": "below zero"
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "recall": {
+        "H-matched": 0.8877777777777778,
+        "Q-text": 0.9066666666666666,
+        "D-matched": 0.8011111111111111
+      },
+      "questions": {
+        "difference": 0.018888888888888844,
+        "level": 0.99375,
+        "interval": [
+          -0.007777777777777772,
+          0.04555555555555557
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.10555555555555551,
+        "level": 0.99375,
+        "interval": [
+          -0.13777777777777778,
+          -0.07444444444444454
+        ],
+        "reading": "below zero"
+      },
+      "full": {
+        "difference": -0.08666666666666667,
+        "level": 0.95,
+        "interval": [
+          -0.10999999999999999,
+          -0.06333333333333335
+        ],
+        "reading": "below zero"
+      }
+    },
+    "gemma2_9b_it": {
+      "recall": {
+        "H-matched": 0.8655555555555555,
+        "Q-text": 0.8522222222222222,
+        "D-matched": 0.8033333333333333
+      },
+      "questions": {
+        "difference": -0.013333333333333308,
+        "level": 0.99375,
+        "interval": [
+          -0.03555555555555556,
+          0.007777777777777772
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.04888888888888887,
+        "level": 0.99375,
+        "interval": [
+          -0.08000000000000007,
+          -0.01777777777777778
+        ],
+        "reading": "below zero"
+      },
+      "full": {
+        "difference": -0.06222222222222218,
+        "level": 0.95,
+        "interval": [
+          -0.08333333333333337,
+          -0.0411111111111111
+        ],
+        "reading": "below zero"
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "recall": {
+        "H-matched": 0.9711111111111111,
+        "Q-text": 0.9766666666666667,
+        "D-matched": 0.9666666666666667
+      },
+      "questions": {
+        "difference": 0.005555555555555536,
+        "level": 0.99375,
+        "interval": [
+          -0.012222222222222245,
+          0.02444444444444438
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.010000000000000009,
+        "level": 0.99375,
+        "interval": [
+          -0.028888888888888853,
+          0.007777777777777772
+        ],
+        "reading": "not established"
+      },
+      "full": {
+        "difference": -0.004444444444444473,
+        "level": 0.95,
+        "interval": [
+          -0.01666666666666672,
+          0.007777777777777772
+        ],
+        "reading": "not established"
+      }
+    }
+  },
+  "other_classes_recall": {
+    "qwen2.5_7b_instruct": {
+      "recall": {
+        "H-matched": 0.66,
+        "Q-text": 0.6433333333333333,
+        "D-matched": 0.74
+      },
+      "questions": {
+        "difference": -0.01666666666666672,
+        "level": 0.95,
+        "interval": [
+          -0.05685618729096986,
+          0.023489932885906062
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": 0.09666666666666668,
+        "level": 0.95,
+        "interval": [
+          0.050000000000000044,
+          0.14381270903010035
+        ],
+        "reading": "above zero"
+      },
+      "full": {
+        "difference": 0.07999999999999996,
+        "level": 0.95,
+        "interval": [
+          0.029900332225913595,
+          0.13043478260869568
+        ],
+        "reading": "above zero"
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "recall": {
+        "H-matched": 0.48,
+        "Q-text": 0.5133333333333333,
+        "D-matched": 0.51
+      },
+      "questions": {
+        "difference": 0.033333333333333326,
+        "level": 0.95,
+        "interval": [
+          -0.016778523489932917,
+          0.08389261744966442
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": -0.0033333333333332993,
+        "level": 0.95,
+        "interval": [
+          -0.05960264900662249,
+          0.05315614617940195
+        ],
+        "reading": "not established"
+      },
+      "full": {
+        "difference": 0.030000000000000027,
+        "level": 0.95,
+        "interval": [
+          -0.02341137123745818,
+          0.08333333333333331
+        ],
+        "reading": "not established"
+      }
+    },
+    "gemma2_9b_it": {
+      "recall": {
+        "H-matched": 0.8333333333333334,
+        "Q-text": 0.8533333333333334,
+        "D-matched": 0.87
+      },
+      "questions": {
+        "difference": 0.020000000000000018,
+        "level": 0.95,
+        "interval": [
+          -0.0066225165562914245,
+          0.046666666666666745
+        ],
+        "reading": "not established"
+      },
+      "fields": {
+        "difference": 0.016666666666666607,
+        "level": 0.95,
+        "interval": [
+          -0.010067114093959773,
+          0.046666666666666634
+        ],
+        "reading": "not established"
+      },
+      "full": {
+        "difference": 0.036666666666666625,
+        "level": 0.95,
+        "interval": [
+          0.006688963210702337,
+          0.06688963210702337
+        ],
+        "reading": "above zero"
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "recall": {
+        "H-matched": 0.4033333333333333,
+        "Q-text": 0.3433333333333333,
+        "D-matched": 0.44333333333333336
+      },
+      "questions": {
+        "difference": -0.06,
+        "level": 0.95,
+        "interval": [
+          -0.11627906976744184,
+          -0.0033557046979865723
+        ],
+        "reading": "below zero"
+      },
+      "fields": {
+        "difference": 0.10000000000000003,
+        "level": 0.95,
+        "interval": [
+          0.03691275167785235,
+          0.1616161616161616
+        ],
+        "reading": "above zero"
+      },
+      "full": {
+        "difference": 0.040000000000000036,
+        "level": 0.95,
+        "interval": [
+          -0.019999999999999962,
+          0.09966777408637878
+        ],
+        "reading": "not established"
+      }
+    }
+  },
+  "answers_by_class": {
+    "qwen2.5_7b_instruct": {
+      "H-matched": {
+        "entailment": {
+          "entailment": 113,
+          "contradiction": 3,
+          "neutral": 30,
+          "ambiguous": 4,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 8,
+          "contradiction": 85,
+          "neutral": 56,
+          "ambiguous": 1,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 38,
+          "contradiction": 13,
+          "neutral": 825,
+          "ambiguous": 24,
+          "invalid": 0
+        }
+      },
+      "Q-text": {
+        "entailment": {
+          "entailment": 106,
+          "contradiction": 4,
+          "neutral": 32,
+          "ambiguous": 8,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 4,
+          "contradiction": 87,
+          "neutral": 48,
+          "ambiguous": 11,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 42,
+          "contradiction": 16,
+          "neutral": 712,
+          "ambiguous": 129,
+          "invalid": 1
+        }
+      },
+      "D-matched": {
+        "entailment": {
+          "entailment": 105,
+          "contradiction": 18,
+          "neutral": 27,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 1,
+          "contradiction": 117,
+          "neutral": 29,
+          "ambiguous": 3,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 34,
+          "contradiction": 44,
+          "neutral": 771,
+          "ambiguous": 51,
+          "invalid": 0
+        }
+      }
+    },
+    "llama3.1_8b_instruct": {
+      "H-matched": {
+        "entailment": {
+          "entailment": 97,
+          "contradiction": 3,
+          "neutral": 50,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 11,
+          "contradiction": 47,
+          "neutral": 91,
+          "ambiguous": 1,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 87,
+          "contradiction": 14,
+          "neutral": 796,
+          "ambiguous": 3,
+          "invalid": 0
+        }
+      },
+      "Q-text": {
+        "entailment": {
+          "entailment": 99,
+          "contradiction": 1,
+          "neutral": 49,
+          "ambiguous": 1,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 9,
+          "contradiction": 55,
+          "neutral": 86,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 75,
+          "contradiction": 9,
+          "neutral": 805,
+          "ambiguous": 11,
+          "invalid": 0
+        }
+      },
+      "D-matched": {
+        "entailment": {
+          "entailment": 122,
+          "contradiction": 1,
+          "neutral": 26,
+          "ambiguous": 1,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 14,
+          "contradiction": 31,
+          "neutral": 105,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 179,
+          "contradiction": 0,
+          "neutral": 712,
+          "ambiguous": 9,
+          "invalid": 0
+        }
+      }
+    },
+    "gemma2_9b_it": {
+      "H-matched": {
+        "entailment": {
+          "entailment": 134,
+          "contradiction": 6,
+          "neutral": 8,
+          "ambiguous": 2,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 8,
+          "contradiction": 116,
+          "neutral": 19,
+          "ambiguous": 7,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 93,
+          "contradiction": 28,
+          "neutral": 750,
+          "ambiguous": 29,
+          "invalid": 0
+        }
+      },
+      "Q-text": {
+        "entailment": {
+          "entailment": 135,
+          "contradiction": 5,
+          "neutral": 9,
+          "ambiguous": 1,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 9,
+          "contradiction": 121,
+          "neutral": 17,
+          "ambiguous": 3,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 105,
+          "contradiction": 28,
+          "neutral": 732,
+          "ambiguous": 35,
+          "invalid": 0
+        }
+      },
+      "D-matched": {
+        "entailment": {
+          "entailment": 134,
+          "contradiction": 8,
+          "neutral": 8,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 10,
+          "contradiction": 127,
+          "neutral": 13,
+          "ambiguous": 0,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 105,
+          "contradiction": 72,
+          "neutral": 671,
+          "ambiguous": 52,
+          "invalid": 0
+        }
+      }
+    },
+    "mistral_7b_instruct_v0.3": {
+      "H-matched": {
+        "entailment": {
+          "entailment": 72,
+          "contradiction": 2,
+          "neutral": 37,
+          "ambiguous": 39,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 4,
+          "contradiction": 49,
+          "neutral": 43,
+          "ambiguous": 54,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 16,
+          "contradiction": 9,
+          "neutral": 687,
+          "ambiguous": 187,
+          "invalid": 1
+        }
+      },
+      "Q-text": {
+        "entailment": {
+          "entailment": 61,
+          "contradiction": 2,
+          "neutral": 41,
+          "ambiguous": 46,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 3,
+          "contradiction": 42,
+          "neutral": 28,
+          "ambiguous": 77,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 14,
+          "contradiction": 7,
+          "neutral": 571,
+          "ambiguous": 308,
+          "invalid": 0
+        }
+      },
+      "D-matched": {
+        "entailment": {
+          "entailment": 77,
+          "contradiction": 3,
+          "neutral": 54,
+          "ambiguous": 16,
+          "invalid": 0
+        },
+        "contradiction": {
+          "entailment": 2,
+          "contradiction": 56,
+          "neutral": 39,
+          "ambiguous": 53,
+          "invalid": 0
+        },
+        "neutral": {
+          "entailment": 22,
+          "contradiction": 8,
+          "neutral": 513,
+          "ambiguous": 357,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "assessment_within_two_sentences": {
+    "qwen2.5_7b_instruct": {
+      "H-matched": 0.9791666666666666,
+      "Q-text": 0.83
+    },
+    "llama3.1_8b_instruct": {
+      "H-matched": 0.9983333333333333,
+      "Q-text": 0.985
+    },
+    "gemma2_9b_it": {
+      "H-matched": 0.9941666666666666,
+      "Q-text": 0.9716666666666667
+    },
+    "mistral_7b_instruct_v0.3": {
+      "H-matched": 0.9616666666666667,
+      "Q-text": 0.845
+    }
+  },
+  "common_explanation": [
+    "fields"
+  ],
+  "common_explanation_ambiguous_as_neutral": [],
+  "outputs_sha256": "7585ae3bd78fbca4234817edc70e7f265e31118a51b0f93f1a63f5f2c6e7471c",
+  "identity": {
+    "fields.py": "7f2a4185d0b998639ae5703a5eea7748eff4d3289d1ded73450b6ef28e803a00",
+    "q_text_instruction.txt": "75c50aeddc43c3661e76b02fdbd01047f0542094aaba009b2aa53009c3b6fa55"
+  },
+  "manifest_sha256": "5501214b637d80021452925cb87ce1f545c35b17f7d13acc16c335fc4adac173"
+}

@@ -23,6 +23,20 @@ D-matched was more accurate for Qwen. It was less accurate for Mistral only when
 Gemma, which does not show that the two prompts are equivalent. The AmbiFC test was designed after the RefNLI results were known; its protocol and code were
 published here before sampling, with one amendment.
 
+**Questions or fields? (third test, 1,200 new AmbiFC pairs).** In both earlier tests, every model recognized fewer *neutral* pairs with D-matched. The third test adds Q-text, a
+prompt that asks the D-matched questions but takes the answer in free text. The table gives differences in recall for *neutral*, in percentage points, with simultaneous 99.375% intervals.
+
+| Model | Questions: Q-text minus H-matched | Fields: D-matched minus Q-text | Fields, *ambiguous* read as *neutral* |
+|---|---|---|---|
+| Qwen2.5-7B | −12.6 [−16.1, −9.1] | +6.6 [+2.8, +10.3] | −2.1 [−4.3, +0.1] |
+| Llama-3.1-8B | +1.0 [−1.8, +3.8] | −10.3 [−13.8, −7.0] | −10.6 [−13.8, −7.4] |
+| Gemma-2-9B | −2.0 [−4.8, +0.7] | −6.8 [−10.8, −2.9] | −4.9 [−8.0, −1.8] |
+| Mistral-7B-v0.3 | −12.9 [−17.3, −8.6] | −6.4 [−12.1, −0.8] | −1.0 [−2.9, +0.8] |
+
+The step to closed fields lowered neutral recall in three of the four models, which meets the criterion fixed in advance for a common explanation, and raised it for Qwen. The criterion is
+not met when *ambiguous* is read as *neutral*: the loss then remains for Llama and Gemma only. The two prompts also differ in wording and length, so the loss cannot be
+attributed to the fields alone. This test was designed after the first two, and its protocol, prompt and code were published here before sampling. It is the last test of the study.
+
 ## Contents
 
 | Path | Content |
@@ -34,7 +48,8 @@ published here before sampling, with one amendment.
 | `audit/`, `results/` | Validation, format and determinism reports |
 | `ambifc/` | Protocol and code of the second test, on AmbiFC, fixed before sampling and before any model output |
 | `ambifc/results/` | Aggregate results, sample manifest and run reports of the AmbiFC test |
-| `ambifc_fields/` | Protocol, new prompt and code of a last experiment, on unused AmbiFC pages: do the questions or the closed fields go with the loss of neutral answers? Fixed before sampling; no results yet |
+| `ambifc_fields/` | Protocol, prompt and code of the third test, on unused AmbiFC pages, fixed before sampling |
+| `ambifc_fields/results/` | Aggregate results, sample manifest and run reports of the third test |
 | `FILES_SHA256.txt` | SHA-256 of each file copied from the original study repository |
 | `EXCLUDED_FILES.csv` | Files left out of this copy, with their SHA-256 and the reason |
 

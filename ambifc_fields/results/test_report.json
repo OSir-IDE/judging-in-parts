@@ -1,0 +1,134 @@
+{
+  "header": {
+    "mode": "test",
+    "inputs_sha256": "fa9de9559f6b486f2d03c74b88c62697542a326ea5690919e780b1e0ab2192a4",
+    "manifest_sha256": "5501214b637d80021452925cb87ce1f545c35b17f7d13acc16c335fc4adac173",
+    "run_sha256": "83f30e885118e0fe559a3040d5b095678445ef53fa2c74c9acdfcd61c734a8e8",
+    "common_sha256": "46272022da3920282a4f1ade99b0c53f8d1d142a23cc80da59318de53d727c24",
+    "runner_sha256": "d206c2013454eed24e60500d18cb5d60abd1f78b21273f1740c08fba023eb1bf"
+  },
+  "outputs_sha256": "7585ae3bd78fbca4234817edc70e7f265e31118a51b0f93f1a63f5f2c6e7471c",
+  "outputs": 14400,
+  "table": [
+    {
+      "model": "qwen2.5_7b_instruct",
+      "condition": "H-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 84,
+      "max_prompt_tokens": 1739,
+      "passed": true
+    },
+    {
+      "model": "qwen2.5_7b_instruct",
+      "condition": "Q-text",
+      "rows": 1200,
+      "invalid": 1,
+      "hit_token_limit": 0,
+      "max_output_tokens": 103,
+      "max_prompt_tokens": 1831,
+      "passed": true
+    },
+    {
+      "model": "qwen2.5_7b_instruct",
+      "condition": "D-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 45,
+      "max_prompt_tokens": 1956,
+      "passed": true
+    },
+    {
+      "model": "llama3.1_8b_instruct",
+      "condition": "H-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 76,
+      "max_prompt_tokens": 1721,
+      "passed": true
+    },
+    {
+      "model": "llama3.1_8b_instruct",
+      "condition": "Q-text",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 92,
+      "max_prompt_tokens": 1813,
+      "passed": true
+    },
+    {
+      "model": "llama3.1_8b_instruct",
+      "condition": "D-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 47,
+      "max_prompt_tokens": 1938,
+      "passed": true
+    },
+    {
+      "model": "gemma2_9b_it",
+      "condition": "H-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 64,
+      "max_prompt_tokens": 1728,
+      "passed": true
+    },
+    {
+      "model": "gemma2_9b_it",
+      "condition": "Q-text",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 78,
+      "max_prompt_tokens": 1824,
+      "passed": true
+    },
+    {
+      "model": "gemma2_9b_it",
+      "condition": "D-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 48,
+      "max_prompt_tokens": 1974,
+      "passed": true
+    },
+    {
+      "model": "mistral_7b_instruct_v0.3",
+      "condition": "H-matched",
+      "rows": 1200,
+      "invalid": 1,
+      "hit_token_limit": 0,
+      "max_output_tokens": 144,
+      "max_prompt_tokens": 2009,
+      "passed": true
+    },
+    {
+      "model": "mistral_7b_instruct_v0.3",
+      "condition": "Q-text",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 153,
+      "max_prompt_tokens": 2118,
+      "passed": true
+    },
+    {
+      "model": "mistral_7b_instruct_v0.3",
+      "condition": "D-matched",
+      "rows": 1200,
+      "invalid": 0,
+      "hit_token_limit": 0,
+      "max_output_tokens": 72,
+      "max_prompt_tokens": 2295,
+      "passed": true
+    }
+  ]
+}

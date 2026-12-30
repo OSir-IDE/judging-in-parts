@@ -1,0 +1,45 @@
+{
+  "source_sha256": {
+    "test.certain.jsonl": "673223e0f99f20572965ab737dd255a84cf4244dd94f01f524601a063888c992",
+    "dev.certain.jsonl": "a99d904610557396ab393bab2ec49d1722511be59b75f40c0b5cd331628e3b05",
+    "train.certain.jsonl": "8c12dba3a8ddb332cbfbce3e0e31a2296e44bbab09ab1c8ec3214c08c686a078"
+  },
+  "identity": {
+    "fields.py": "7f2a4185d0b998639ae5703a5eea7748eff4d3289d1ded73450b6ef28e803a00",
+    "q_text_instruction.txt": "75c50aeddc43c3661e76b02fdbd01047f0542094aaba009b2aa53009c3b6fa55"
+  },
+  "shared_code_sha256": {
+    "ambifc_common.py": "46272022da3920282a4f1ade99b0c53f8d1d142a23cc80da59318de53d727c24",
+    "ambifc_run.py": "83f30e885118e0fe559a3040d5b095678445ef53fa2c74c9acdfcd61c734a8e8",
+    "ambifc_sample.py": "090cd1d76e4d733bccf81150ec1e1670446b580e22b6a738077d7595b073ef96"
+  },
+  "salt": "judging-in-parts-ambifc-fields-v1",
+  "rows_per_class": {
+    "neutral": 900,
+    "contradiction": 150,
+    "entailment": 150
+  },
+  "unused_pages_per_class": {
+    "neutral": 2801,
+    "contradiction": 508,
+    "entailment": 1622
+  },
+  "pages_excluded": 813,
+  "test_rows": 1200,
+  "format_rows": 20,
+  "distinct_pages": 1113,
+  "rows_not_fitting": {
+    "neutral": 0,
+    "contradiction": 0,
+    "entailment": 0
+  },
+  "longest_test_prompt_tokens": {
+    "qwen2.5_7b_instruct": 1956,
+    "llama3.1_8b_instruct": 1938,
+    "gemma2_9b_it": 1974,
+    "mistral_7b_instruct_v0.3": 2295
+  },
+  "test_inputs_sha256": "fa9de9559f6b486f2d03c74b88c62697542a326ea5690919e780b1e0ab2192a4",
+  "test_gold_sha256": "e3c150e06beda70a5a53b11c765255f699440324745755510cc44a720fde48ad",
+  "format_inputs_sha256": "5399d16aeb3da81ceea7265029add951a48bd11f1ff9a468362fc705ead88ed5"
+}
